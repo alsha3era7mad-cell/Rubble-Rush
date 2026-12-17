@@ -1,0 +1,18 @@
+{
+  "name": "rubble-rush",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Rubble Rush: run across 15 worlds while the ground collapses behind you.",
+  "scripts": {
+    "sync": "cap sync",
+    "android": "cap sync android && cd android && ./gradlew assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/ios": "^9.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.0"
+  }
+}

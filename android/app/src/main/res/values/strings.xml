@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Rubble Rush</string>
+    <string name="title_activity_main">Rubble Rush</string>
+    <string name="package_name">com.rubblerush.game</string>
+    <string name="custom_url_scheme">com.rubblerush.game</string>
+</resources>

@@ -1,0 +1,13 @@
+{
+  "appId": "com.rubblerush.game",
+  "appName": "Rubble Rush",
+  "webDir": "www",
+  "backgroundColor": "#1d2f45",
+  "android": {
+    "backgroundColor": "#1d2f45"
+  },
+  "ios": {
+    "backgroundColor": "#1d2f45",
+    "contentInset": "never"
+  }
+}
