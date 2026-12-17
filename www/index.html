@@ -59,6 +59,23 @@ button:disabled{opacity:.45;cursor:default}
 #grid button{min-height:88px;font-size:14px;font-weight:900;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6);display:grid;align-content:space-between;justify-items:start;padding:8px 10px;text-align:start;line-height:1.2}
 #grid button b{font:400 26px "Lilita One",Nunito,sans-serif}
 #grid button small{font-size:12px;font-weight:700;opacity:.95}
+.wallet{display:inline-flex;align-items:center;gap:8px;background:#3a2030;border-radius:999px;padding:4px 14px;font-weight:900;font-size:20px;margin:0 0 12px}
+.sh{margin:14px 0 8px;text-align:start;font-size:16px;color:#f3d9c4;font-weight:900}
+.items{display:grid;gap:8px}
+.item{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;background:#3a2030;border-radius:14px;padding:10px;text-align:start}
+.item .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:24px;background:#2a1622}
+.item b{display:block;font-size:16px}.item small{display:block;font-size:13px;color:#f3d9c4;line-height:1.3}
+.item button{width:auto;min-height:44px;padding:0 14px;font-size:16px;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.own{font-size:12px;color:#ffd23f;font-weight:900}
+.packs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.packs button{min-height:72px;display:grid;gap:2px;font-size:14px;padding:6px;margin:0}
+.packs button b{font-size:18px;display:flex;align-items:center;justify-content:center;gap:6px}
+.rev{background:#2ec4b6;margin-bottom:8px}.rev2{background:#ff4d6d;color:#fff;margin-bottom:8px}
+.rev[hidden],.rev2[hidden]{display:none}
+#abil{position:absolute;left:0;right:0;bottom:max(14px,env(safe-area-inset-bottom));display:flex;justify-content:center;gap:10px;pointer-events:none;padding:0 12px;flex-wrap:wrap}
+#abil[hidden]{display:none}
+#abil button{pointer-events:auto;width:58px;height:58px;min-height:0;border-radius:16px;font-size:26px;position:relative;background:rgba(42,22,34,.85);color:#fff;border:2px solid #ffd23f;padding:0}
+#abil button i{position:absolute;top:-7px;right:-7px;background:#ffd23f;color:#2a1622;font:900 12px Nunito,sans-serif;border-radius:99px;min-width:22px;height:22px;display:grid;place-items:center;font-style:normal}
 .banner{background:#4a2b18;border:1px solid #ffd23f;border-radius:12px;padding:8px 12px;margin:0 0 12px;font-weight:700;font-size:15px;white-space:pre-wrap}
 .notice{position:absolute;left:12px;right:12px;bottom:max(16px,env(safe-area-inset-bottom));margin:auto;max-width:440px;display:flex;gap:10px;align-items:flex-start;background:#fff6e8;color:#2a1622;border-radius:14px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.45);text-align:start;z-index:5}
 .notice[hidden]{display:none}
@@ -72,6 +89,8 @@ button:disabled{opacity:.45;cursor:default}
   <symbol id="i-fly" viewBox="0 0 24 24"><path fill="#7bdff2" d="M12 14C9 6 5 4 1 5c2 2 2 4 1 6 3 0 6 1 10 3zm0 0c3-8 7-10 11-9-2 2-2 4-1 6-3 0-6 1-10 3z"/></symbol>
   <symbol id="i-turbo" viewBox="0 0 24 24"><path fill="#ff9f1c" d="M14 1 4 14h6l-2 9 11-14h-6z"/></symbol>
   <symbol id="i-scooter" viewBox="0 0 24 24"><g fill="none" stroke="#2ec4b6" stroke-width="2.6" stroke-linecap="round"><path d="M4 17h13l-2-13M12 4h6"/></g><circle cx="5" cy="19" r="2.6" fill="#2ec4b6"/><circle cx="18" cy="19" r="2.6" fill="#2ec4b6"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path fill="#e63946" d="M3 14l2-5h14l2 5v4H3z"/><circle cx="7" cy="18" r="2.4" fill="#1b1c2b"/><circle cx="17" cy="18" r="2.4" fill="#1b1c2b"/><path fill="#bfe6ff" d="M7 10h4v3H6zM13 10h4l1 3h-5z"/></symbol>
+  <symbol id="i-saw" viewBox="0 0 24 24"><path fill="#9aa5b1" d="M2 10h14l6 2-6 2H2z"/><path fill="#ff9f1c" d="M1 8h6v8H1z"/></symbol>
   <symbol id="i-magnet" viewBox="0 0 24 24"><path fill="none" stroke="#ff4d6d" stroke-width="5" d="M6 3v9a6 6 0 0 0 12 0V3"/><path stroke="#e8edf2" stroke-width="5" d="M6 2v4M18 2v4"/></symbol>
 </svg>
 <div id="game">
@@ -100,12 +119,14 @@ button:disabled{opacity:.45;cursor:default}
         <div style="grid-column:1/-1"><b>Don’t touch anything</b>One touch and you fall: jump over it all</div>
       </div>
       <div class="pw">
-        <div><svg><use href="#i-fly"/></svg>Flight: soar over everything<small id="d-fly">10 s</small></div>
+        <div><svg><use href="#i-fly"/></svg>Flight: soar over everything<small id="d-fly">5 s</small></div>
         <div><svg><use href="#i-turbo"/></svg>Turbo: speed, smashes obstacles<small id="d-turbo">5 s</small></div>
         <div><svg><use href="#i-scooter"/></svg>Scooter: faster, smashes obstacles<small id="d-scooter">30 s</small></div>
         <div><svg><use href="#i-magnet"/></svg>Magnet: gold flies to you<small id="d-magnet">10 s</small></div>
       </div>
+      <div class="wallet"><span class="coin"></span><b id="wal1">0</b></div>
       <button id="go">Play</button>
+      <button class="ghost" id="shopBtn">Shop</button>
       <span class="hint">On a computer: Space or Up arrow</span>
     </div>
   </div>
@@ -114,6 +135,7 @@ button:disabled{opacity:.45;cursor:default}
     <div class="card wide">
       <h2>Choose a level</h2>
       <div id="grid" class="scrollable"></div>
+      <button class="ghost" id="shopBtn2">Shop</button>
       <button class="ghost" id="lvBack">Back</button>
     </div>
   </div>
@@ -127,7 +149,10 @@ button:disabled{opacity:.45;cursor:default}
         <div><b id="oCoins">0</b>Gold</div>
         <div><b id="oDist">0%</b>Of the way</div>
       </div>
+      <button class="rev" id="adRev" hidden>▶ Continue: watch an ad</button>
+      <button class="rev2" id="lifeRev" hidden>❤ Use a life (<span id="lifeN">0</span> left)</button>
       <button id="again">Try again</button>
+      <button class="ghost" id="shopBtn3">Shop</button>
       <button class="ghost" id="toLv1">Levels</button>
     </div>
   </div>
@@ -161,6 +186,29 @@ button:disabled{opacity:.45;cursor:default}
     </div>
   </div>
 
+  <div class="ov" id="shop">
+    <div class="card wide scrollable">
+      <h2>Shop</h2>
+      <div class="wallet"><span class="coin"></span><b id="wal2">0</b></div>
+      <div class="sh">Special powers</div>
+      <div class="items" id="items"></div>
+      <div class="sh">Get coins</div>
+      <div class="packs" id="packs"></div>
+      <span class="hint" id="iapNote"></span>
+      <button class="ghost" id="shopBack">Back</button>
+    </div>
+  </div>
+
+  <div class="ov" id="ad">
+    <div class="card">
+      <h2>Ad</h2>
+      <p>Your reward comes in <b id="adT">5</b> s</p>
+      <span class="hint">This is a test ad. Real ads play in the app.</span>
+    </div>
+  </div>
+
+  <div id="abil" hidden></div>
+
   <div class="notice" id="notice" role="status" hidden><div dir="auto"><b id="noticeT"></b><span id="noticeB"></span></div><button type="button" id="noticeX" aria-label="Close">✕</button></div>
 </div>
 
@@ -171,9 +219,9 @@ const $ = id => document.getElementById(id);
 
 const TW = 60, TH = 64, LAG = 140;
 const GRAV = 2200, JUMP = -760, BIG = -930;
-const DUR = {fly: 10, turbo: 5, scooter: 30, magnet: 10};
-const NAME = {fly: 'Flight', turbo: 'Turbo', scooter: 'Scooter', magnet: 'Magnet'};
-const COL = {fly: '#7bdff2', turbo: '#ff9f1c', scooter: '#2ec4b6', magnet: '#ff4d6d'};
+const DUR = {fly: 5, turbo: 5, scooter: 30, magnet: 10, car: 10, saw: 8};
+const NAME = {fly: 'Flight', turbo: 'Turbo', scooter: 'Scooter', magnet: 'Magnet', car: 'Car', saw: 'Chainsaw'};
+const COL = {fly: '#7bdff2', turbo: '#ff9f1c', scooter: '#2ec4b6', magnet: '#ff4d6d', car: '#e63946', saw: '#9aa5b1'};
 
 /* ---------- online: settings from the dashboard, and play stats (all optional: the game works offline) ---------- */
 // The publishable key is meant to be public; the database rules only let the game read settings and log plays.
@@ -193,7 +241,7 @@ async function api(path, body) {
 }
 function applyRemote() {
   const c = REMOTE.config, pw = c.powerups || {};
-  for (const k in DUR) if (pw[k] >= 1 && pw[k] <= 120) { DUR[k] = +pw[k]; const e = $('d-' + k); if (e) e.textContent = DUR[k] + ' s'; }
+  for (const k of ['fly', 'turbo', 'scooter', 'magnet']) if (pw[k] >= 1 && pw[k] <= 120) { DUR[k] = +pw[k]; const e = $('d-' + k); if (e) e.textContent = DUR[k] + ' s'; }
   const b = c.banner || {}, bn = $('banner');
   bn.hidden = !(b.on && b.text); bn.textContent = b.text || '';
   const m = c.maintenance || {};
@@ -230,6 +278,95 @@ function initOnline() {
   document.addEventListener('visibilitychange', () => { if (!document.hidden) syncRemote().catch(() => {}); });
 }
 const levelOn = n => !REMOTE.levels[n] || REMOTE.levels[n].enabled !== false;
+
+/* ---------- wallet and shop: coins from every level go into one wallet ---------- */
+const SHOP = [
+  {id: 'decoy', icon: '👤', name: 'Stunt double', desc: 'Runs just ahead of you and copies every move. The first thing it hits takes it out, not you.', price: 500},
+  {id: 'car', icon: '🚗', name: 'Car', desc: 'Drive for 10 seconds: faster, and it smashes whatever it hits.', price: 50},
+  {id: 'bombs', icon: '💣', name: 'Bombs', desc: 'Blows up the next 10 obstacles before you reach them.', price: 70},
+  {id: 'saw', icon: '🪚', name: 'Chainsaw', desc: 'For 8 seconds, cuts through everything in front of you.', price: 60},
+  {id: 'life', icon: '❤️', name: 'Extra life', desc: 'When you fall, carry on from where you fell.', price: 1000}
+];
+// coin packs: the same product ids are created in Google Play Console and App Store Connect
+const PACKS = [['coins_500', 500, '0.75 JOD'], ['coins_1000', 1000, '1.40 JOD'], ['coins_2000', 2000, '2.50 JOD'],
+  ['coins_5000', 5000, '5 JOD'], ['coins_10000', 10000, '9 JOD'], ['coins_20000', 20000, '17 JOD']];
+// AdMob rewarded ad unit: filled in once the AdMob account exists; until then a test ad is shown
+const ADMOB_REWARDED_ID = '';
+let WAL = readJSON('rr-wallet', null) || {coins: 0, inv: {}};
+if (!WAL.inv) WAL.inv = {};
+function saveWal() {
+  writeJSON('rr-wallet', WAL);
+  for (const id of ['wal1', 'wal2']) { const e = $(id); if (e) e.textContent = WAL.coins.toLocaleString('en'); }
+}
+// coins picked up in a run go into the wallet once, even if the runner is brought back and the run goes on
+function bank() { if (!G) return; const add = G.coins - (G.banked || 0); if (add > 0) { WAL.coins += add; G.banked = G.coins; saveWal(); } }
+const coinIcon = () => { const c = document.createElement('span'); c.className = 'coin'; return c; };
+let shopFrom = 'menu';
+function openShop(from) { shopFrom = from; renderShop(); show('shop'); }
+function renderShop() {
+  saveWal();
+  $('items').replaceChildren(...SHOP.map(it => {
+    const d = document.createElement('div'), ic = document.createElement('div'), tx = document.createElement('div'), b = document.createElement('b'), own = document.createElement('span'), sm = document.createElement('small');
+    d.className = 'item'; ic.className = 'ic'; ic.textContent = it.icon; own.className = 'own';
+    own.textContent = WAL.inv[it.id] ? '  × ' + WAL.inv[it.id] : '';
+    b.append(it.name, own); sm.textContent = it.desc; tx.append(b, sm);
+    const btn = document.createElement('button'); btn.type = 'button'; btn.append(coinIcon(), String(it.price)); btn.disabled = WAL.coins < it.price;
+    btn.onclick = () => {
+      if (WAL.coins < it.price) return;
+      WAL.coins -= it.price; WAL.inv[it.id] = (WAL.inv[it.id] || 0) + 1; saveWal();
+      initAudio(); snd(660, 0.1, 'triangle', 0.06); setTimeout(() => snd(990, 0.15, 'triangle', 0.06), 80);
+      renderShop();
+    };
+    d.append(ic, tx, btn); return d;
+  }));
+  $('packs').replaceChildren(...PACKS.map(([id, n, price]) => {
+    const btn = document.createElement('button'), b = document.createElement('b'), pr = document.createElement('span');
+    btn.type = 'button'; btn.className = 'ghost'; b.append(coinIcon(), n.toLocaleString('en')); pr.textContent = iapPrice(id) || price;
+    btn.append(b, pr); btn.onclick = () => buyPack(id); return btn;
+  }));
+  $('iapNote').textContent = IAP.ready ? '' : 'Coins are bought in the app, through Google Play or the App Store.';
+}
+
+/* ---------- buying coins: Google Play Billing and Apple In-App Purchase, through cordova-plugin-purchase ---------- */
+const IAP = {ready: false, store: null};
+function initIAP() {
+  const C = window.CdvPurchase;
+  if (!C || !C.store || IAP.store) return;
+  const {store, ProductType, Platform} = C, plat = platform() === 'ios' ? Platform.APPLE_APPSTORE : Platform.GOOGLE_PLAY;
+  IAP.store = store;
+  store.register(PACKS.map(([id]) => ({id, type: ProductType.CONSUMABLE, platform: plat})));
+  store.when()
+    .approved(t => t.verify())
+    .verified(r => r.finish())
+    .finished(t => {
+      const done = readJSON('rr-tx', []);
+      if (done.includes(t.transactionId)) return;          // never credit one purchase twice
+      done.push(t.transactionId); writeJSON('rr-tx', done.slice(-300));
+      for (const p of t.products) { const pk = PACKS.find(x => x[0] === p.id); if (pk) WAL.coins += pk[1]; }
+      saveWal(); if ($('shop').classList.contains('on')) renderShop();
+    })
+    .productUpdated(() => { if ($('shop').classList.contains('on')) renderShop(); });
+  store.initialize([plat]).then(() => { IAP.ready = true; if ($('shop').classList.contains('on')) renderShop(); }).catch(() => {});
+}
+function iapPrice(id) { try { return IAP.store?.get(id)?.pricing?.price || ''; } catch (e) { return ''; } }
+function buyPack(id) {
+  if (!IAP.ready) { $('iapNote').textContent = 'Coins are bought in the app, through Google Play or the App Store.'; return; }
+  const offer = IAP.store.get(id)?.getOffer();
+  if (offer) IAP.store.order(offer).catch?.(() => {});
+}
+document.addEventListener('deviceready', initIAP);
+
+/* ---------- rewarded ad: AdMob in the app, a 5-second test ad elsewhere ---------- */
+async function watchAd() {
+  const A = window.Capacitor?.Plugins?.AdMob;
+  if (A && ADMOB_REWARDED_ID) {
+    try { await A.prepareRewardVideoAd({adId: ADMOB_REWARDED_ID}); return !!(await A.showRewardVideoAd()); } catch (e) { return false; }
+  }
+  return new Promise(res => {
+    show('ad'); let n = 5; $('adT').textContent = n;
+    const iv = setInterval(() => { n--; $('adT').textContent = n; if (n <= 0) { clearInterval(iv); res(true); } }, 1000);
+  });
+}
 
 /* ---------- the 15 places ---------- */
 const THEMES = [
@@ -497,6 +634,75 @@ function moveObs(dt) {
   }
 }
 
+/* ---------- bought powers, used during a run ---------- */
+const abActive = id => !G ? false : id === 'decoy' ? !!G.decoy : id === 'bombs' ? G.bombs > 0 : !!G.pw[id];
+function useAbil(id) {
+  if (!G || G.state !== 'play' || abActive(id) || !(WAL.inv[id] > 0)) return;
+  WAL.inv[id]--; saveWal();
+  const p = G.p;
+  if (id === 'car' || id === 'saw') G.pw[id] = DUR[id];
+  else if (id === 'bombs') { G.bombs = 10; G.bombCd = 0; }
+  else if (id === 'decoy') G.decoy = {x: p.x + 20, y: p.y, dead: 0, vx: 0, vy: 0};
+  burst(p.x, p.y - 40, 20, '#ffd23f', 240, 200, 0.6, 4);
+  snd(660, 0.12, 'triangle', 0.06); setTimeout(() => snd(990, 0.15, 'triangle', 0.06), 80);
+}
+function renderAbil() {
+  const bar = $('abil'), on = !!G && G.state === 'play';
+  const list = on ? SHOP.filter(i => i.id !== 'life' && WAL.inv[i.id] > 0) : [];
+  const key = on + list.map(i => i.id + WAL.inv[i.id] + abActive(i.id)).join(',');
+  if (key === bar.dataset.k) return;
+  bar.dataset.k = key; bar.hidden = !list.length;
+  bar.replaceChildren(...list.map(i => {
+    const b = document.createElement('button'), n = document.createElement('i');
+    b.type = 'button'; b.textContent = i.icon; b.setAttribute('aria-label', i.name); b.disabled = abActive(i.id);
+    n.textContent = WAL.inv[i.id]; b.append(n);
+    b.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); useAbil(i.id); });
+    return b;
+  }));
+}
+const smashing = () => !!(G.pw.turbo || G.pw.scooter || G.pw.car || G.pw.saw);
+function boom(o) {
+  o.gone = true; G.bonus += 5; G.shake = Math.max(G.shake, 0.5);
+  const ob = o.oy + o.dy;
+  burst(o.x + o.w / 2, ob - o.hn / 2, 22, '#ff9f1c', 340, 900, 0.7, 6);
+  burst(o.x + o.w / 2, ob - o.hn / 2, 12, o.s.q ? o.s.q.c : (TM.rock || '#7a5240'), 300, 1200, 0.8, 5);
+  snd(90, 0.3, 'sawtooth', 0.08, 40);
+}
+function updateBought(dt) {
+  const p = G.p;
+  // stunt double: runs just ahead, copies the runner, and takes the first hit
+  const dc = G.decoy;
+  if (dc) {
+    if (dc.dead) {
+      dc.dead += dt; dc.vy += GRAV * dt; dc.x += dc.vx * dt; dc.y += dc.vy * dt;
+      if (dc.dead > 1.6) G.decoy = null;
+    } else {
+      dc.x += (p.x + 80 - dc.x) * Math.min(1, dt * 8); dc.y = p.y;
+      for (const o of L.obs) {
+        if (o.gone || o.hit) continue;
+        const ob = o.oy + o.dy, ot = ob - o.hn;
+        if (dc.x + 12 > o.x && dc.x - 12 < o.x + o.w && dc.y > ot + 4 && dc.y - 60 < ob - 2) {
+          boom(o); dc.dead = 0.001; dc.vx = -140; dc.vy = -620; break;
+        }
+      }
+    }
+  }
+  // bombs: one at a time at the nearest obstacle ahead, ten in all
+  if (G.bombs > 0) {
+    G.bombCd = Math.max(0, (G.bombCd || 0) - dt);
+    if (!G.bombCd) {
+      const t = L.obs.filter(o => !o.gone && !o.hit && !o.bombed && o.x > p.x + 30 && o.x < p.x + viewW * 0.8).sort((a, b) => a.x - b.x)[0];
+      if (t) { t.bombed = true; (G.shots = G.shots || []).push({sx: p.x + 10, sy: p.y - 50, x: p.x, y: p.y, o: t, t: 0}); G.bombs--; G.bombCd = 0.35; snd(300, 0.12, 'square', 0.05, 150); }
+    }
+  }
+  if (G.shots) for (let i = G.shots.length - 1; i >= 0; i--) {
+    const s = G.shots[i], o = s.o, k = Math.min(1, (s.t += dt) / 0.45);
+    const tx = o.x + o.w / 2, ty = o.oy + o.dy - o.hn / 2;
+    s.x = s.sx + (tx - s.sx) * k; s.y = s.sy + (ty - s.sy) * k - Math.sin(k * Math.PI) * 90;
+    if (k >= 1) { if (!o.gone) boom(o); G.shots.splice(i, 1); }
+  }
+}
+
 /* ---------- update ---------- */
 function update(dt) {
   G.t += dt;
@@ -534,7 +740,7 @@ function update(dt) {
   const pr = Math.min(1, (p.x - G.start) / (L.finX - G.start));
   const base = L.D.speed + L.D.ramp * pr;
   let mult = 1;
-  if (G.pw.turbo) mult = 1.75; else if (G.pw.scooter) mult = 1.3; else if (flying()) mult = 1.1;
+  if (G.pw.turbo) mult = 1.75; else if (G.pw.car) mult = 1.45; else if (G.pw.scooter) mult = 1.3; else if (flying()) mult = 1.1;
   if (p.stun > 0) { p.stun -= dt; p.vx = Math.min(p.vx, 40); }
   else p.vx += (base * mult - p.vx) * Math.min(1, dt * 3.5);
   p.x += p.vx * dt;
@@ -571,14 +777,16 @@ function update(dt) {
   }
 
   moveObs(dt);
-  if (!flying()) {
-    const top = p.y - (G.pw.scooter ? 76 : 60);
+  updateBought(dt);
+  if (G.inv > 0) G.inv -= dt;
+  if (!flying() && !(G.inv > 0)) {
+    const top = p.y - (G.pw.scooter || G.pw.car ? 76 : 60), reach = G.pw.saw ? 46 : 12;
     for (const o of L.obs) {
       if (o.gone || o.hit || o.x > p.x + 140 || o.x + o.w < p.x - 40) continue;
       const ob = o.oy + o.dy, ot = ob - o.hn;
-      if (p.x + 12 > o.x && p.x - 12 < o.x + o.w && p.y > ot + 4 && top < ob - 2) {
+      if (p.x + reach > o.x && p.x - 12 < o.x + o.w && p.y > ot + 4 && top < ob - 2) {
         // touching anything is fatal, from the side or from above; only Turbo and Scooter smash through
-        if (G.pw.turbo || G.pw.scooter) {
+        if (smashing()) {
           o.gone = true; G.bonus += 5; G.shake = 0.5;
           burst(o.x + o.w / 2, ob - o.hn / 2, 18, o.s.q ? o.s.q.c : (TM.rock || '#7a5240'), 320, 1200, 0.8, 5);
           snd(120, 0.2, 'sawtooth', 0.06, 60);
@@ -640,7 +848,7 @@ function win() {
   const n = L.n, sc = score();
   const old = prog[n] || 0;
   if (sc > old) prog[n] = sc;
-  save();
+  save(); bank();
   logRun('win', null, 1);
   $('wTitle').textContent = n === 14 ? 'You beat all 15!' : `Level ${n + 1} complete!`;
   $('wText').textContent = n === 14 ? 'You escaped every collapsing land. Legend!' : `Next: ${THEMES[n + 1].name}. It’s harder.`;
@@ -652,14 +860,32 @@ function win() {
 // hitting an obstacle is fatal: the runner is thrown back and falls
 function die(o) {
   const p = G.p;
-  G.state = 'dead'; o.hit = true; G.deadBy = o.k;
-  G.pw = {}; p.hold = false; p.skim = false;
+  G.state = 'dead'; o.hit = true; G.deadBy = o.k; G.deathX = p.x;
+  G.pw = {}; G.bombs = 0; G.shots = null; p.hold = false; p.skim = false;
   p.vx = -170; p.vy = -620; p.gr = false; p.rot = 0; G.shake = 1;
   burst(p.x + 10, p.y - 36, 16, '#fff6e8', 240, 0, 0.45, 3);
   snd(80, 0.35, 'sawtooth', 0.09, 40); setTimeout(() => snd(200, 0.5, 'triangle', 0.05, 60), 120);
 }
+// bring the runner back where he fell: on solid ground, with the collapse pushed back and the way just ahead cleared
+function revive(how) {
+  if (!G || G.state !== 'over') return;
+  if (how === 'ad') G.adUsed = true;
+  else { if (!(WAL.inv.life > 0)) return; WAL.inv.life--; saveWal(); }
+  const p = G.p;
+  let i = Math.max(Math.floor(G.deathX / TW), G.ci + 3);
+  while (i < L.N - 3 && !(L.solid[i] && L.solid[i + 1] && L.solid[i + 2])) i++;
+  p.x = i * TW + 30; p.y = 0; p.vy = 0; p.vx = 0; p.gr = true; p.rot = 0; p.hold = false; p.skim = false; p.dbl = false; p.stun = 0;
+  G.pw = {}; G.buf = 0; G.decoy = null; G.front = p.x - LAG; G.inv = 2; G.deathX = null;
+  for (const o of L.obs) if (!o.gone && o.x + o.w > p.x - 60 && o.x < p.x + 300) o.gone = true;
+  G.cam = p.x - viewW * 0.42; G.state = 'play'; powKey = ''; show(null);
+  burst(p.x, -40, 26, '#ffd23f', 260, 300, 0.8, 4);
+  snd(523, 0.12, 'triangle', 0.06); setTimeout(() => snd(784, 0.2, 'triangle', 0.06), 110);
+}
 function lose(pr, hit) {
-  G.state = 'over';
+  G.state = 'over'; bank(); G.pw = {}; G.bombs = 0; G.shots = null;
+  if (G.deathX == null) G.deathX = G.p.x;
+  $('adRev').hidden = !!G.adUsed;
+  $('lifeRev').hidden = !(WAL.inv.life > 0); $('lifeN').textContent = WAL.inv.life || 0;
   const caught = !hit && G.p.x - G.front < 60;
   logRun(hit ? 'crash' : caught ? 'caught' : 'hole', hit ? G.deadBy : null, pr);
   $('why').textContent = hit ? 'You crashed! Anything you touch knocks you off. Jump over it in time.' : caught ? 'The collapse caught you. Don’t stop!' : 'You fell into a hole. Try the big jump (double tap).';
@@ -1065,8 +1291,26 @@ function limb(x0, y0, a, len, col, w) {
   ctx.lineTo(kx, ky); ctx.lineTo(kx + Math.sin(a * 0.4) * len * 0.5, ky + len * 0.5); ctx.stroke();
 }
 
+function drawDecoy(dc) {
+  const t = G.t, ph = t * 15, run = !dc.dead && dc.y > -2;
+  ctx.save(); ctx.translate(dc.x, dc.y);
+  if (dc.dead) { ctx.translate(0, -35); ctx.rotate(-dc.dead * 9); ctx.translate(0, 35); }
+  ctx.globalAlpha = 0.92;
+  limb(-1, -20, run ? -Math.sin(ph) * 0.9 : -0.5, 22, '#4a5866', 6);
+  ctx.fillStyle = '#8d99ae'; rr(-9, -47, 18, 29, 8); ctx.fill();
+  ctx.fillStyle = '#c9d1d9'; ctx.fillRect(-9, -26, 18, 3);
+  ell(3, -57, 11, 11, '#d8dde3'); ell(9, -57, 2, 2, '#1b1c2b');
+  limb(1, -20, run ? Math.sin(ph) * 0.9 : 0.7, 22, '#5c6b7a', 6);
+  limb(2, -40, run ? -Math.sin(ph) * 1.1 + Math.PI : 2.6, 18, '#d8dde3', 5);
+  ctx.restore(); ctx.globalAlpha = 1;
+}
+function drawShot(s) {
+  ell(s.x, s.y, 7, 7, '#1b1c2b'); ell(s.x - 2, s.y - 2, 2.5, 2.5, 'rgba(255,255,255,.35)');
+  line([s.x + 4, s.y - 6, s.x + 8, s.y - 11], '#8a6440', 2);
+  ell(s.x + 9, s.y - 12, 2.5 + Math.random() * 1.5, 2.5 + Math.random() * 1.5, '#ffd23f');
+}
 function drawPlayer() {
-  const p = G.p, t = G.t, fl = flying(), sc = G.pw.scooter && !fl;
+  const p = G.p, t = G.t, fl = flying(), sc = G.pw.scooter && !fl && !G.pw.car, car = G.pw.car && !fl;
   ctx.save(); ctx.translate(p.x, p.y);
   if (G.state === 'dead') { ctx.translate(0, -35); ctx.rotate(p.rot || 0); ctx.translate(0, 35); }
   if (p.y <= 0 && p.y > -260 && supported(p.x)) {
@@ -1085,6 +1329,16 @@ function drawPlayer() {
     line([18, -12, 14, -52], '#2ec4b6', 4); line([8, -52, 20, -52], '#2ec4b6', 4);
     lift = 16;
   }
+  if (car) {
+    // a little red car under the runner
+    ctx.fillStyle = '#e63946'; rr(-34, -30, 70, 20, 7); ctx.fill();
+    poly([-22, -29, -12, -42, 16, -42, 26, -29], '#e63946');
+    poly([-17, -30, -10, -39, 12, -39, 18, -30], '#bfe6ff');
+    ctx.fillStyle = '#ffe680'; ctx.fillRect(32, -25, 4, 5);
+    for (const wx of [-20, 22]) { ell(wx, -9, 9, 9, '#1b1c2b'); ell(wx, -9, 3.5, 3.5, '#c9d1d9'); }
+    lift = 18;
+  }
+  if (G.inv > 0 && Math.floor(t * 12) % 2) ctx.globalAlpha = 0.4;
   ctx.translate(0, -lift);
   if (fl) {
     const f = Math.sin(t * 12) * 0.5;
@@ -1113,7 +1367,14 @@ function drawPlayer() {
   limb(1, -20, la, 22, '#2b2d42', 6);
   limb(2, -40, run ? -Math.sin(ph) * 1.1 + Math.PI : sc ? 2.2 : 2.6, 18, '#e0a878', 5);
   if (p.stun > 0) for (let k = 0; k < 3; k++) { const a = t * 8 + k * 2.1; ell(3 + Math.cos(a) * 14, -74 + Math.sin(a) * 4, 3, 3, '#ffd23f'); }
-  ctx.restore();
+  if (G.pw.saw) {
+    // chainsaw held out in front, teeth running
+    ctx.fillStyle = '#ff9f1c'; rr(8, -42, 16, 12, 3); ctx.fill();
+    ctx.fillStyle = '#9aa5b1'; rr(22, -40, 34, 8, 4); ctx.fill();
+    ctx.fillStyle = '#e8edf2';
+    for (let k = 0; k < 6; k++) { const x = 24 + ((k * 6 + t * 160) % 32); poly([x, -40, x + 2, -44, x + 4, -40], '#e8edf2'); poly([x, -32, x + 2, -28, x + 4, -32], '#e8edf2'); }
+  }
+  ctx.restore(); ctx.globalAlpha = 1;
 }
 
 function draw() {
@@ -1130,6 +1391,8 @@ function draw() {
   for (const o of L.obs) if (!o.gone && o.x + o.w > x0 && o.x < x1) drawObs(o);
   for (const c of L.coins) if (!c.taken && c.x > x0 && c.x < x1 && c.x > G.front) drawCoin(c);
   for (const q of L.pows) if (!q.taken && q.x > x0 && q.x < x1) drawPow(q);
+  if (G.decoy) drawDecoy(G.decoy);
+  if (G.shots) for (const s of G.shots) drawShot(s);
   drawPlayer();
   for (const q of G.parts) {
     ctx.globalAlpha = Math.max(0, Math.min(1, q.life / q.max * 1.5));
@@ -1157,6 +1420,7 @@ function hud() {
     powKey = key;
     $('pows').innerHTML = ks.map(k => `<div class="chip" style="color:${COL[k]}"><svg><use href="#i-${k}"/></svg><b style="color:#fff6e8">${NAME[k]}</b><em id="pt-${k}"></em><span id="pb-${k}"></span></div>`).join('');
   }
+  renderAbil();
   for (const k of ks) {
     const e = $('pt-' + k), b = $('pb-' + k);
     if (e) e.textContent = Math.ceil(G.pw[k]) + 's';
@@ -1175,8 +1439,8 @@ function grid() {
 
 /* ---------- flow ---------- */
 function show(id) {
-  for (const o of ['menu', 'levels', 'over', 'win', 'pause', 'maint']) $(o).classList.toggle('on', o === id);
-  const b = id && $(id).querySelector(id === 'levels' ? '#grid button:not(:disabled)' : 'button');
+  for (const o of ['menu', 'levels', 'over', 'win', 'pause', 'maint', 'shop', 'ad']) $(o).classList.toggle('on', o === id);
+  const b = id && $(id).querySelector(id === 'levels' ? '#grid button:not(:disabled)' : 'button:not([hidden])');
   if (b) setTimeout(() => b.focus({preventScroll: true}), 50);
 }
 const maintOn = () => !!(REMOTE.config.maintenance && REMOTE.config.maintenance.on);
@@ -1209,7 +1473,7 @@ addEventListener('keydown', e => {
     if (G.state === 'play') { e.preventDefault(); if (!e.repeat) tap(); }
     else if (!document.activeElement || document.activeElement.tagName !== 'BUTTON') {
       e.preventDefault();
-      const o = document.querySelector('.ov.on button'); if (o && !e.repeat) o.click();
+      const o = document.querySelector('.ov.on button:not([hidden]):not(:disabled)'); if (o && !e.repeat) o.click();
     }
   }
 });
@@ -1222,6 +1486,15 @@ $('toLv1').addEventListener('click', levels);
 $('toLv2').addEventListener('click', levels);
 $('resume').addEventListener('click', () => { G.state = 'play'; show(null); });
 $('noticeX').addEventListener('click', () => { $('notice').hidden = true; });
+$('shopBtn').addEventListener('click', () => openShop('menu'));
+$('shopBtn2').addEventListener('click', () => openShop('levels'));
+$('shopBtn3').addEventListener('click', () => openShop('over'));
+$('shopBack').addEventListener('click', () => {
+  if (shopFrom === 'over') { $('lifeRev').hidden = !(WAL.inv.life > 0); $('lifeN').textContent = WAL.inv.life || 0; }
+  show(shopFrom);
+});
+$('adRev').addEventListener('click', async () => { $('adRev').disabled = true; const ok = await watchAd(); $('adRev').disabled = false; if (ok) { G.state = 'over'; revive('ad'); } else show('over'); });
+$('lifeRev').addEventListener('click', () => revive('life'));
 document.addEventListener('visibilitychange', () => {
   if (document.hidden && G && G.state === 'play') { G.state = 'pause'; show('pause'); }
 });
@@ -1230,7 +1503,7 @@ addEventListener('resize', resize);
 function start() {
   try { prog = JSON.parse(localStorage.getItem('gc-progress') || '{}') || {}; } catch (e) { prog = {}; }
   reset(0); resize();
-  initOnline();
+  initOnline(); saveWal(); initIAP();
   requestAnimationFrame(t => { last = t; requestAnimationFrame(loop); });
 }
 start();
