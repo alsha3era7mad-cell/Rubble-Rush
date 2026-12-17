@@ -110,6 +110,50 @@ button:disabled{opacity:.45;cursor:default}
 .pips i.on{background:#2ec4b6}
 .upg small{white-space:nowrap}
 .upg button{min-height:36px;font-size:14px}
+.win{background:linear-gradient(180deg,#fffaf0,#ffeccc);color:#3b2240;border:4px solid #fff;border-radius:28px;padding:0 0 16px;box-shadow:0 24px 60px rgba(0,0,0,.45);overflow-x:hidden;text-align:start}
+.whead{position:sticky;top:0;z-index:2;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--hd);box-shadow:0 4px 0 rgba(0,0,0,.08)}
+.win h2{margin:0;color:#fff;font-size:32px;text-shadow:0 3px 0 rgba(0,0,0,.2)}
+.win .wallet{margin:0;background:linear-gradient(180deg,#fff6c9,#ffd23f);color:#5a3500;box-shadow:inset 0 -3px 0 rgba(0,0,0,.12),0 3px 8px rgba(0,0,0,.15);font-size:18px}
+.wbody{padding:14px 14px 0;display:grid;gap:12px}
+.win .sh{color:#8a4a6a;margin:2px 2px -2px;font-size:15px}
+.win-hero{--hd:linear-gradient(135deg,#a855f7,#ec4899)}
+.win-weap{--hd:linear-gradient(135deg,#f97316,#ef4444)}
+.win-shop{--hd:linear-gradient(135deg,#10b981,#06b6d4)}
+.win .ghost{background:#fff;color:#3b2240;border:2px solid #f0d9c0;margin:14px 14px 0;width:calc(100% - 28px)}
+.win .hint{color:#8a5a6a;opacity:1;text-align:center}
+.buy{background:linear-gradient(180deg,#ffe066,#ffb800)!important;color:#5a3500!important;border-radius:999px!important;box-shadow:inset 0 -4px 0 rgba(0,0,0,.14),0 3px 0 #d18f00;font-weight:900}
+.buy:disabled{filter:grayscale(.7);opacity:.55}
+.pick{background:linear-gradient(180deg,#4ade80,#16a34a)!important;color:#fff!important;border-radius:999px!important;box-shadow:inset 0 -4px 0 rgba(0,0,0,.14),0 3px 0 #15803d}
+.upb{background:linear-gradient(180deg,#60a5fa,#2563eb)!important;color:#fff!important;border-radius:999px!important;box-shadow:inset 0 -4px 0 rgba(0,0,0,.14),0 3px 0 #1d4ed8}
+.upb:disabled{filter:grayscale(.7);opacity:.55}
+.win .heroes{gap:10px}
+.win .hero{background:#fff;border:3px solid #fff;box-shadow:0 4px 12px rgba(120,60,20,.14);color:#3b2240;position:relative;border-radius:18px;padding:10px 6px 8px}
+.win .hero .stage{width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 50% 30%,#fff 10%,var(--bg) 75%);display:grid;place-items:end center;overflow:hidden}
+.win .hero .stage canvas{width:80px;height:92px}
+.win .hero.sel{border-color:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.25),0 6px 16px rgba(0,0,0,.12)}
+.win .hero.sel::after{content:'✓';position:absolute;top:-9px;right:-9px;width:28px;height:28px;border-radius:50%;background:#22c55e;color:#fff;font-weight:900;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.win .hero .chosen{font-size:13px;color:#16a34a;font-weight:900;min-height:38px;display:grid;place-items:center}
+.win .item{background:#fff;box-shadow:0 4px 12px rgba(120,60,20,.12);color:#3b2240;border-radius:18px}
+.win .item .ic{background:var(--ic,#ffe8cc);border-radius:14px;font-size:26px}
+.win .item small{color:#7a5a6a}
+.win .own{color:#e11d48}
+.win .pips i{background:#f1e3d3}.win .pips i.on{background:linear-gradient(90deg,#22c55e,#16a34a)}
+.win .upg small{color:#3b2240;font-weight:900}
+.win .packs{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pack{position:relative;border-radius:22px;padding:16px 10px 12px;background:var(--pk);color:#fff;display:grid;justify-items:center;gap:6px;box-shadow:0 6px 0 rgba(0,0,0,.14),0 10px 20px rgba(0,0,0,.14);overflow:hidden;border:3px solid rgba(255,255,255,.75);text-align:center;min-height:0;width:auto;margin:0;font:inherit;cursor:pointer}
+.pack:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(0,0,0,.14)}
+.pack .tier{font:900 12px Nunito,sans-serif;text-transform:uppercase;letter-spacing:.08em;text-shadow:0 1px 2px rgba(0,0,0,.3)}
+.pile{height:66px;display:flex;flex-direction:column-reverse;align-items:center;justify-content:flex-start}
+.pile div{display:flex;margin-top:-12px}
+.pile .coin{width:30px;height:30px;margin:0 -3px;border:2px solid #c98a00;box-shadow:0 2px 0 #a06d00}
+.pack .amt{font:400 30px/1 "Lilita One",Nunito,sans-serif;text-shadow:0 3px 0 rgba(0,0,0,.22)}
+.pack .bonus{background:rgba(255,255,255,.95);color:#e11d48;font:900 12px Nunito,sans-serif;padding:2px 10px;border-radius:999px;box-shadow:0 2px 4px rgba(0,0,0,.15)}
+.pack.rib{padding-top:34px}
+.pack .ribbon{position:absolute;top:0;left:0;right:0;background:#fff;color:#e11d48;font:900 12px Nunito,sans-serif;padding:5px 6px;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.pack .price{background:#fff;color:#15803d;border-radius:999px;padding:6px 18px;font:900 17px Nunito,sans-serif;box-shadow:inset 0 -3px 0 rgba(0,0,0,.1),0 2px 4px rgba(0,0,0,.12)}
+.pack.best::before{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.5) 50%,transparent 70%);transform:translateX(-100%);animation:shine 2.8s ease-in-out infinite;pointer-events:none}
+@keyframes shine{55%,100%{transform:translateX(100%)}}
+@media (prefers-reduced-motion:reduce){.pack.best::before{animation:none}}
 .banner{background:#4a2b18;border:1px solid #ffd23f;border-radius:12px;padding:8px 12px;margin:0 0 12px;font-weight:700;font-size:15px;white-space:pre-wrap}
 .notice{position:absolute;left:12px;right:12px;bottom:max(16px,env(safe-area-inset-bottom));margin:auto;max-width:440px;display:flex;gap:10px;align-items:flex-start;background:#fff6e8;color:#2a1622;border-radius:14px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.45);text-align:start;z-index:5}
 .notice[hidden]{display:none}
@@ -221,33 +265,33 @@ button:disabled{opacity:.45;cursor:default}
   </div>
 
   <div class="ov" id="hero">
-    <div class="card wide scrollable">
-      <h2>Hero</h2>
-      <div class="wallet"><span class="coin"></span><b class="walN">0</b></div>
-      <div class="heroes" id="heroes"></div>
+    <div class="card wide scrollable win win-hero">
+      <div class="whead"><h2>Hero</h2><div class="wallet"><span class="coin"></span><b class="walN">0</b></div></div>
+      <div class="wbody"><div class="heroes" id="heroes"></div></div>
       <button class="ghost" id="heroBack">Back</button>
     </div>
   </div>
 
   <div class="ov" id="weap">
-    <div class="card wide scrollable">
-      <h2>Weapons</h2>
-      <div class="wallet"><span class="coin"></span><b class="walN">0</b></div>
-      <div class="sh">Special powers</div>
-      <div class="items" id="items"></div>
-      <div class="sh">Upgrade the power-ups you find in the levels</div>
-      <div class="items" id="ups"></div>
+    <div class="card wide scrollable win win-weap">
+      <div class="whead"><h2>Weapons</h2><div class="wallet"><span class="coin"></span><b class="walN">0</b></div></div>
+      <div class="wbody">
+        <div class="sh">Special powers</div>
+        <div class="items" id="items"></div>
+        <div class="sh">Upgrade the power-ups you find in the levels</div>
+        <div class="items" id="ups"></div>
+      </div>
       <button class="ghost" id="weapBack">Back</button>
     </div>
   </div>
 
   <div class="ov" id="shop">
-    <div class="card wide scrollable">
-      <h2>Shop</h2>
-      <div class="wallet"><span class="coin"></span><b class="walN">0</b></div>
-      <div class="sh">Get coins</div>
-      <div class="packs" id="packs"></div>
-      <span class="hint" id="iapNote"></span>
+    <div class="card wide scrollable win win-shop">
+      <div class="whead"><h2>Shop</h2><div class="wallet"><span class="coin"></span><b class="walN">0</b></div></div>
+      <div class="wbody">
+        <div class="packs" id="packs"></div>
+        <span class="hint" id="iapNote"></span>
+      </div>
       <button class="ghost" id="shopBack">Back</button>
     </div>
   </div>
@@ -337,14 +381,22 @@ const levelOn = n => !REMOTE.levels[n] || REMOTE.levels[n].enabled !== false;
 /* ---------- wallet and shop: coins from every level go into one wallet ---------- */
 const SHOP = [
   {id: 'decoy', icon: '👤', name: 'Stunt double', desc: 'Runs just ahead of you and copies every move. The first thing it hits takes it out, not you.', price: 500},
-  {id: 'car', icon: '🚗', name: 'Car', desc: 'Drive for 10 seconds: faster, and it smashes whatever it hits.', price: 50},
+  {id: 'car', icon: '🚗', name: 'Car', desc: 'Drive a car: faster, and it smashes whatever it hits.', price: 50},
   {id: 'bombs', icon: '💣', name: 'Bombs', desc: 'Blows up the next 10 obstacles before you reach them.', price: 70},
-  {id: 'saw', icon: '🪚', name: 'Chainsaw', desc: 'For 8 seconds, cuts through everything in front of you.', price: 60},
+  {id: 'saw', icon: '🪚', name: 'Chainsaw', desc: 'Cuts through everything in front of you.', price: 60},
   {id: 'life', icon: '❤️', name: 'Extra life', desc: 'When you fall, carry on from where you fell.', price: 1000}
 ];
 // coin packs: the same product ids are created in Google Play Console and App Store Connect
-const PACKS = [['coins_500', 500, '0.75 JOD'], ['coins_1000', 1000, '1.40 JOD'], ['coins_2000', 2000, '2.50 JOD'],
-  ['coins_5000', 5000, '5 JOD'], ['coins_10000', 10000, '9 JOD'], ['coins_20000', 20000, '17 JOD']];
+const PACKS = [['coins_500', 500, '0.75 JOD', 0.75], ['coins_1000', 1000, '1.40 JOD', 1.40], ['coins_2000', 2000, '2.50 JOD', 2.50],
+  ['coins_5000', 5000, '5 JOD', 5], ['coins_10000', 10000, '9 JOD', 9], ['coins_20000', 20000, '17 JOD', 17]];
+const PACK_LOOK = [
+  {tier: 'Handful', bg: 'linear-gradient(160deg,#38bdf8,#0284c7)', rows: [1]},
+  {tier: 'Pouch', bg: 'linear-gradient(160deg,#34d399,#059669)', rows: [2]},
+  {tier: 'Bag', bg: 'linear-gradient(160deg,#fbbf24,#d97706)', rows: [3, 1]},
+  {tier: 'Sack', bg: 'linear-gradient(160deg,#fb7185,#e11d48)', rows: [3, 2], ribbon: 'Most popular'},
+  {tier: 'Chest', bg: 'linear-gradient(160deg,#a78bfa,#7c3aed)', rows: [4, 3, 1]},
+  {tier: 'Treasure', bg: 'linear-gradient(160deg,#f59e0b,#dc2626)', rows: [4, 3, 2], ribbon: 'Best value', best: true}
+];
 // AdMob rewarded ad unit: filled in once the AdMob account exists; until then a test ad is shown
 const ADMOB_REWARDED_ID = '';
 let WAL = readJSON('rr-wallet', null) || {coins: 0, inv: {}};
@@ -365,7 +417,7 @@ function closeWin() {
   show(winFrom);
 }
 const priceBtn = (price, can, onBuy, label) => {
-  const b = document.createElement('button'); b.type = 'button';
+  const b = document.createElement('button'); b.type = 'button'; b.className = label ? 'upb' : 'buy';
   if (label) b.append(label + ' '); b.append(coinIcon(), String(price)); b.disabled = !can; b.onclick = onBuy; return b;
 };
 function pay(price) {
@@ -380,6 +432,7 @@ const UPG = [
   {id: 'car', icon: '🚗', name: 'Car'}, {id: 'saw', icon: '🪚', name: 'Chainsaw'},
   {id: 'fly', icon: '🪽', name: 'Flight'}, {id: 'turbo', icon: '⚡', name: 'Turbo'},
   {id: 'scooter', icon: '🛴', name: 'Scooter'}, {id: 'magnet', icon: '🧲', name: 'Magnet'}];
+const ICON_BG = ['#ffe8cc', '#dbeafe', '#fce7f3', '#dcfce7', '#fef3c7', '#ede9fe'];
 const MAXUP = 10, upCost = lv => 50 + 20 * lv, upLv = id => Math.min(MAXUP, (WAL.up && WAL.up[id]) | 0);
 const dur = id => DUR[id] + 0.5 * upLv(id);
 function upRow(id) {
@@ -398,6 +451,7 @@ function upRow(id) {
 function itemCard(icon, name, desc, extra, buy) {
   const d = document.createElement('div'), ic = document.createElement('div'), tx = document.createElement('div'), b = document.createElement('b'), sm = document.createElement('small');
   d.className = 'item'; ic.className = 'ic'; ic.textContent = icon;
+  ic.style.setProperty('--ic', ICON_BG[(ICON_BG.n = (ICON_BG.n | 0) + 1) % ICON_BG.length]);
   b.append(name); if (extra) { const own = document.createElement('span'); own.className = 'own'; own.textContent = extra; b.append(own); }
   sm.textContent = desc; tx.append(b, sm); d.append(ic, tx);
   if (buy) d.append(buy); else d.append(document.createElement('span'));
@@ -420,10 +474,22 @@ function renderWeap() {
 // shop: coin packs only
 function renderShop() {
   saveWal();
-  $('packs').replaceChildren(...PACKS.map(([id, n, price]) => {
-    const btn = document.createElement('button'), b = document.createElement('b'), pr = document.createElement('span');
-    btn.type = 'button'; btn.className = 'ghost'; b.append(coinIcon(), n.toLocaleString('en')); pr.textContent = iapPrice(id) || price;
-    btn.append(b, pr); btn.onclick = () => buyPack(id); return btn;
+  const base = PACKS[0][1] / PACKS[0][3];   // coins per dinar in the smallest pack
+  $('packs').replaceChildren(...PACKS.map(([id, n, price, jod], k) => {
+    const L = PACK_LOOK[k], btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'pack' + (L.best ? ' best' : ''); btn.style.setProperty('--pk', L.bg);
+    const tier = document.createElement('span'); tier.className = 'tier'; tier.textContent = L.tier;
+    const pile = document.createElement('div'); pile.className = 'pile';
+    for (const r of L.rows) { const row = document.createElement('div'); for (let c = 0; c < r; c++) row.append(coinIcon()); pile.append(row); }
+    const amt = document.createElement('span'); amt.className = 'amt'; amt.textContent = n.toLocaleString('en');
+    const pr = document.createElement('span'); pr.className = 'price'; pr.textContent = iapPrice(id) || price;
+    btn.append(tier, pile, amt);
+    const extra = Math.round((n / jod / base - 1) * 100);
+    if (extra > 0) { const b = document.createElement('span'); b.className = 'bonus'; b.textContent = '+' + extra + '% more'; btn.append(b); }
+    btn.append(pr);
+    if (L.ribbon) { const r = document.createElement('span'); r.className = 'ribbon'; r.textContent = '★ ' + L.ribbon; btn.append(r); btn.classList.add('rib'); }
+    btn.setAttribute('aria-label', `${n} coins for ${pr.textContent}`);
+    btn.onclick = () => buyPack(id); return btn;
   }));
   $('iapNote').textContent = IAP.ready ? '' : 'Coins are bought in the app, through Google Play or the App Store.';
 }
@@ -444,6 +510,7 @@ const SKINS = [
   {n: 'Leen', shirt: '#9b59b6', legs: '#2a2440', scarf: '#ffd23f', skin: '#f0c49a', hair: '#3a2416', style: 'pigtails'}
 ];
 const SKIN_PRICE = 200;
+const HERO_BG = ['#bfdbfe', '#fbcfe8', '#bbf7d0', '#fde68a', '#fed7aa', '#ddd6fe'];
 const owned = i => i === 0 || (WAL.skins || []).includes(i);
 const skin = () => SKINS[owned(WAL.skin | 0) ? WAL.skin | 0 : 0];
 function renderHero() {
@@ -453,15 +520,16 @@ function renderHero() {
     d.className = 'hero' + ((WAL.skin | 0) === i ? ' sel' : ''); nm.textContent = K.n;
     c.width = 168; c.height = 192; drawPreview(c, K);
     let btn;
-    if ((WAL.skin | 0) === i) { btn = document.createElement('button'); btn.type = 'button'; btn.className = 'ghost'; btn.textContent = 'Chosen'; btn.disabled = true; }
-    else if (owned(i)) { btn = document.createElement('button'); btn.type = 'button'; btn.textContent = 'Choose'; btn.onclick = () => { WAL.skin = i; saveWal(); renderHero(); }; }
+    if ((WAL.skin | 0) === i) { btn = document.createElement('span'); btn.className = 'chosen'; btn.textContent = 'Chosen'; }
+    else if (owned(i)) { btn = document.createElement('button'); btn.type = 'button'; btn.textContent = 'Choose'; btn.className = 'pick'; btn.onclick = () => { WAL.skin = i; saveWal(); renderHero(); }; }
     else btn = priceBtn(SKIN_PRICE, WAL.coins >= SKIN_PRICE, () => { if (!pay(SKIN_PRICE)) return; WAL.skins = [...(WAL.skins || []), i]; WAL.skin = i; saveWal(); renderHero(); });
-    d.append(c, nm, btn); return d;
+    const st = document.createElement('div'); st.className = 'stage'; st.style.setProperty('--bg', HERO_BG[i % HERO_BG.length]); st.append(c);
+    d.append(st, nm, btn); return d;
   }));
 }
 function drawPreview(c, K) {
   const x = c.getContext('2d'); ctx = x;
-  try { x.setTransform(2, 0, 0, 2, 0, 0); x.translate(42, 88); x.scale(1.15, 1.15); drawFigure(K, 0.6, false, false, false, 0.3); }
+  try { x.setTransform(2, 0, 0, 2, 0, 0); x.translate(38, 94); x.scale(1.05, 1.05); drawFigure(K, 0.6, false, false, false, 0.3); }
   finally { ctx = mainCtx; }
 }
 
