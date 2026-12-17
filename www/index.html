@@ -76,6 +76,40 @@ button:disabled{opacity:.45;cursor:default}
 #abil[hidden]{display:none}
 #abil button{pointer-events:auto;width:58px;height:58px;min-height:0;border-radius:16px;font-size:26px;position:relative;background:rgba(42,22,34,.85);color:#fff;border:2px solid #ffd23f;padding:0}
 #abil button i{position:absolute;top:-7px;right:-7px;background:#ffd23f;color:#2a1622;font:900 12px Nunito,sans-serif;border-radius:99px;min-width:22px;height:22px;display:grid;place-items:center;font-style:normal}
+#splash{background:radial-gradient(circle at 50% 38%,#3d6f9e,#1d2f45 72%);z-index:20}
+.spl{display:grid;justify-items:center;gap:22px}
+.logo{font:400 clamp(44px,13vw,64px)/1 "Lilita One",Nunito,sans-serif;color:#ffd23f;text-shadow:0 4px 0 #9a5a00,0 12px 30px rgba(0,0,0,.45);margin:0;letter-spacing:1px}
+.spl .logo{animation:drop .9s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes drop{from{transform:translateY(-70px) scale(.8);opacity:0}}
+.crumb{display:flex;gap:4px;position:relative;padding-top:30px}
+.crumb i{width:36px;height:26px;background:#c98a52;border-top:7px solid #f2c48d;border-radius:3px;animation:fall 2s ease-in infinite;animation-delay:calc(var(--d) * .16s)}
+@keyframes fall{0%,35%{transform:none;opacity:1}65%{transform:translateY(70px) rotate(28deg);opacity:0}100%{transform:translateY(70px);opacity:0}}
+.crumb b{position:absolute;top:-6px;left:0;font-size:34px;transform:scaleX(-1);animation:dash 2s linear infinite}
+@keyframes dash{from{left:-10px}to{left:calc(100% - 30px)}}
+.loadbar{width:220px;height:10px;background:rgba(0,0,0,.35);border-radius:9px;overflow:hidden}
+.loadbar i{display:block;height:100%;width:0;background:#ffd23f;border-radius:9px;animation:load 2s linear forwards}
+@keyframes load{to{width:100%}}
+.home{width:min(440px,100%);display:grid;justify-items:center;gap:16px;text-align:center;max-height:100%;overflow-y:auto}
+.home .tag{margin:-6px 0 0;color:#f3d9c4;font-weight:700;font-size:15px;text-shadow:0 2px 6px rgba(0,0,0,.6)}
+.bigplay{width:156px;height:156px;border-radius:50%;font:400 44px "Lilita One",Nunito,sans-serif;box-shadow:0 9px 0 #b8860b,0 20px 40px rgba(0,0,0,.45);animation:pulse 1.6s ease-in-out infinite}
+.bigplay:active{transform:translateY(5px);box-shadow:0 4px 0 #b8860b}
+@keyframes pulse{50%{transform:scale(1.06)}}
+@media (prefers-reduced-motion:reduce){.bigplay,.crumb i,.crumb b,.spl .logo{animation:none}.loadbar i{animation-duration:.01s}}
+.tabs3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%}
+.tabs3 button{min-height:92px;display:grid;justify-items:center;align-content:center;gap:4px;background:rgba(42,22,34,.92);color:#fff6e8;font-size:16px;border:2px solid #5a3448}
+.tabs3 button span{font-size:32px;line-height:1}
+.heroes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.hero{background:#3a2030;border:2px solid transparent;border-radius:14px;padding:8px 6px;display:grid;justify-items:center;gap:4px;font-size:14px;font-weight:900}
+.hero.sel{border-color:#ffd23f}
+.hero canvas{width:84px;height:96px}
+.hero button{min-height:38px;font-size:14px;padding:0 8px;display:flex;align-items:center;justify-content:center;gap:5px}
+.hero button.ghost{margin:0}
+.upg{grid-column:1/-1;display:flex;align-items:center;gap:8px;margin-top:6px}
+.pips{display:flex;gap:3px;flex:1}
+.pips i{flex:1;height:8px;border-radius:4px;background:#2a1622}
+.pips i.on{background:#2ec4b6}
+.upg small{white-space:nowrap}
+.upg button{min-height:36px;font-size:14px}
 .banner{background:#4a2b18;border:1px solid #ffd23f;border-radius:12px;padding:8px 12px;margin:0 0 12px;font-weight:700;font-size:15px;white-space:pre-wrap}
 .notice{position:absolute;left:12px;right:12px;bottom:max(16px,env(safe-area-inset-bottom));margin:auto;max-width:440px;display:flex;gap:10px;align-items:flex-start;background:#fff6e8;color:#2a1622;border-radius:14px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.45);text-align:start;z-index:5}
 .notice[hidden]{display:none}
@@ -108,26 +142,27 @@ button:disabled{opacity:.45;cursor:default}
     <div id="pows"></div>
   </div>
 
-  <div class="ov on" id="menu">
-    <div class="card">
-      <h1>Rubble Rush</h1>
+  <div class="ov on" id="splash" aria-label="Loading">
+    <div class="spl">
+      <h1 class="logo">Rubble Rush</h1>
+      <div class="crumb" aria-hidden="true"><b>🏃</b><i style="--d:0"></i><i style="--d:1"></i><i style="--d:2"></i><i style="--d:3"></i><i style="--d:4"></i><i style="--d:5"></i></div>
+      <div class="loadbar"><i></i></div>
+    </div>
+  </div>
+
+  <div class="ov" id="menu">
+    <div class="home">
+      <h1 class="logo">Rubble Rush</h1>
+      <p class="tag">Run. Jump. Don’t touch anything. The ground is falling behind you!</p>
       <div class="banner" id="banner" dir="auto" hidden></div>
-      <p>15 places, each harder than the last. The bridge falls apart right behind you and obstacles charge at you. One hit and you fall!</p>
-      <div class="how">
-        <div><b>Tap</b>Jump</div>
-        <div><b>Double tap</b>Big jump</div>
-        <div style="grid-column:1/-1"><b>Don’t touch anything</b>One touch and you fall: jump over it all</div>
-      </div>
-      <div class="pw">
-        <div><svg><use href="#i-fly"/></svg>Flight: soar over everything<small id="d-fly">5 s</small></div>
-        <div><svg><use href="#i-turbo"/></svg>Turbo: speed, smashes obstacles<small id="d-turbo">5 s</small></div>
-        <div><svg><use href="#i-scooter"/></svg>Scooter: faster, smashes obstacles<small id="d-scooter">30 s</small></div>
-        <div><svg><use href="#i-magnet"/></svg>Magnet: gold flies to you<small id="d-magnet">10 s</small></div>
-      </div>
       <div class="wallet"><span class="coin"></span><b id="wal1">0</b></div>
-      <button id="go">Play</button>
-      <button class="ghost" id="shopBtn">Shop</button>
-      <span class="hint">On a computer: Space or Up arrow</span>
+      <button class="bigplay" id="go">Play</button>
+      <div class="tabs3">
+        <button type="button" id="heroBtn"><span>🧑</span>Hero</button>
+        <button type="button" id="weapBtn"><span>⚔️</span>Weapons</button>
+        <button type="button" id="shopBtn"><span>🪙</span>Shop</button>
+      </div>
+      <span class="hint">Tap to jump, double tap for a big jump. On a computer: Space or Up arrow.</span>
     </div>
   </div>
 
@@ -135,7 +170,6 @@ button:disabled{opacity:.45;cursor:default}
     <div class="card wide">
       <h2>Choose a level</h2>
       <div id="grid" class="scrollable"></div>
-      <button class="ghost" id="shopBtn2">Shop</button>
       <button class="ghost" id="lvBack">Back</button>
     </div>
   </div>
@@ -152,7 +186,7 @@ button:disabled{opacity:.45;cursor:default}
       <button class="rev" id="adRev" hidden>▶ Continue: watch an ad</button>
       <button class="rev2" id="lifeRev" hidden>❤ Use a life (<span id="lifeN">0</span> left)</button>
       <button id="again">Try again</button>
-      <button class="ghost" id="shopBtn3">Shop</button>
+      <button class="ghost" id="weapBtn3">Weapons</button>
       <button class="ghost" id="toLv1">Levels</button>
     </div>
   </div>
@@ -186,12 +220,31 @@ button:disabled{opacity:.45;cursor:default}
     </div>
   </div>
 
+  <div class="ov" id="hero">
+    <div class="card wide scrollable">
+      <h2>Hero</h2>
+      <div class="wallet"><span class="coin"></span><b class="walN">0</b></div>
+      <div class="heroes" id="heroes"></div>
+      <button class="ghost" id="heroBack">Back</button>
+    </div>
+  </div>
+
+  <div class="ov" id="weap">
+    <div class="card wide scrollable">
+      <h2>Weapons</h2>
+      <div class="wallet"><span class="coin"></span><b class="walN">0</b></div>
+      <div class="sh">Special powers</div>
+      <div class="items" id="items"></div>
+      <div class="sh">Upgrade the power-ups you find in the levels</div>
+      <div class="items" id="ups"></div>
+      <button class="ghost" id="weapBack">Back</button>
+    </div>
+  </div>
+
   <div class="ov" id="shop">
     <div class="card wide scrollable">
       <h2>Shop</h2>
-      <div class="wallet"><span class="coin"></span><b id="wal2">0</b></div>
-      <div class="sh">Special powers</div>
-      <div class="items" id="items"></div>
+      <div class="wallet"><span class="coin"></span><b class="walN">0</b></div>
       <div class="sh">Get coins</div>
       <div class="packs" id="packs"></div>
       <span class="hint" id="iapNote"></span>
@@ -214,7 +267,8 @@ button:disabled{opacity:.45;cursor:default}
 
 <script>
 {
-const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+const cv = document.getElementById('cv'), mainCtx = cv.getContext('2d');
+let ctx = mainCtx;   // swapped briefly to draw hero previews
 const $ = id => document.getElementById(id);
 
 const TW = 60, TH = 64, LAG = 140;
@@ -245,8 +299,9 @@ function applyRemote() {
   const b = c.banner || {}, bn = $('banner');
   bn.hidden = !(b.on && b.text); bn.textContent = b.text || '';
   const m = c.maintenance || {};
-  if (m.on) { $('maintText').textContent = m.text || 'We are updating the game. Back soon!'; show('maint'); if (G && G.state === 'play') G.state = 'menu'; }
+  if (m.on) { $('maintText').textContent = m.text || 'We are updating the game. Back soon!'; if (!$('splash').classList.contains('on')) show('maint'); if (G && G.state === 'play') G.state = 'menu'; }
   else if ($('maint').classList.contains('on')) show('menu');
+  if (m.on && $('splash').classList.contains('on')) SPLASH_TO = 'maint';
   if ($('levels').classList.contains('on')) grid();
 }
 async function syncRemote() {
@@ -296,35 +351,118 @@ let WAL = readJSON('rr-wallet', null) || {coins: 0, inv: {}};
 if (!WAL.inv) WAL.inv = {};
 function saveWal() {
   writeJSON('rr-wallet', WAL);
-  for (const id of ['wal1', 'wal2']) { const e = $(id); if (e) e.textContent = WAL.coins.toLocaleString('en'); }
+  const t = WAL.coins.toLocaleString('en');
+  $('wal1').textContent = t; for (const e of document.querySelectorAll('.walN')) e.textContent = t;
 }
 // coins picked up in a run go into the wallet once, even if the runner is brought back and the run goes on
 function bank() { if (!G) return; const add = G.coins - (G.banked || 0); if (add > 0) { WAL.coins += add; G.banked = G.coins; saveWal(); } }
 const coinIcon = () => { const c = document.createElement('span'); c.className = 'coin'; return c; };
-let shopFrom = 'menu';
-function openShop(from) { shopFrom = from; renderShop(); show('shop'); }
-function renderShop() {
+/* ---------- windows: hero, weapons, shop ---------- */
+let winFrom = 'menu';
+function openWin(id, from) { winFrom = from || 'menu'; ({hero: renderHero, weap: renderWeap, shop: renderShop})[id](); show(id); }
+function closeWin() {
+  if (winFrom === 'over') { $('lifeRev').hidden = !(WAL.inv.life > 0); $('lifeN').textContent = WAL.inv.life || 0; }
+  show(winFrom);
+}
+const priceBtn = (price, can, onBuy, label) => {
+  const b = document.createElement('button'); b.type = 'button';
+  if (label) b.append(label + ' '); b.append(coinIcon(), String(price)); b.disabled = !can; b.onclick = onBuy; return b;
+};
+function pay(price) {
+  if (WAL.coins < price) return false;
+  WAL.coins -= price; saveWal(); initAudio();
+  snd(660, 0.1, 'triangle', 0.06); setTimeout(() => snd(990, 0.15, 'triangle', 0.06), 80);
+  return true;
+}
+
+// weapons: buy special powers, and upgrade every power that lasts a while (+0.5 s a level, 10 levels)
+const UPG = [
+  {id: 'car', icon: '🚗', name: 'Car'}, {id: 'saw', icon: '🪚', name: 'Chainsaw'},
+  {id: 'fly', icon: '🪽', name: 'Flight'}, {id: 'turbo', icon: '⚡', name: 'Turbo'},
+  {id: 'scooter', icon: '🛴', name: 'Scooter'}, {id: 'magnet', icon: '🧲', name: 'Magnet'}];
+const MAXUP = 10, upCost = lv => 50 + 20 * lv, upLv = id => Math.min(MAXUP, (WAL.up && WAL.up[id]) | 0);
+const dur = id => DUR[id] + 0.5 * upLv(id);
+function upRow(id) {
+  const lv = upLv(id), row = document.createElement('div'), pips = document.createElement('div'), info = document.createElement('small');
+  row.className = 'upg'; pips.className = 'pips';
+  for (let k = 0; k < MAXUP; k++) { const i = document.createElement('i'); if (k < lv) i.className = 'on'; pips.append(i); }
+  info.textContent = dur(id).toFixed(1).replace('.0', '') + ' s';
+  row.append(pips, info);
+  if (lv < MAXUP) row.append(priceBtn(upCost(lv), WAL.coins >= upCost(lv), () => {
+    if (!pay(upCost(upLv(id)))) return;
+    WAL.up = WAL.up || {}; WAL.up[id] = upLv(id) + 1; saveWal(); renderWeap();
+  }, '+0.5 s'));
+  else { const m = document.createElement('small'); m.textContent = 'Max'; m.className = 'own'; row.append(m); }
+  return row;
+}
+function itemCard(icon, name, desc, extra, buy) {
+  const d = document.createElement('div'), ic = document.createElement('div'), tx = document.createElement('div'), b = document.createElement('b'), sm = document.createElement('small');
+  d.className = 'item'; ic.className = 'ic'; ic.textContent = icon;
+  b.append(name); if (extra) { const own = document.createElement('span'); own.className = 'own'; own.textContent = extra; b.append(own); }
+  sm.textContent = desc; tx.append(b, sm); d.append(ic, tx);
+  if (buy) d.append(buy); else d.append(document.createElement('span'));
+  return d;
+}
+function renderWeap() {
   saveWal();
   $('items').replaceChildren(...SHOP.map(it => {
-    const d = document.createElement('div'), ic = document.createElement('div'), tx = document.createElement('div'), b = document.createElement('b'), own = document.createElement('span'), sm = document.createElement('small');
-    d.className = 'item'; ic.className = 'ic'; ic.textContent = it.icon; own.className = 'own';
-    own.textContent = WAL.inv[it.id] ? '  × ' + WAL.inv[it.id] : '';
-    b.append(it.name, own); sm.textContent = it.desc; tx.append(b, sm);
-    const btn = document.createElement('button'); btn.type = 'button'; btn.append(coinIcon(), String(it.price)); btn.disabled = WAL.coins < it.price;
-    btn.onclick = () => {
-      if (WAL.coins < it.price) return;
-      WAL.coins -= it.price; WAL.inv[it.id] = (WAL.inv[it.id] || 0) + 1; saveWal();
-      initAudio(); snd(660, 0.1, 'triangle', 0.06); setTimeout(() => snd(990, 0.15, 'triangle', 0.06), 80);
-      renderShop();
-    };
-    d.append(ic, tx, btn); return d;
+    const d = itemCard(it.icon, it.name, it.desc, WAL.inv[it.id] ? '  × ' + WAL.inv[it.id] : '',
+      priceBtn(it.price, WAL.coins >= it.price, () => { if (!pay(it.price)) return; WAL.inv[it.id] = (WAL.inv[it.id] || 0) + 1; saveWal(); renderWeap(); }));
+    if (it.id === 'car' || it.id === 'saw') d.append(upRow(it.id));
+    return d;
   }));
+  $('ups').replaceChildren(...UPG.filter(u => u.id !== 'car' && u.id !== 'saw').map(u => {
+    const d = itemCard(u.icon, u.name, 'Found in the levels. Each upgrade adds half a second.', '', null);
+    d.append(upRow(u.id)); return d;
+  }));
+}
+
+// shop: coin packs only
+function renderShop() {
+  saveWal();
   $('packs').replaceChildren(...PACKS.map(([id, n, price]) => {
     const btn = document.createElement('button'), b = document.createElement('b'), pr = document.createElement('span');
     btn.type = 'button'; btn.className = 'ghost'; b.append(coinIcon(), n.toLocaleString('en')); pr.textContent = iapPrice(id) || price;
     btn.append(b, pr); btn.onclick = () => buyPack(id); return btn;
   }));
   $('iapNote').textContent = IAP.ready ? '' : 'Coins are bought in the app, through Google Play or the App Store.';
+}
+
+// heroes: 12 looks, 6 boys and 6 girls; the first is free, the others cost 200 coins each
+const SKINS = [
+  {n: 'Sam', shirt: '#2b2d42', legs: '#1b1c2b', scarf: '#e63946', skin: '#e0a878', hair: '#3a2416', style: 'short'},
+  {n: 'Lina', shirt: '#e05a9a', legs: '#3a2440', scarf: '#7b4dd6', skin: '#e8b48a', hair: '#1b1418', style: 'long'},
+  {n: 'Omar', shirt: '#2f8f4a', legs: '#24303a', scarf: '#ffd23f', skin: '#c68a5a', hair: '#2a1a10', style: 'cap', cap: '#e63946'},
+  {n: 'Maya', shirt: '#2ec4b6', legs: '#23405a', scarf: '#ff9f1c', skin: '#f2c8a0', hair: '#e8b84a', style: 'pony'},
+  {n: 'Zaid', shirt: '#ff7a1a', legs: '#2a2a33', scarf: '#2a9df4', skin: '#8a5a3a', hair: '#141010', style: 'curly'},
+  {n: 'Noor', shirt: '#ffd23f', legs: '#4a3a7a', scarf: '#e63946', skin: '#d9a072', hair: '#5a3418', style: 'bun'},
+  {n: 'Adam', shirt: '#2a6fd0', legs: '#1b2433', scarf: '#f4f1ea', skin: '#f0c49a', hair: '#e8c060', style: 'spiky'},
+  {n: 'Sara', shirt: '#f4f1ea', legs: '#2a3a5a', scarf: '#2ec4b6', skin: '#f2c8a8', hair: '#b8401a', style: 'long'},
+  {n: 'Karim', shirt: '#6a3ab8', legs: '#1b1c2b', scarf: '#ffd23f', skin: '#b67a4e', hair: '#1b1418', style: 'band', band: '#e63946'},
+  {n: 'Hana', shirt: '#3a8f8a', legs: '#2a2a3a', scarf: '#f4f1ea', skin: '#e0a878', hair: '#8a3a6a', style: 'hijab'},
+  {n: 'Yousef', shirt: '#c0392b', legs: '#2a2a33', scarf: '#1b1c2b', skin: '#7a4a2c', hair: '#141010', style: 'buzz'},
+  {n: 'Leen', shirt: '#9b59b6', legs: '#2a2440', scarf: '#ffd23f', skin: '#f0c49a', hair: '#3a2416', style: 'pigtails'}
+];
+const SKIN_PRICE = 200;
+const owned = i => i === 0 || (WAL.skins || []).includes(i);
+const skin = () => SKINS[owned(WAL.skin | 0) ? WAL.skin | 0 : 0];
+function renderHero() {
+  saveWal();
+  $('heroes').replaceChildren(...SKINS.map((K, i) => {
+    const d = document.createElement('div'), c = document.createElement('canvas'), nm = document.createElement('span');
+    d.className = 'hero' + ((WAL.skin | 0) === i ? ' sel' : ''); nm.textContent = K.n;
+    c.width = 168; c.height = 192; drawPreview(c, K);
+    let btn;
+    if ((WAL.skin | 0) === i) { btn = document.createElement('button'); btn.type = 'button'; btn.className = 'ghost'; btn.textContent = 'Chosen'; btn.disabled = true; }
+    else if (owned(i)) { btn = document.createElement('button'); btn.type = 'button'; btn.textContent = 'Choose'; btn.onclick = () => { WAL.skin = i; saveWal(); renderHero(); }; }
+    else btn = priceBtn(SKIN_PRICE, WAL.coins >= SKIN_PRICE, () => { if (!pay(SKIN_PRICE)) return; WAL.skins = [...(WAL.skins || []), i]; WAL.skin = i; saveWal(); renderHero(); });
+    d.append(c, nm, btn); return d;
+  }));
+}
+function drawPreview(c, K) {
+  const x = c.getContext('2d'); ctx = x;
+  try { x.setTransform(2, 0, 0, 2, 0, 0); x.translate(42, 88); x.scale(1.15, 1.15); drawFigure(K, 0.6, false, false, false, 0.3); }
+  finally { ctx = mainCtx; }
 }
 
 /* ---------- buying coins: Google Play Billing and Apple In-App Purchase, through cordova-plugin-purchase ---------- */
@@ -640,7 +778,7 @@ function useAbil(id) {
   if (!G || G.state !== 'play' || abActive(id) || !(WAL.inv[id] > 0)) return;
   WAL.inv[id]--; saveWal();
   const p = G.p;
-  if (id === 'car' || id === 'saw') G.pw[id] = DUR[id];
+  if (id === 'car' || id === 'saw') G.pw[id] = dur(id);
   else if (id === 'bombs') { G.bombs = 10; G.bombCd = 0; }
   else if (id === 'decoy') G.decoy = {x: p.x + 20, y: p.y, dead: 0, vx: 0, vy: 0};
   burst(p.x, p.y - 40, 20, '#ffd23f', 240, 200, 0.6, 4);
@@ -819,7 +957,7 @@ function update(dt) {
   for (const q of L.pows) {
     if (q.taken || Math.abs(q.x - p.x) > 26) continue;
     if (p.y > -90 || fl) {
-      q.taken = true; G.pw[q.type] = DUR[q.type];
+      q.taken = true; G.pw[q.type] = dur(q.type);
       if (q.type === 'fly') p.hold = false;
       burst(q.x, q.y, 22, COL[q.type], 260, 200, 0.8, 4);
       snd(523, 0.1, 'triangle', 0.06); setTimeout(() => snd(784, 0.18, 'triangle', 0.06), 90);
@@ -1291,6 +1429,47 @@ function limb(x0, y0, a, len, col, w) {
   ctx.lineTo(kx, ky); ctx.lineTo(kx + Math.sin(a * 0.4) * len * 0.5, ky + len * 0.5); ctx.stroke();
 }
 
+// the runner's body in a given look (feet at 0,0, facing right)
+function drawFigure(K, t, run, sc, fl, sp) {
+  const ph = t * 15;
+  const la = run ? Math.sin(ph) * 0.9 : sc ? 0.1 : fl ? 0.5 : 0.7;
+  const lb = run ? -Math.sin(ph) * 0.9 : sc ? -0.1 : fl ? 0.2 : -0.5;
+  // hair that hangs behind the head goes first
+  if (K.style === 'long') { ctx.fillStyle = K.hair; rr(-10, -64, 12, 28, 6); ctx.fill(); }
+  if (K.style === 'hijab') { ctx.fillStyle = K.hair; rr(-11, -66, 26, 30, 10); ctx.fill(); }
+  limb(-1, -20, lb, 22, K.legs, 6);
+  limb(-2, -40, run ? Math.sin(ph) * 1.1 + Math.PI : 2.4, 18, K.legs, 5);
+  ctx.fillStyle = K.shirt; rr(-9, -47, 18, 29, 8); ctx.fill();
+  ctx.fillStyle = 'rgba(0,0,0,.18)'; ctx.fillRect(-9, -26, 18, 3);
+  ctx.strokeStyle = K.scarf; ctx.lineWidth = 5; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(4, -45); ctx.lineTo(-4, -45);
+  ctx.quadraticCurveTo(-14, -46 + Math.sin(t * 14) * 4, -24 * sp - 4, -42 + Math.sin(t * 14 + 1) * 6);
+  ctx.stroke();
+  ell(3, -57, 11, 11, K.skin);
+  drawHair(K);
+  ell(9, -57, 2, 2, '#1b1c2b');
+  limb(1, -20, la, 22, K.legs, 6);
+  limb(2, -40, run ? -Math.sin(ph) * 1.1 + Math.PI : sc ? 2.2 : 2.6, 18, K.skin, 5);
+}
+function drawHair(K) {
+  const h = K.hair, cap = () => { ctx.fillStyle = h; ctx.beginPath(); ctx.arc(1, -60, 11, Math.PI * 0.95, Math.PI * 2.05); ctx.fill(); };
+  switch (K.style) {
+    case 'short': cap(); break;
+    case 'long': cap(); ctx.fillStyle = h; rr(-9, -62, 8, 16, 4); ctx.fill(); break;
+    case 'pony': cap(); ell(-10, -60, 5, 4, h); line([-12, -60, -20, -52 + Math.sin(G ? G.t * 14 : 0) * 2], h, 5); break;
+    case 'bun': cap(); ell(-3, -70, 6, 6, h); break;
+    case 'curly': for (let k = 0; k < 7; k++) ell(-7 + k * 3, -65 + Math.abs(k - 3) * 1.2, 4.5, 4.5, h); break;
+    case 'spiky': cap(); for (let k = 0; k < 4; k++) poly([-8 + k * 5, -64, -5 + k * 5, -74 + (k % 2) * 3, -2 + k * 5, -64], h); break;
+    case 'cap': cap(); ctx.fillStyle = K.cap; ctx.beginPath(); ctx.arc(1, -61, 11.5, Math.PI, Math.PI * 2); ctx.fill(); ctx.fillRect(1, -63, 16, 4); break;
+    case 'band': cap(); ctx.fillStyle = K.band; ctx.fillRect(-9, -62, 21, 4); break;
+    case 'buzz': ctx.globalAlpha *= 0.7; cap(); ctx.globalAlpha /= 0.7; break;
+    case 'pigtails': cap(); ell(-10, -56, 5, 6, h); ell(-8, -48, 4, 5, h); break;
+    case 'hijab': {
+      ctx.fillStyle = h; ctx.beginPath(); ctx.arc(2, -57, 13, Math.PI * 0.75, Math.PI * 2.15); ctx.fill();
+      ell(5, -56, 7, 9, K.skin); break;
+    }
+  }
+}
 function drawDecoy(dc) {
   const t = G.t, ph = t * 15, run = !dc.dead && dc.y > -2;
   ctx.save(); ctx.translate(dc.x, dc.y);
@@ -1349,23 +1528,7 @@ function drawPlayer() {
       ctx.restore();
     }
   }
-  const run = p.gr && !sc && p.stun <= 0, ph = t * 15;
-  const la = run ? Math.sin(ph) * 0.9 : sc ? 0.1 : fl ? 0.5 : 0.7;
-  const lb = run ? -Math.sin(ph) * 0.9 : sc ? -0.1 : fl ? 0.2 : -0.5;
-  limb(-1, -20, lb, 22, '#1b1c2b', 6);
-  limb(-2, -40, run ? Math.sin(ph) * 1.1 + Math.PI : 2.4, 18, '#1b1c2b', 5);
-  ctx.fillStyle = '#2b2d42'; rr(-9, -47, 18, 29, 8); ctx.fill();
-  ctx.fillStyle = '#ffd23f'; ctx.fillRect(-9, -26, 18, 3);
-  ctx.strokeStyle = '#e63946'; ctx.lineWidth = 5; ctx.lineCap = 'round';
-  ctx.beginPath(); ctx.moveTo(4, -45); ctx.lineTo(-4, -45);
-  const sp = Math.min(1, p.vx / 300) + (fl ? 0.4 : 0);
-  ctx.quadraticCurveTo(-14, -46 + Math.sin(t * 14) * 4, -24 * sp - 4, -42 + Math.sin(t * 14 + 1) * 6);
-  ctx.stroke();
-  ell(3, -57, 11, 11, '#e0a878');
-  ctx.fillStyle = '#3a2416'; ctx.beginPath(); ctx.arc(1, -60, 11, Math.PI * 0.95, Math.PI * 2.05); ctx.fill();
-  ell(9, -57, 2, 2, '#1b1c2b');
-  limb(1, -20, la, 22, '#2b2d42', 6);
-  limb(2, -40, run ? -Math.sin(ph) * 1.1 + Math.PI : sc ? 2.2 : 2.6, 18, '#e0a878', 5);
+  drawFigure(skin(), t, p.gr && !sc && p.stun <= 0, sc, fl, Math.min(1, p.vx / 300) + (fl ? 0.4 : 0));
   if (p.stun > 0) for (let k = 0; k < 3; k++) { const a = t * 8 + k * 2.1; ell(3 + Math.cos(a) * 14, -74 + Math.sin(a) * 4, 3, 3, '#ffd23f'); }
   if (G.pw.saw) {
     // chainsaw held out in front, teeth running
@@ -1410,6 +1573,8 @@ function draw() {
 /* ---------- HUD ---------- */
 let powKey = '';
 function hud() {
+  // the score bar only shows while a level is on screen
+  $('hud').style.visibility = ['play', 'dead', 'pause', 'over', 'win'].includes(G.state) ? '' : 'hidden';
   $('score').textContent = score();
   $('coins').textContent = G.coins;
   const pr = Math.min(1, Math.max(0, (G.p.x - G.start) / (L.finX - G.start)));
@@ -1424,7 +1589,7 @@ function hud() {
   for (const k of ks) {
     const e = $('pt-' + k), b = $('pb-' + k);
     if (e) e.textContent = Math.ceil(G.pw[k]) + 's';
-    if (b) b.style.width = (G.pw[k] / DUR[k] * 100) + '%';
+    if (b) b.style.width = Math.min(100, G.pw[k] / dur(k) * 100) + '%';
   }
 }
 
@@ -1439,10 +1604,11 @@ function grid() {
 
 /* ---------- flow ---------- */
 function show(id) {
-  for (const o of ['menu', 'levels', 'over', 'win', 'pause', 'maint', 'shop', 'ad']) $(o).classList.toggle('on', o === id);
+  for (const o of ['splash', 'menu', 'levels', 'over', 'win', 'pause', 'maint', 'shop', 'ad', 'hero', 'weap']) $(o).classList.toggle('on', o === id);
   const b = id && $(id).querySelector(id === 'levels' ? '#grid button:not(:disabled)' : 'button:not([hidden])');
   if (b) setTimeout(() => b.focus({preventScroll: true}), 50);
 }
+let SPLASH_TO = 'menu';
 const maintOn = () => !!(REMOTE.config.maintenance && REMOTE.config.maintenance.on);
 function play(n) {
   if (maintOn()) { show('maint'); return; }
@@ -1486,13 +1652,11 @@ $('toLv1').addEventListener('click', levels);
 $('toLv2').addEventListener('click', levels);
 $('resume').addEventListener('click', () => { G.state = 'play'; show(null); });
 $('noticeX').addEventListener('click', () => { $('notice').hidden = true; });
-$('shopBtn').addEventListener('click', () => openShop('menu'));
-$('shopBtn2').addEventListener('click', () => openShop('levels'));
-$('shopBtn3').addEventListener('click', () => openShop('over'));
-$('shopBack').addEventListener('click', () => {
-  if (shopFrom === 'over') { $('lifeRev').hidden = !(WAL.inv.life > 0); $('lifeN').textContent = WAL.inv.life || 0; }
-  show(shopFrom);
-});
+$('heroBtn').addEventListener('click', () => openWin('hero', 'menu'));
+$('weapBtn').addEventListener('click', () => openWin('weap', 'menu'));
+$('shopBtn').addEventListener('click', () => openWin('shop', 'menu'));
+$('weapBtn3').addEventListener('click', () => openWin('weap', 'over'));
+for (const id of ['heroBack', 'weapBack', 'shopBack']) $(id).addEventListener('click', closeWin);
 $('adRev').addEventListener('click', async () => { $('adRev').disabled = true; const ok = await watchAd(); $('adRev').disabled = false; if (ok) { G.state = 'over'; revive('ad'); } else show('over'); });
 $('lifeRev').addEventListener('click', () => revive('life'));
 document.addEventListener('visibilitychange', () => {
@@ -1504,6 +1668,8 @@ function start() {
   try { prog = JSON.parse(localStorage.getItem('gc-progress') || '{}') || {}; } catch (e) { prog = {}; }
   reset(0); resize();
   initOnline(); saveWal(); initIAP();
+  // loading screen for two seconds, then the home screen
+  setTimeout(() => { if ($('splash').classList.contains('on')) show(maintOn() ? 'maint' : 'menu'); }, 2000);
   requestAnimationFrame(t => { last = t; requestAnimationFrame(loop); });
 }
 start();
