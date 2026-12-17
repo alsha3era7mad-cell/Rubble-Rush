@@ -1,0 +1,47 @@
+# Rubble Rush: where we are
+
+Last updated: 17 Dec 2026.
+
+## The pieces
+
+| What | Where |
+|---|---|
+| Game code (the source of truth) | this repo: `www/index.html`, fonts in `www/fonts/` |
+| Android and iOS projects | this repo: `android/`, `ios/` (Capacitor 9) |
+| Playable test copy in Claude | https://claude.ai/artifact/LPHubuGEmVgX4Qe4J3xnkb (updated from `www/` after each change) |
+| Database (settings, stats, notices) | Supabase project `ground-collapse` (ref `gtwuapvyqhfyyiatlzib`, Frankfurt) |
+| Admin dashboard (code) | https://github.com/alsha3era7mad-cell/ground-collapse-dashboard |
+| Admin dashboard (site) | https://alsha3era7mad-cell.github.io/ground-collapse-dashboard/ (needs GitHub Pages switched on: Settings, Pages, main, root) |
+
+App id: `com.rubblerush.game`. The Capacitor CLI needs Node 24: `npx -y node@24 node_modules/@capacitor/cli/bin/capacitor sync`.
+
+## What the game has
+
+- 3-second splash with a big still picture of the chosen hero, then the home screen: a sunny scene where the hero keeps running while the ground breaks up behind him, a big Play button and four windows.
+- 50 stages on 10 islands (5 each), shown as an island map. Stages unlock in order. After the last stage of an island the hero rides a bike over a bridge to the next island and its first stage starts. Difficulty rises smoothly over the 50 stages (`diff()`); the dashboard can override any stage.
+- Islands: Happy Farm, Sunny Beach, Pine Forest, Big City, Desert Canyon, Deep Jungle, Pyramids, Snowy Peaks, Volcano, Moon Base (`ISLANDS`). Five more worlds exist but are unused: Savanna, Swamp, Arctic, Night City, Haunted Woods.
+- Touching anything is fatal. Animals, vehicles and other moving things charge at the hero; rocks, cactus and other obstacles stay put.
+- One wallet: coins from every stage add up.
+- Hero window: 12 looks (6 boys, 6 girls), no names; the first is free, the others 200 coins.
+- Weapons window: stunt double 500, car 50, 10 bombs 70, chainsaw 60, extra life 1000. Bought powers appear as buttons during a run.
+- Upgrades window: car, chainsaw, flight, turbo, scooter, magnet; +0.5 s a level, 10 levels (+5 s); 50 coins, then 20 more each level.
+- Shop window: coin packs only: 500 = 0.75 JOD, 1,000 = 1.40, 2,000 = 2.50, 5,000 = 5, 10,000 = 9, 20,000 = 17. Product ids `coins_500` ... `coins_20000` (consumable).
+- After a fall: carry on from the same place once per run by watching a rewarded ad, or by spending an extra life.
+- Flight power-up lasts 5 s (also set in the database).
+- Fonts: Luckiest Guy (headings) and Fredoka (text), bundled, so they work offline.
+- Online (optional, the game works offline): per-stage difficulty, power-up times, banner, maintenance mode, latest notice, and a log of every run for the dashboard stats.
+
+## Not done yet (in order)
+
+1. Build in the cloud: GitHub Actions for Android (APK/AAB), Codemagic for iOS (no Mac needed).
+2. App icon, splash image and store screenshots.
+3. Privacy policy page (can live on GitHub Pages).
+4. AdMob account and rewarded ad unit id: put it in `ADMOB_REWARDED_ID` and add `@capacitor-community/admob`. Until then a 5-second test ad shows.
+5. Create the six coin products in Google Play Console and App Store Connect with the ids above.
+6. Signing: Android upload key (kept as a GitHub secret), App Store Connect API key in Codemagic.
+7. Upload to Google Play (testing track first) and TestFlight, then release.
+8. Dashboard: add shop prices and the new windows if they should be controlled from there.
+
+## Tests
+
+Browser tests were run with Playwright during development (splash, home, islands, bike ride, shop, powers, revive, online settings). Open the page with `#test` to reach `window.__rr` (startRide, play, win, state, stage) from the console.
