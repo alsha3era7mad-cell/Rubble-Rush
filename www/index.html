@@ -76,28 +76,34 @@ button:disabled{opacity:.45;cursor:default}
 #abil[hidden]{display:none}
 #abil button{pointer-events:auto;width:58px;height:58px;min-height:0;border-radius:16px;font-size:26px;position:relative;background:rgba(42,22,34,.85);color:#fff;border:2px solid #ffd23f;padding:0}
 #abil button i{position:absolute;top:-7px;right:-7px;background:#ffd23f;color:#2a1622;font:900 12px Nunito,sans-serif;border-radius:99px;min-width:22px;height:22px;display:grid;place-items:center;font-style:normal}
-#splash{background:radial-gradient(circle at 50% 38%,#3d6f9e,#1d2f45 72%);z-index:20}
+#splash{background:linear-gradient(160deg,#ff8fb1 0%,#ffc86b 35%,#8ee6ff 70%,#7c9cff 100%);z-index:20}
 .spl{display:grid;justify-items:center;gap:22px}
-.logo{font:400 clamp(44px,13vw,64px)/1 "Lilita One",Nunito,sans-serif;color:#ffd23f;text-shadow:0 4px 0 #9a5a00,0 12px 30px rgba(0,0,0,.45);margin:0;letter-spacing:1px}
+.logo{font:400 clamp(46px,14vw,68px)/1 "Lilita One",Nunito,sans-serif;color:#fff;text-shadow:0 4px 0 #ff5d8f,0 8px 0 #ffb020,0 14px 26px rgba(80,20,60,.35);margin:0;letter-spacing:1px;-webkit-text-stroke:1.5px #ff5d8f}
 .spl .logo{animation:drop .9s cubic-bezier(.3,1.6,.5,1) both}
 @keyframes drop{from{transform:translateY(-70px) scale(.8);opacity:0}}
 .crumb{display:flex;gap:4px;position:relative;padding-top:30px}
-.crumb i{width:36px;height:26px;background:#c98a52;border-top:7px solid #f2c48d;border-radius:3px;animation:fall 2s ease-in infinite;animation-delay:calc(var(--d) * .16s)}
+.crumb i{width:36px;height:26px;background:var(--c);border-top:7px solid rgba(255,255,255,.7);border-radius:6px;box-shadow:0 4px 0 rgba(0,0,0,.12);animation:fall 2s ease-in infinite;animation-delay:calc(var(--d) * .16s)}
 @keyframes fall{0%,35%{transform:none;opacity:1}65%{transform:translateY(70px) rotate(28deg);opacity:0}100%{transform:translateY(70px);opacity:0}}
 .crumb b{position:absolute;top:-6px;left:0;font-size:34px;transform:scaleX(-1);animation:dash 2s linear infinite}
 @keyframes dash{from{left:-10px}to{left:calc(100% - 30px)}}
-.loadbar{width:220px;height:10px;background:rgba(0,0,0,.35);border-radius:9px;overflow:hidden}
-.loadbar i{display:block;height:100%;width:0;background:#ffd23f;border-radius:9px;animation:load 2s linear forwards}
+.loadbar{width:220px;height:14px;background:rgba(255,255,255,.55);border-radius:9px;overflow:hidden;border:3px solid #fff;box-shadow:0 4px 10px rgba(80,20,60,.2)}
+.loadbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff5d8f,#ffb020,#2ecc71,#3fa9f5);border-radius:9px;animation:load 2s linear forwards}
 @keyframes load{to{width:100%}}
-.home{width:min(440px,100%);display:grid;justify-items:center;gap:16px;text-align:center;max-height:100%;overflow-y:auto}
-.home .tag{margin:-6px 0 0;color:#f3d9c4;font-weight:700;font-size:15px;text-shadow:0 2px 6px rgba(0,0,0,.6)}
-.bigplay{width:156px;height:156px;border-radius:50%;font:400 44px "Lilita One",Nunito,sans-serif;box-shadow:0 9px 0 #b8860b,0 20px 40px rgba(0,0,0,.45);animation:pulse 1.6s ease-in-out infinite}
+#menu{background:transparent;padding-top:max(14px,env(safe-area-inset-top));padding-bottom:max(14px,env(safe-area-inset-bottom))}
+.home{width:min(460px,100%);height:100%;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.home .mid{flex:1;display:grid;place-items:center;min-height:0;padding-bottom:16vh}
+.home .tag{margin:-4px 0 0;color:#fff;font-weight:900;font-size:15px;text-shadow:0 2px 0 rgba(30,80,140,.5),0 2px 10px rgba(0,0,0,.25)}
+.bigplay{width:150px;height:150px;border-radius:50%;font:400 44px "Lilita One",Nunito,sans-serif;color:#fff;background:radial-gradient(circle at 35% 30%,#ffe36e,#ff9f1c 60%,#ff5d5d);border:6px solid #fff;text-shadow:0 3px 0 rgba(160,60,0,.45);box-shadow:0 8px 0 #d9480f,0 18px 36px rgba(120,40,0,.35);animation:pulse 1.6s ease-in-out infinite}
 .bigplay:active{transform:translateY(5px);box-shadow:0 4px 0 #b8860b}
 @keyframes pulse{50%{transform:scale(1.06)}}
 @media (prefers-reduced-motion:reduce){.bigplay,.crumb i,.crumb b,.spl .logo{animation:none}.loadbar i{animation-duration:.01s}}
-.tabs3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%}
-.tabs3 button{min-height:92px;display:grid;justify-items:center;align-content:center;gap:4px;background:rgba(42,22,34,.92);color:#fff6e8;font-size:16px;border:2px solid #5a3448}
-.tabs3 button span{font-size:32px;line-height:1}
+.tabs3{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%}
+.tabs3 button{min-height:88px;display:grid;justify-items:center;align-content:center;gap:4px;background:var(--t);color:#fff;font-size:14px;border:3px solid #fff;border-radius:20px;text-shadow:0 2px 0 rgba(0,0,0,.2);box-shadow:0 5px 0 rgba(0,0,0,.15),0 10px 20px rgba(0,0,0,.15);padding:6px 2px}
+.tabs3 button span{font-size:30px;line-height:1;text-shadow:none}
+.home .wallet{background:linear-gradient(180deg,#fff6c9,#ffd23f);color:#5a3500;border:3px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.18)}
+.home .hint{color:#fff;opacity:.95;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.45)}
+.win-upg{--hd:linear-gradient(135deg,#3b82f6,#06b6d4)}
+.win-lv{--hd:linear-gradient(135deg,#f472b6,#fb923c)}
 .heroes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .hero{background:#3a2030;border:2px solid transparent;border-radius:14px;padding:8px 6px;display:grid;justify-items:center;gap:4px;font-size:14px;font-weight:900}
 .hero.sel{border-color:#ffd23f}
@@ -189,7 +195,7 @@ button:disabled{opacity:.45;cursor:default}
   <div class="ov on" id="splash" aria-label="Loading">
     <div class="spl">
       <h1 class="logo">Rubble Rush</h1>
-      <div class="crumb" aria-hidden="true"><b>🏃</b><i style="--d:0"></i><i style="--d:1"></i><i style="--d:2"></i><i style="--d:3"></i><i style="--d:4"></i><i style="--d:5"></i></div>
+      <div class="crumb" aria-hidden="true"><b>🏃</b><i style="--d:0;--c:#ff5d8f"></i><i style="--d:1;--c:#ffb020"></i><i style="--d:2;--c:#2ecc71"></i><i style="--d:3;--c:#3fa9f5"></i><i style="--d:4;--c:#a855f7"></i><i style="--d:5;--c:#ff7a1a"></i></div>
       <div class="loadbar"><i></i></div>
     </div>
   </div>
@@ -200,20 +206,21 @@ button:disabled{opacity:.45;cursor:default}
       <p class="tag">Run. Jump. Don’t touch anything. The ground is falling behind you!</p>
       <div class="banner" id="banner" dir="auto" hidden></div>
       <div class="wallet"><span class="coin"></span><b id="wal1">0</b></div>
-      <button class="bigplay" id="go">Play</button>
+      <div class="mid"><button class="bigplay" id="go">Play</button></div>
       <div class="tabs3">
-        <button type="button" id="heroBtn"><span>🧑</span>Hero</button>
-        <button type="button" id="weapBtn"><span>⚔️</span>Weapons</button>
-        <button type="button" id="shopBtn"><span>🪙</span>Shop</button>
+        <button type="button" id="heroBtn" style="--t:linear-gradient(160deg,#c084fc,#ec4899)"><span>🧑</span>Hero</button>
+        <button type="button" id="weapBtn" style="--t:linear-gradient(160deg,#fb923c,#ef4444)"><span>⚔️</span>Weapons</button>
+        <button type="button" id="upgBtn" style="--t:linear-gradient(160deg,#60a5fa,#0891b2)"><span>🚀</span>Upgrades</button>
+        <button type="button" id="shopBtn" style="--t:linear-gradient(160deg,#34d399,#059669)"><span>🪙</span>Shop</button>
       </div>
       <span class="hint">Tap to jump, double tap for a big jump. On a computer: Space or Up arrow.</span>
     </div>
   </div>
 
   <div class="ov" id="levels">
-    <div class="card wide">
-      <h2>Choose a level</h2>
-      <div id="grid" class="scrollable"></div>
+    <div class="card wide win win-lv">
+      <div class="whead"><h2>Levels</h2><div class="wallet"><span class="coin"></span><b class="walN">0</b></div></div>
+      <div class="wbody"><div id="grid" class="scrollable"></div></div>
       <button class="ghost" id="lvBack">Back</button>
     </div>
   </div>
@@ -278,10 +285,19 @@ button:disabled{opacity:.45;cursor:default}
       <div class="wbody">
         <div class="sh">Special powers</div>
         <div class="items" id="items"></div>
-        <div class="sh">Upgrade the power-ups you find in the levels</div>
-        <div class="items" id="ups"></div>
       </div>
       <button class="ghost" id="weapBack">Back</button>
+    </div>
+  </div>
+
+  <div class="ov" id="upg">
+    <div class="card wide scrollable win win-upg">
+      <div class="whead"><h2>Upgrades</h2><div class="wallet"><span class="coin"></span><b class="walN">0</b></div></div>
+      <div class="wbody">
+        <div class="sh">Each upgrade makes a power last half a second longer, up to 5 seconds more.</div>
+        <div class="items" id="ups"></div>
+      </div>
+      <button class="ghost" id="upgBack">Back</button>
     </div>
   </div>
 
@@ -411,7 +427,7 @@ function bank() { if (!G) return; const add = G.coins - (G.banked || 0); if (add
 const coinIcon = () => { const c = document.createElement('span'); c.className = 'coin'; return c; };
 /* ---------- windows: hero, weapons, shop ---------- */
 let winFrom = 'menu';
-function openWin(id, from) { winFrom = from || 'menu'; ({hero: renderHero, weap: renderWeap, shop: renderShop})[id](); show(id); }
+function openWin(id, from) { winFrom = from || 'menu'; ({hero: renderHero, weap: renderWeap, upg: renderUpg, shop: renderShop})[id](); show(id); }
 function closeWin() {
   if (winFrom === 'over') { $('lifeRev').hidden = !(WAL.inv.life > 0); $('lifeN').textContent = WAL.inv.life || 0; }
   show(winFrom);
@@ -443,7 +459,7 @@ function upRow(id) {
   row.append(pips, info);
   if (lv < MAXUP) row.append(priceBtn(upCost(lv), WAL.coins >= upCost(lv), () => {
     if (!pay(upCost(upLv(id)))) return;
-    WAL.up = WAL.up || {}; WAL.up[id] = upLv(id) + 1; saveWal(); renderWeap();
+    WAL.up = WAL.up || {}; WAL.up[id] = upLv(id) + 1; saveWal(); renderUpg();
   }, '+0.5 s'));
   else { const m = document.createElement('small'); m.textContent = 'Max'; m.className = 'own'; row.append(m); }
   return row;
@@ -462,13 +478,13 @@ function renderWeap() {
   $('items').replaceChildren(...SHOP.map(it => {
     const d = itemCard(it.icon, it.name, it.desc, WAL.inv[it.id] ? '  × ' + WAL.inv[it.id] : '',
       priceBtn(it.price, WAL.coins >= it.price, () => { if (!pay(it.price)) return; WAL.inv[it.id] = (WAL.inv[it.id] || 0) + 1; saveWal(); renderWeap(); }));
-    if (it.id === 'car' || it.id === 'saw') d.append(upRow(it.id));
     return d;
   }));
-  $('ups').replaceChildren(...UPG.filter(u => u.id !== 'car' && u.id !== 'saw').map(u => {
-    const d = itemCard(u.icon, u.name, 'Found in the levels. Each upgrade adds half a second.', '', null);
-    d.append(upRow(u.id)); return d;
-  }));
+}
+const UPG_DESC = {car: 'Bought in Weapons.', saw: 'Bought in Weapons.', fly: 'Found in the levels.', turbo: 'Found in the levels.', scooter: 'Found in the levels.', magnet: 'Found in the levels.'};
+function renderUpg() {
+  saveWal();
+  $('ups').replaceChildren(...UPG.map(u => { const d = itemCard(u.icon, u.name, UPG_DESC[u.id], '', null); d.append(upRow(u.id)); return d; }));
 }
 
 // shop: coin packs only
@@ -516,15 +532,15 @@ const skin = () => SKINS[owned(WAL.skin | 0) ? WAL.skin | 0 : 0];
 function renderHero() {
   saveWal();
   $('heroes').replaceChildren(...SKINS.map((K, i) => {
-    const d = document.createElement('div'), c = document.createElement('canvas'), nm = document.createElement('span');
-    d.className = 'hero' + ((WAL.skin | 0) === i ? ' sel' : ''); nm.textContent = K.n;
+    const d = document.createElement('div'), c = document.createElement('canvas');
+    d.className = 'hero' + ((WAL.skin | 0) === i ? ' sel' : ''); d.setAttribute('aria-label', 'Hero ' + (i + 1));
     c.width = 168; c.height = 192; drawPreview(c, K);
     let btn;
     if ((WAL.skin | 0) === i) { btn = document.createElement('span'); btn.className = 'chosen'; btn.textContent = 'Chosen'; }
     else if (owned(i)) { btn = document.createElement('button'); btn.type = 'button'; btn.textContent = 'Choose'; btn.className = 'pick'; btn.onclick = () => { WAL.skin = i; saveWal(); renderHero(); }; }
     else btn = priceBtn(SKIN_PRICE, WAL.coins >= SKIN_PRICE, () => { if (!pay(SKIN_PRICE)) return; WAL.skins = [...(WAL.skins || []), i]; WAL.skin = i; saveWal(); renderHero(); });
     const st = document.createElement('div'); st.className = 'stage'; st.style.setProperty('--bg', HERO_BG[i % HERO_BG.length]); st.append(c);
-    d.append(st, nm, btn); return d;
+    d.append(st, btn); return d;
   }));
 }
 function drawPreview(c, K) {
@@ -632,6 +648,21 @@ const SP = {
 };
 
 let W, H, dpr, S, viewW, gSY, layers = [], L, G, last = 0, audio = null, TM = THEMES[0];
+const HOME_THEME = {name: 'Home', sky: ['#36a3f7', '#8fd8ff', '#fff4b8'], sun: '#fff1a0', far: ['dunes', '#9be15d'], near: ['round', '#38b95a'],
+  abyss: ['#5ccf6a', '#2e9e48'], tile: ['#7cc24f', '#a6e070', '#d9915a', '#6a3e1e'], mark: 'grass', obs: [], mote: ['rgba(255,255,255,.75)', 0]};
+const horizon = () => (G && G.state === 'demo' ? 0.74 : 0.6);
+const zoom = () => (G && G.state === 'demo' ? 1.6 : 1);   // the home scene is drawn closer, so the hero stands out
+// behind the home screen: endless solid ground, no obstacles, the chosen hero running
+function startDemo() {
+  TM = HOME_THEME;
+  const N = 4000;
+  L = {n: -1, N, D: {speed: 190, ramp: 0, chase: 0, ov: 1}, solid: new Array(N).fill(true), obs: [], coins: [], pows: [], finX: 1e9};
+  const x0 = 8 * TW + 30;
+  G = {state: 'demo', t: 0, start: x0, front: -1e9, ci: 0, crum: new Float32Array(N).fill(-1),
+    p: {x: x0, y: 0, vy: 0, vx: 190, gr: true, coy: 0, dbl: false, stun: 0, hold: false},
+    pw: {}, coins: 0, bonus: 0, buf: 0, shake: 0, parts: [], cam: x0 - 0.35 * 640};
+  if (W) buildLayers();
+}
 let prog = {};
 
 function rng(seed) {
@@ -744,7 +775,7 @@ function resize() {
   cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
   S = Math.min(W / 640, H / 720);
   viewW = W / S;
-  gSY = (H * 0.6) / S;
+  gSY = (H * horizon()) / S;
   buildLayers();
 }
 
@@ -921,6 +952,13 @@ function update(dt) {
   G.shake = Math.max(0, G.shake - dt * 3);
   for (let i = Math.max(0, G.ci - 40); i < G.ci; i++) if (G.crum[i] >= 0) G.crum[i] += dt;
 
+  if (G.state === 'demo') {
+    p.x += p.vx * dt; p.y = 0; p.gr = true;
+    if (p.x > (L.N - 60) * TW) p.x = G.start;
+    G.cam = p.x - viewW / zoom() * 0.35;
+    if (Math.random() < 0.06) burst(p.x - 14, -4, 1, 'rgba(255,255,255,.7)', 40, -20, 0.6, 5);
+    return;
+  }
   if (G.state === 'win') {
     p.vx *= Math.pow(0.2, dt); p.x += p.vx * dt;
     if (Math.random() < 0.5) burst(p.x + (Math.random() - 0.5) * 400, -260, 1, ['#ffd23f', '#e63946', '#7bdff2', '#2ec4b6'][Math.floor(Math.random() * 4)], 120, 300, 2.2, 5);
@@ -1171,7 +1209,7 @@ function drawItem(kind, x, by, w, h, r, col) {
 }
 
 function drawBg() {
-  const hz = H * 0.6;
+  const hz = H * horizon();
   let g = ctx.createLinearGradient(0, 0, 0, hz);
   g.addColorStop(0, TM.sky[0]); g.addColorStop(0.55, TM.sky[1]); g.addColorStop(1, TM.sky[2]);
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
@@ -1614,9 +1652,11 @@ function draw() {
   const d = G.state === 'play' ? danger() : 0;
   const amp = G.shake * 10 + Math.max(0, d - 0.4) * 6;
   const sx = (Math.random() - 0.5) * amp, sy = (Math.random() - 0.5) * amp * 0.6;
-  ctx.setTransform(S * dpr, 0, 0, S * dpr, (-G.cam * S + sx) * dpr, (gSY * S + sy) * dpr);
-  const i0 = Math.max(0, Math.floor(G.cam / TW) - 2), i1 = Math.min(L.N - 1, Math.ceil((G.cam + viewW) / TW) + 2);
-  const x0 = G.cam - 120, x1 = G.cam + viewW + 120;
+  gSY = (H * horizon()) / S;
+  const Z = zoom(), SZ = S * Z, vw = viewW / Z;
+  ctx.setTransform(SZ * dpr, 0, 0, SZ * dpr, (-G.cam * SZ + sx) * dpr, (gSY * S + sy) * dpr);
+  const i0 = Math.max(0, Math.floor(G.cam / TW) - 2), i1 = Math.min(L.N - 1, Math.ceil((G.cam + vw) / TW) + 2);
+  const x0 = G.cam - 120, x1 = G.cam + vw + 120;
   for (let i = i0; i <= i1; i++) if (L.solid[i]) drawTile(i);
   if (L.finX > x0 - 140 && L.finX < x1) drawFinish();
   for (const o of L.obs) if (!o.gone && o.x + o.w > x0 && o.x < x1) drawObs(o);
@@ -1672,7 +1712,8 @@ function grid() {
 
 /* ---------- flow ---------- */
 function show(id) {
-  for (const o of ['splash', 'menu', 'levels', 'over', 'win', 'pause', 'maint', 'shop', 'ad', 'hero', 'weap']) $(o).classList.toggle('on', o === id);
+  if (id === 'menu' && G && G.state !== 'demo') startDemo();
+  for (const o of ['splash', 'menu', 'levels', 'over', 'win', 'pause', 'maint', 'shop', 'ad', 'hero', 'weap', 'upg']) $(o).classList.toggle('on', o === id);
   const b = id && $(id).querySelector(id === 'levels' ? '#grid button:not(:disabled)' : 'button:not([hidden])');
   if (b) setTimeout(() => b.focus({preventScroll: true}), 50);
 }
@@ -1722,9 +1763,10 @@ $('resume').addEventListener('click', () => { G.state = 'play'; show(null); });
 $('noticeX').addEventListener('click', () => { $('notice').hidden = true; });
 $('heroBtn').addEventListener('click', () => openWin('hero', 'menu'));
 $('weapBtn').addEventListener('click', () => openWin('weap', 'menu'));
+$('upgBtn').addEventListener('click', () => openWin('upg', 'menu'));
 $('shopBtn').addEventListener('click', () => openWin('shop', 'menu'));
 $('weapBtn3').addEventListener('click', () => openWin('weap', 'over'));
-for (const id of ['heroBack', 'weapBack', 'shopBack']) $(id).addEventListener('click', closeWin);
+for (const id of ['heroBack', 'weapBack', 'upgBack', 'shopBack']) $(id).addEventListener('click', closeWin);
 $('adRev').addEventListener('click', async () => { $('adRev').disabled = true; const ok = await watchAd(); $('adRev').disabled = false; if (ok) { G.state = 'over'; revive('ad'); } else show('over'); });
 $('lifeRev').addEventListener('click', () => revive('life'));
 document.addEventListener('visibilitychange', () => {
