@@ -35,7 +35,7 @@ jobs:
 
       - name: Check the real AdMob ids are in
         run: |
-          if grep -q 3940256099942544 android/app/src/main/res/values/strings.xml || grep -q "android: ''" www/index.html; then
+          if grep -q 3940256099942544 android/app/src/main/res/values/strings.xml || grep -q "android: ''," www/index.html; then
             echo "::error::The AdMob ids are still Google's test ids. Put the real app id in android/app/src/main/res/values/strings.xml and the rewarded ad unit in ADMOB.android in www/index.html."
             exit 1
           fi
