@@ -1,7 +1,10 @@
 # Codemagic builds the iPhone app in the cloud (no Mac needed) and sends it to TestFlight.
 # Before the first run, in Codemagic:
-#   1. Teams, Integrations, Developer Portal: add an App Store Connect API key and name it "rubble-rush".
-#   2. Add this repository as an app, then start the "iOS TestFlight" workflow.
+#   1. Team settings, Team integrations, Developer Portal: add an App Store Connect API key named "rubble-rush".
+#   2. Add this repository as an app. In the app's Environment variables, add CERTIFICATE_PRIVATE_KEY
+#      (an RSA private key kept by the owner, never in this repo) to a group named "ios_signing", marked Secure.
+#   3. Start the "iOS TestFlight" workflow. The signing certificate and App Store profile are made or reused
+#      automatically with the API key.
 workflows:
   ios-testflight:
     name: iOS TestFlight
@@ -12,10 +15,10 @@ workflows:
     environment:
       node: 24
       xcode: latest
-      ios_signing:
-        distribution_type: app_store
-        bundle_identifier: com.rubblerush.game
+      groups:
+        - ios_signing
       vars:
+        BUNDLE_ID: com.rubblerush.game
         XCODE_PROJECT: ios/App/App.xcodeproj
         XCODE_SCHEME: App
     triggering:
@@ -31,6 +34,15 @@ workflows:
         script: npm ci
       - name: Copy the game into the iOS project
         script: npx cap sync ios
+      - name: Get the signing certificate and profile (made on first run)
+        script: |
+          if [ -z "$CERTIFICATE_PRIVATE_KEY" ]; then
+            echo "CERTIFICATE_PRIVATE_KEY is missing: add it to the ios_signing group in this app's Environment variables."
+            exit 1
+          fi
+          keychain initialize
+          app-store-connect fetch-signing-files "$BUNDLE_ID" --type IOS_APP_STORE --create
+          keychain add-certificates
       - name: Use the signing profiles
         script: xcode-project use-profiles
       - name: Set the build number (Codemagic counts up on every build)
