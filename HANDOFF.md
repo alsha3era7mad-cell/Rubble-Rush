@@ -37,16 +37,21 @@ App id: `com.rubblerush.game`. The Capacitor CLI needs Node 24: `npx -y node@24 
 - Bigger on phones: hero x1.3 (`HS`), obstacles x1.3 (`OS`, collisions use the bigger size), coins x1.4 (`CS`), power-ups x1.3. The hero has a face (eyes, brows, nose, smile, ear, cheeks).
 - Online (optional, the game works offline): per-stage difficulty, power-up times, banner, maintenance mode, latest notice, and a log of every run for the dashboard stats.
 
+## Done for publishing
+
+- Android test build in the cloud: `.github/workflows/android.yml` builds a debug APK on every push to main (not for docs-only changes) and puts it on the `android-test` pre-release: https://github.com/alsha3era7mad-cell/Rubble-Rush/releases/download/android-test/rubble-rush-test.apk
+- App icon and splash: drawn from the game art in `assets/` (`icon-only.png`, `splash.png`); every Android and iOS size generated with `npx @capacitor/assets generate` (background `#ffc86b`).
+- Privacy policy (English and Arabic): `docs/privacy.html`, with a small home page `docs/index.html`. Once GitHub Pages is on for this repo (Settings, Pages, branch main, folder /docs) it is at https://alsha3era7mad-cell.github.io/Rubble-Rush/privacy.html. Its contact line points to the store page: add a contact email there if wanted.
+
 ## Not done yet (in order)
 
-1. Build in the cloud: GitHub Actions for Android (APK/AAB), Codemagic for iOS (no Mac needed).
-2. App icon, splash image and store screenshots.
-3. Privacy policy page (can live on GitHub Pages).
+1. iOS build in the cloud with Codemagic (no Mac needed): connect the repo in Codemagic and add an App Store Connect API key.
+2. Signed Android release build (AAB) for Google Play: make an upload key, keep it as GitHub secrets, add a release job.
+3. Store screenshots and listing text.
 4. AdMob account and rewarded ad unit id: put it in `ADMOB_REWARDED_ID` and add `@capacitor-community/admob`. Until then a 5-second test ad shows.
 5. Create the six coin products in Google Play Console and App Store Connect with the ids above.
-6. Signing: Android upload key (kept as a GitHub secret), App Store Connect API key in Codemagic.
-7. Upload to Google Play (testing track first) and TestFlight, then release.
-8. Dashboard: add shop prices and the new windows if they should be controlled from there.
+6. Upload to Google Play (testing track first) and TestFlight, then release.
+7. Dashboard: add shop prices and the new windows if they should be controlled from there.
 
 ## Tests
 
