@@ -53,12 +53,12 @@ App id: `com.rubblerush.game`. The Capacitor CLI needs Node 24: `npx -y node@24 
 - Release 1 showed Capacitor's default icon (white with blue arrows) on the phone: the adaptive icon layers were never replaced. Fixed; bundle 2 with the right icon is built: https://github.com/alsha3era7mad-cell/Rubble-Rush/actions/runs/50296067639 (artifact rubble-rush-play-bundle-2). Upload it as a new internal testing release.
 - Ads on the phone say "No video right now": expected while the AdMob account is waiting for Google's check (new ad units also take up to an hour).
 - AdMob: real app ids and rewarded units for Android and iOS are in the code.
+- Icon fixed and checked on the phone (bundle 2). Merchant account set up; the six coin products are made in Play Console (USD for all countries, JOD for Jordan: 0.75, 1.40, 2.50, 5, 9, 17).
 - iOS: nothing done in App Store Connect or Codemagic yet; the owner wants to finish Android first.
 
 ## Not done yet (in order)
 
-1. Upload bundle 2 to internal testing and check the icon on the phone.
-2. Coin products in Play Console (ids `coins_500` ... `coins_20000`, consumable) so the shop shows prices.
+1. Upload bundle 4 (1.0.4) from https://github.com/alsha3era7mad-cell/Rubble-Rush/releases/download/play-bundle/rubble-rush-play.aab to internal testing; add the owner under License testing and try a purchase.
 3. Store listing (texts in `store/listing.md`, screenshots given to the owner), data safety, content rating, target audience, ads declaration (contains ads: yes).
 4. Closed test: at least 12 testers for 14 days in a row (needed for a new personal developer account), then apply for production.
 5. GitHub Pages on (main, /docs) for the privacy page; later app-ads.txt for AdMob.
