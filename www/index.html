@@ -483,8 +483,8 @@ const PACK_LOOK = [
   {tier: 'Chest', bg: 'linear-gradient(160deg,#a78bfa,#7c3aed)', rows: [4, 3, 1]},
   {tier: 'Treasure', bg: 'linear-gradient(160deg,#f59e0b,#dc2626)', rows: [4, 3, 2], ribbon: 'Best value', best: true}
 ];
-// AdMob rewarded ad units (one per store). Empty means Google's test ads; the store builds refuse to build until both are filled in.
-const ADMOB = {android: 'ca-app-pub-9662547628552424/9689429273', ios: ''};
+// AdMob rewarded ad units (one per store). Empty would mean Google's test ads (the store builds refuse that).
+const ADMOB = {android: 'ca-app-pub-9662547628552424/9689429273', ios: 'ca-app-pub-9662547628552424/1368086128'};
 const ADMOB_TEST = {android: 'ca-app-pub-3940256099942544/5224354917', ios: 'ca-app-pub-3940256099942544/1712485313'};
 const NATIVE = () => !!window.Capacitor?.isNativePlatform?.();
 let ADM = null;            // {id, test, ready} once AdMob is set up in the app
