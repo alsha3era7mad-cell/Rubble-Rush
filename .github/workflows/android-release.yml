@@ -33,6 +33,13 @@ jobs:
         run: |
           if [ -z "$KS" ]; then echo "::error::Add the ANDROID_KEYSTORE_BASE64 secret (and the other three) in Settings, Secrets and variables, Actions."; exit 1; fi
 
+      - name: Check the real AdMob ids are in
+        run: |
+          if grep -q 3940256099942544 android/app/src/main/res/values/strings.xml || grep -q "android: ''" www/index.html; then
+            echo "::error::The AdMob ids are still Google's test ids. Put the real app id in android/app/src/main/res/values/strings.xml and the rewarded ad unit in ADMOB.android in www/index.html."
+            exit 1
+          fi
+
       - name: Install dependencies
         run: npm ci
 

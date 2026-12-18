@@ -108,6 +108,9 @@ button:disabled{opacity:.45;cursor:default}
 .tabs3 button{min-height:88px;display:grid;justify-items:center;align-content:center;gap:4px;background:var(--t);color:#fff;font-size:14px;border:3px solid #fff;border-radius:20px;text-shadow:0 2px 0 rgba(0,0,0,.2);box-shadow:0 5px 0 rgba(0,0,0,.15),0 10px 20px rgba(0,0,0,.15);padding:6px 2px}
 .tabs3 button span{font-size:30px;line-height:1;text-shadow:none}
 .home .wallet{background:linear-gradient(180deg,#fff6c9,#ffd23f);color:#5a3500;border:3px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.18)}
+#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,40px);opacity:0;transition:.25s;z-index:99;background:#2a1a40;color:#fff;font:700 15px Baloo,system-ui,sans-serif;padding:10px 18px;border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.3);pointer-events:none;max-width:86vw;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.privbtn{margin-top:6px;background:none;border:0;color:#fff;font:700 12px Baloo,system-ui,sans-serif;text-decoration:underline;opacity:.9;cursor:pointer}
 .home .hint{color:#fff;opacity:.95;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.45)}
 .win-upg{--hd:linear-gradient(135deg,#3b82f6,#06b6d4)}
 .win-lv{--hd:linear-gradient(135deg,#f472b6,#fb923c)}
@@ -269,6 +272,7 @@ button:disabled{opacity:.45;cursor:default}
         <button type="button" id="shopBtn" style="--t:linear-gradient(160deg,#34d399,#059669)"><span>🪙</span>Shop</button>
       </div>
       <span class="hint">Tap to jump, double tap for a big jump. On a computer: Space or Up arrow.</span>
+      <button type="button" class="privbtn" id="privBtn" hidden>Ad privacy settings</button>
     </div>
   </div>
 
@@ -479,9 +483,12 @@ const PACK_LOOK = [
   {tier: 'Chest', bg: 'linear-gradient(160deg,#a78bfa,#7c3aed)', rows: [4, 3, 1]},
   {tier: 'Treasure', bg: 'linear-gradient(160deg,#f59e0b,#dc2626)', rows: [4, 3, 2], ribbon: 'Best value', best: true}
 ];
-// AdMob rewarded ad unit: filled in once the AdMob account exists; until then a test ad is shown
-const ADMOB_REWARDED_ID = '';
-const ADS_ON = () => !(window.Capacitor?.isNativePlatform?.()) || !!ADMOB_REWARDED_ID;
+// AdMob rewarded ad units (one per store). Empty means Google's test ads; the store builds refuse to build until both are filled in.
+const ADMOB = {android: '', ios: ''};
+const ADMOB_TEST = {android: 'ca-app-pub-3940256099942544/5224354917', ios: 'ca-app-pub-3940256099942544/1712485313'};
+const NATIVE = () => !!window.Capacitor?.isNativePlatform?.();
+let ADM = null;            // {id, test, ready} once AdMob is set up in the app
+const ADS_ON = () => !NATIVE() || !!ADM;
 let WAL = readJSON('rr-wallet', null) || {coins: 0, inv: {}};
 if (!WAL.inv) WAL.inv = {};
 function saveWal() {
@@ -655,11 +662,60 @@ function buyPack(id) {
 document.addEventListener('deviceready', initIAP);
 
 /* ---------- rewarded ad: AdMob in the app, a 5-second test ad elsewhere ---------- */
+const admob = () => window.Capacitor?.Plugins?.AdMob || (window.Capacitor?.registerPlugin ? window.Capacitor.registerPlugin('AdMob') : null);
+async function loadAd() {
+  if (!ADM || ADM.ready || ADM.loading) return;
+  ADM.loading = true;
+  try { await admob().prepareRewardVideoAd({adId: ADM.id, isTesting: ADM.test}); ADM.ready = true; } catch (e) { ADM.ready = false; }
+  ADM.loading = false;
+}
+function toast(t) {
+  let e = $('toast'); if (!e) { e = document.createElement('div'); e.id = 'toast'; document.body.appendChild(e); }
+  e.textContent = t; e.className = 'on'; clearTimeout(toast.t); toast.t = setTimeout(() => { e.className = ''; }, 2600);
+}
+async function initAds() {
+  if (!NATIVE()) return;
+  const A = admob(), plat = platform();
+  const real = ADMOB[plat], id = real || ADMOB_TEST[plat];
+  if (!A || !id) return;
+  try {
+    // ask for consent where the law needs it (Europe, UK and so on); Google shows its own form
+    let c = await A.requestConsentInfo().catch(() => null);
+    if (c && c.isConsentFormAvailable && c.status === 'REQUIRED') c = await A.showConsentForm().catch(() => c);
+    if (c && c.canRequestAds === false) return;
+    $('privBtn').hidden = !(c && c.privacyOptionsRequirementStatus === 'REQUIRED');
+    if (plat === 'ios') {
+      const t = await A.trackingAuthorizationStatus().catch(() => null);
+      if (t && t.status === 'notDetermined') await A.requestTrackingAuthorization().catch(() => {});
+    }
+    await A.initialize({initializeForTesting: !real});
+    ADM = {id, test: !real, ready: false};
+    loadAd();
+  } catch (e) { ADM = null; }
+}
 async function watchAd() {
-  const A = window.Capacitor?.Plugins?.AdMob;
-  if (A && ADMOB_REWARDED_ID) {
-    try { await A.prepareRewardVideoAd({adId: ADMOB_REWARDED_ID}); return !!(await A.showRewardVideoAd()); } catch (e) { return false; }
+  if (ADM) {
+    const A = admob();
+    if (!ADM.ready) await loadAd();
+    if (!ADM.ready) { toast('No video right now. Try again in a moment.'); loadAd(); return false; }
+    ADM.ready = false;
+    try { audio && audio.suspend(); } catch (e) {}
+    const got = await new Promise(async res => {
+      let earned = false, done = false, hs = [];
+      const fin = v => { if (done) return; done = true; hs.forEach(h => h.remove && h.remove()); res(v); };
+      hs = await Promise.all([
+        A.addListener('onRewardedVideoAdReward', () => { earned = true; }),
+        A.addListener('onRewardedVideoAdDismissed', () => fin(earned)),
+        A.addListener('onRewardedVideoAdFailedToShow', () => fin(false))
+      ]).catch(() => []);
+      A.showRewardVideoAd().then(() => { earned = true; }, () => { if (!earned) fin(false); });
+      setTimeout(() => fin(earned), 120000);
+    });
+    try { audio && audio.resume(); } catch (e) {}
+    loadAd();
+    return got;
   }
+  if (NATIVE()) return false;
   return new Promise(res => {
     show('ad'); let n = 5; $('adT').textContent = n;
     const iv = setInterval(() => { n--; $('adT').textContent = n; if (n <= 0) { clearInterval(iv); res(true); } }, 1000);
@@ -2065,7 +2121,8 @@ addEventListener('resize', resize);
 function start() {
   try { prog = JSON.parse(localStorage.getItem('rr-progress') || '{}') || {}; } catch (e) { prog = {}; }
   reset(0); resize();
-  initOnline(); saveWal(); initIAP();
+  initOnline(); saveWal(); initIAP(); initAds();
+  $('privBtn').addEventListener('click', () => { const A = admob(); if (A) A.showPrivacyOptionsForm().catch(() => {}); });
   $('musBtn').textContent = musicOn ? '🎵' : '🔇';
   // loading screen for two seconds, then the home screen
   drawSplashHero();

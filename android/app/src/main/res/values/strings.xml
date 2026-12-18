@@ -4,4 +4,6 @@
     <string name="title_activity_main">Rubble Rush</string>
     <string name="package_name">com.rubblerush.game</string>
     <string name="custom_url_scheme">com.rubblerush.game</string>
+    <!-- AdMob app id. This is Google's test id; the Play release build refuses to run until the real one is here. -->
+    <string name="admob_app_id">ca-app-pub-3940256099942544~3347511713</string>
 </resources>

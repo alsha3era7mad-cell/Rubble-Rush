@@ -21,6 +21,12 @@ workflows:
     triggering:
       events: []        # started by hand from Codemagic
     scripts:
+      - name: Check the real AdMob ids are in
+        script: |
+          if grep -q 3940256099942544 ios/App/App/Info.plist || grep -q "ios: ''" www/index.html; then
+            echo "The AdMob ids are still Google's test ids. Put the real app id in ios/App/App/Info.plist (GADApplicationIdentifier) and the rewarded ad unit in ADMOB.ios in www/index.html."
+            exit 1
+          fi
       - name: Install dependencies
         script: npm ci
       - name: Copy the game into the iOS project
