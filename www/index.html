@@ -6,15 +6,15 @@
 <meta name="theme-color" content="#1d2f45">
 <title>Rubble Rush</title>
 <style>
-/* fonts bundled in www/fonts: Fredoka (SIL OFL 1.1) and Luckiest Guy (Apache 2.0) */
-@font-face{font-family:'Fredoka';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/fredoka.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-@font-face{font-family:'Fredoka';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/fredoka.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-@font-face{font-family:'Fredoka';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/fredoka.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-@font-face{font-family:'Luckiest Guy';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/luckiest-guy.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+/* fonts bundled in www/fonts: Chewy (Apache 2.0) and Baloo 2 (SIL OFL 1.1) */
+@font-face{font-family:'Baloo 2';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/baloo2.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Baloo 2';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/baloo2.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Baloo 2';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/baloo2.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Chewy';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/chewy.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 :root{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:#1d2f45}
-body{font:16px/1.5 Fredoka,system-ui,sans-serif;color:#fff6e8;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+body{font:16px/1.5 "Baloo 2",system-ui,sans-serif;color:#fff6e8;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 #game{position:fixed;inset:0;touch-action:none}
 canvas{display:block;width:100%;height:100%;touch-action:none}
 #hud{position:absolute;top:0;left:0;right:0;pointer-events:none;display:grid;gap:8px;padding:max(10px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 0 max(14px,env(safe-area-inset-left))}
@@ -38,7 +38,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 .ov.on{display:grid}
 .card{width:min(380px,100%);background:#2a1622;border-radius:22px;padding:22px 22px 18px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.45);max-height:100%;overflow-y:auto}
 .card.wide{width:min(560px,100%)}
-h1,h2{font-family:"Luckiest Guy",Fredoka,sans-serif;font-weight:400;line-height:1.05;margin:0 0 8px;color:#ffd23f}
+h1,h2{font-family:Chewy,"Baloo 2",sans-serif;font-weight:400;line-height:1.05;margin:0 0 8px;color:#ffd23f}
 h1{font-size:46px}h2{font-size:36px}
 .card p{margin:0 0 14px;color:#f3d9c4}
 .how{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
@@ -51,7 +51,7 @@ h1{font-size:46px}h2{font-size:36px}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0 16px}
 .stats div{background:#3a2030;border-radius:12px;padding:8px 4px;font-size:13px;color:#f3d9c4}
 .stats b{display:block;font-size:24px;color:#fff6e8;line-height:1.2}
-button{font:900 20px Fredoka,system-ui,sans-serif;width:100%;min-height:54px;border:0;border-radius:14px;background:#ffd23f;color:#2a1622;cursor:pointer;touch-action:manipulation}
+button{font:800 20px "Baloo 2",system-ui,sans-serif;width:100%;min-height:54px;border:0;border-radius:14px;background:#ffd23f;color:#2a1622;cursor:pointer;touch-action:manipulation}
 button.ghost{background:#3a2030;color:#fff6e8;margin-top:8px;font-size:17px;min-height:48px}
 button:focus-visible{outline:3px solid #fff6e8;outline-offset:3px}
 button:active{transform:translateY(1px)}
@@ -59,7 +59,7 @@ button:disabled{opacity:.45;cursor:default}
 .hint{display:block;margin-top:10px;font-size:13px;opacity:.7}
 #grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-height:min(60vh,520px);overflow-y:auto;touch-action:pan-y;padding:2px;margin-bottom:6px}
 #grid button{min-height:88px;font-size:14px;font-weight:900;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6);display:grid;align-content:space-between;justify-items:start;padding:8px 10px;text-align:start;line-height:1.2}
-#grid button b{font:400 26px "Luckiest Guy",Fredoka,sans-serif}
+#grid button b{font:400 26px Chewy,"Baloo 2",sans-serif}
 #grid button small{font-size:12px;font-weight:700;opacity:.95}
 .wallet{display:inline-flex;align-items:center;gap:8px;background:#3a2030;border-radius:999px;padding:4px 14px;font-weight:900;font-size:20px;margin:0 0 12px}
 .sh{margin:14px 0 8px;text-align:start;font-size:16px;color:#f3d9c4;font-weight:900}
@@ -77,10 +77,10 @@ button:disabled{opacity:.45;cursor:default}
 #abil{position:absolute;left:0;right:0;bottom:max(14px,env(safe-area-inset-bottom));display:flex;justify-content:center;gap:10px;pointer-events:none;padding:0 12px;flex-wrap:wrap}
 #abil[hidden]{display:none}
 #abil button{pointer-events:auto;width:58px;height:58px;min-height:0;border-radius:16px;font-size:26px;position:relative;background:rgba(42,22,34,.85);color:#fff;border:2px solid #ffd23f;padding:0}
-#abil button i{position:absolute;top:-7px;right:-7px;background:#ffd23f;color:#2a1622;font:900 12px Fredoka,sans-serif;border-radius:99px;min-width:22px;height:22px;display:grid;place-items:center;font-style:normal}
+#abil button i{position:absolute;top:-7px;right:-7px;background:#ffd23f;color:#2a1622;font:800 12px "Baloo 2",sans-serif;border-radius:99px;min-width:22px;height:22px;display:grid;place-items:center;font-style:normal}
 #splash{background:linear-gradient(160deg,#ff8fb1 0%,#ffc86b 35%,#8ee6ff 70%,#7c9cff 100%);z-index:20}
 .spl{display:grid;justify-items:center;gap:22px}
-.logo{font:400 clamp(46px,14vw,68px)/1 "Luckiest Guy",Fredoka,sans-serif;color:#fff;text-shadow:0 4px 0 #ff5d8f,0 8px 0 #ffb020,0 14px 26px rgba(80,20,60,.35);margin:0;letter-spacing:1px;-webkit-text-stroke:1.5px #ff5d8f}
+.logo{font:400 clamp(46px,14vw,68px)/1 Chewy,"Baloo 2",sans-serif;color:#fff;text-shadow:0 4px 0 #ff5d8f,0 8px 0 #ffb020,0 14px 26px rgba(80,20,60,.35);margin:0;letter-spacing:1px;-webkit-text-stroke:1.5px #ff5d8f}
 .spl .logo{animation:drop .9s cubic-bezier(.3,1.6,.5,1) both}
 @keyframes drop{from{transform:translateY(-70px) scale(.8);opacity:0}}
 .crumb{display:flex;gap:4px;position:relative;padding-top:30px}
@@ -97,7 +97,7 @@ button:disabled{opacity:.45;cursor:default}
 .home{width:min(460px,100%);height:100%;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
 .home .mid{flex:1;display:grid;place-items:center;min-height:0;padding-bottom:16vh}
 .home .tag{margin:-4px 0 0;color:#fff;font-weight:900;font-size:15px;text-shadow:0 2px 0 rgba(30,80,140,.5),0 2px 10px rgba(0,0,0,.25)}
-.bigplay{width:150px;height:150px;border-radius:50%;font:400 44px "Luckiest Guy",Fredoka,sans-serif;color:#fff;background:radial-gradient(circle at 35% 30%,#ffe36e,#ff9f1c 60%,#ff5d5d);border:6px solid #fff;text-shadow:0 3px 0 rgba(160,60,0,.45);box-shadow:0 8px 0 #d9480f,0 18px 36px rgba(120,40,0,.35);animation:pulse 1.6s ease-in-out infinite}
+.bigplay{width:150px;height:150px;border-radius:50%;font:400 44px Chewy,"Baloo 2",sans-serif;color:#fff;background:radial-gradient(circle at 35% 30%,#ffe36e,#ff9f1c 60%,#ff5d5d);border:6px solid #fff;text-shadow:0 3px 0 rgba(160,60,0,.45);box-shadow:0 8px 0 #d9480f,0 18px 36px rgba(120,40,0,.35);animation:pulse 1.6s ease-in-out infinite}
 .bigplay:active{transform:translateY(5px);box-shadow:0 4px 0 #b8860b}
 @keyframes pulse{50%{transform:scale(1.06)}}
 @media (prefers-reduced-motion:reduce){.bigplay,.crumb i,.crumb b,.spl .logo{animation:none}.loadbar i{animation-duration:.01s}}
@@ -152,15 +152,15 @@ button:disabled{opacity:.45;cursor:default}
 .win .packs{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .pack{position:relative;border-radius:22px;padding:16px 10px 12px;background:var(--pk);color:#fff;display:grid;justify-items:center;gap:6px;box-shadow:0 6px 0 rgba(0,0,0,.14),0 10px 20px rgba(0,0,0,.14);overflow:hidden;border:3px solid rgba(255,255,255,.75);text-align:center;min-height:0;width:auto;margin:0;font:inherit;cursor:pointer}
 .pack:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(0,0,0,.14)}
-.pack .tier{font:900 12px Fredoka,sans-serif;text-transform:uppercase;letter-spacing:.08em;text-shadow:0 1px 2px rgba(0,0,0,.3)}
+.pack .tier{font:800 12px "Baloo 2",sans-serif;text-transform:uppercase;letter-spacing:.08em;text-shadow:0 1px 2px rgba(0,0,0,.3)}
 .pile{height:66px;display:flex;flex-direction:column-reverse;align-items:center;justify-content:flex-start}
 .pile div{display:flex;margin-top:-12px}
 .pile .coin{width:30px;height:30px;margin:0 -3px;border:2px solid #c98a00;box-shadow:0 2px 0 #a06d00}
-.pack .amt{font:400 30px/1 "Luckiest Guy",Fredoka,sans-serif;text-shadow:0 3px 0 rgba(0,0,0,.22)}
-.pack .bonus{background:rgba(255,255,255,.95);color:#e11d48;font:900 12px Fredoka,sans-serif;padding:2px 10px;border-radius:999px;box-shadow:0 2px 4px rgba(0,0,0,.15)}
+.pack .amt{font:400 30px/1 Chewy,"Baloo 2",sans-serif;text-shadow:0 3px 0 rgba(0,0,0,.22)}
+.pack .bonus{background:rgba(255,255,255,.95);color:#e11d48;font:800 12px "Baloo 2",sans-serif;padding:2px 10px;border-radius:999px;box-shadow:0 2px 4px rgba(0,0,0,.15)}
 .pack.rib{padding-top:34px}
-.pack .ribbon{position:absolute;top:0;left:0;right:0;background:#fff;color:#e11d48;font:900 12px Fredoka,sans-serif;padding:5px 6px;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 2px 6px rgba(0,0,0,.15)}
-.pack .price{background:#fff;color:#15803d;border-radius:999px;padding:6px 18px;font:900 17px Fredoka,sans-serif;box-shadow:inset 0 -3px 0 rgba(0,0,0,.1),0 2px 4px rgba(0,0,0,.12)}
+.pack .ribbon{position:absolute;top:0;left:0;right:0;background:#fff;color:#e11d48;font:800 12px "Baloo 2",sans-serif;padding:5px 6px;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.pack .price{background:#fff;color:#15803d;border-radius:999px;padding:6px 18px;font:800 17px "Baloo 2",sans-serif;box-shadow:inset 0 -3px 0 rgba(0,0,0,.1),0 2px 4px rgba(0,0,0,.12)}
 .pack.best::before{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.5) 50%,transparent 70%);transform:translateX(-100%);animation:shine 2.8s ease-in-out infinite;pointer-events:none}
 @keyframes shine{55%,100%{transform:translateX(100%)}}
 @media (prefers-reduced-motion:reduce){.pack.best::before{animation:none}}
@@ -173,18 +173,19 @@ button:disabled{opacity:.45;cursor:default}
 .isl.locked{filter:grayscale(.85) brightness(.95)}
 .isl .ih{display:flex;align-items:center;gap:8px;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.25);margin-bottom:10px}
 .isl .ih span{font-size:30px;text-shadow:none}
-.isl .ih b{font:400 20px/1 "Luckiest Guy",sans-serif;letter-spacing:.5px}
+.isl .ih b{font:400 20px/1 Chewy,sans-serif;letter-spacing:.5px}
 .isl .ih small{display:block;font-size:13px;font-weight:700;opacity:.95}
 .isl .lock{position:absolute;top:-12px;right:-10px;font-size:26px}
 .stg{display:flex;gap:6px;justify-content:space-between}
-.stg button{width:44px;height:44px;min-height:0;padding:0;border-radius:50%;font:400 20px "Luckiest Guy",sans-serif;background:#fff;color:#3b2240;border:3px solid rgba(255,255,255,.9);box-shadow:0 4px 0 rgba(0,0,0,.18);position:relative}
+.stg button{width:44px;height:44px;min-height:0;padding:0;border-radius:50%;font:400 20px Chewy,sans-serif;background:#fff;color:#3b2240;border:3px solid rgba(255,255,255,.9);box-shadow:0 4px 0 rgba(0,0,0,.18);position:relative}
 .stg button.done{background:#22c55e;color:#fff}
-.stg button.done::after{content:'✓';position:absolute;bottom:-6px;right:-6px;width:18px;height:18px;border-radius:50%;background:#fff;color:#16a34a;font:900 12px sans-serif;display:grid;place-items:center}
+.stg button.done::after{content:'✓';position:absolute;bottom:-6px;right:-6px;width:18px;height:18px;border-radius:50%;background:#fff;color:#16a34a;font:800 12px sans-serif;display:grid;place-items:center}
 .stg button.cur{background:#ffd23f;animation:pulse 1.2s ease-in-out infinite}
 .stg button:disabled{background:rgba(255,255,255,.45);color:rgba(59,34,64,.5);box-shadow:none}
 .path{height:44px;width:0;border-left:5px dashed rgba(255,255,255,.85);justify-self:center;position:relative}
 .path span{position:absolute;left:-14px;top:8px;font-size:22px}
 @media (prefers-reduced-motion:reduce){.stg button.cur{animation:none}}
+.musbtn{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;width:48px;height:48px;min-height:0;padding:0;border-radius:50%;font-size:24px;background:#fff;border:3px solid #ffd23f;box-shadow:0 4px 10px rgba(0,0,0,.2);z-index:3}
 .banner{background:#4a2b18;border:1px solid #ffd23f;border-radius:12px;padding:8px 12px;margin:0 0 12px;font-weight:700;font-size:15px;white-space:pre-wrap}
 .notice{position:absolute;left:12px;right:12px;bottom:max(16px,env(safe-area-inset-bottom));margin:auto;max-width:440px;display:flex;gap:10px;align-items:flex-start;background:#fff6e8;color:#2a1622;border-radius:14px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.45);text-align:start;z-index:5}
 .notice[hidden]{display:none}
@@ -226,6 +227,7 @@ button:disabled{opacity:.45;cursor:default}
   </div>
 
   <div class="ov" id="menu">
+    <button type="button" class="musbtn" id="musBtn" aria-label="Music on">🎵</button>
     <div class="home">
       <h1 class="logo">Rubble Rush</h1>
       <p class="tag">Run. Jump. Don’t touch anything. The ground is falling behind you!</p>
@@ -359,6 +361,7 @@ const $ = id => document.getElementById(id);
 
 const TW = 60, TH = 64, LAG = 140;
 const GRAV = 2200, JUMP = -760, BIG = -930;
+const HS = 1.3, OS = 1.3, CS = 1.4;   // hero, obstacle and coin sizes, bigger so they read well on a phone
 const DUR = {fly: 5, turbo: 5, scooter: 30, magnet: 10, car: 10, saw: 8};
 const NAME = {fly: 'Flight', turbo: 'Turbo', scooter: 'Scooter', magnet: 'Magnet', car: 'Car', saw: 'Chainsaw'};
 const COL = {fly: '#7bdff2', turbo: '#ff9f1c', scooter: '#2ec4b6', magnet: '#ff4d6d', car: '#e63946', saw: '#9aa5b1'};
@@ -687,7 +690,40 @@ let W, H, dpr, S, viewW, gSY, layers = [], L, G, last = 0, audio = null, TM = TH
 const STAGES = 50, PER = 5;
 const ISLANDS = [{t: 8, icon: '🌾'}, {t: 5, icon: '🏖️'}, {t: 2, icon: '🌲'}, {t: 1, icon: '🏙️'}, {t: 0, icon: '🏜️'},
   {t: 6, icon: '🌴'}, {t: 7, icon: '🔺'}, {t: 4, icon: '🏔️'}, {t: 10, icon: '🌋'}, {t: 14, icon: '🌙'}];
-const islandOf = s => Math.floor(s / PER), themeOf = s => THEMES[ISLANDS[islandOf(s)].t];
+const islandOf = s => Math.floor(s / PER);
+// every stage of an island has its own look: morning, midday, sunset, night, storm
+const VARIANTS = ['Morning', 'Midday', 'Sunset', 'Night', 'Storm'];
+// from the third stage of an island on, these join the island's usual obstacles
+const EXTRA_OBS = [['boar'], ['frog'], ['wolf', 'stump'], ['chicken'], ['snake', 'scorpion'], ['snake', 'croc'], ['rhino'], ['penguin', 'bear'], ['rock'], ['fireball']];
+function mix(a, b, t) {
+  const pa = parseInt(a.slice(1), 16), pb = parseInt(b.slice(1), 16), c = sh => Math.round(((pa >> sh) & 255) * (1 - t) + ((pb >> sh) & 255) * t);
+  return '#' + [16, 8, 0].map(sh => c(sh).toString(16).padStart(2, '0')).join('');
+}
+const THEME_CACHE = {};
+function themeOf(s) {
+  if (THEME_CACHE[s]) return THEME_CACHE[s];
+  const base = THEMES[ISLANDS[islandOf(s)].t], v = s % PER, snowy = base.mark === 'snow';
+  const T = {...base, far: [...base.far], near: [...base.near], tile: [...base.tile], abyss: [...base.abyss], sky: [...base.sky], variant: VARIANTS[v]};
+  const tint = (to, t) => { T.far[1] = mix(base.far[1], to, t); T.near[1] = mix(base.near[1], to, t); };
+  if (v === 1) {            // midday: a deep blue, bright sky
+    T.sky = [mix(base.sky[0], '#1677e8', 0.55), mix(base.sky[1], '#5cc2ff', 0.5), mix(base.sky[2], '#e8f7ff', 0.5)];
+    if (!base.moon && !base.earth) T.sun = '#fffbe0';
+  } else if (v === 2) {     // sunset: pink, orange and purple
+    T.sky = ['#3b2a6e', '#ef6f8f', '#ffb86b']; tint('#5a2a4a', 0.3);
+    T.sun = '#ffcf7a'; delete T.moon; T.stars = false;
+    T.abyss = [mix(base.abyss[0], '#3a1030', 0.4), base.abyss[1]];
+  } else if (v === 3) {     // night: dark sky, moon and stars
+    T.sky = ['#060a1c', '#162656', '#33457a']; tint('#0c1430', 0.55);
+    delete T.sun; T.moon = '#f4f0d8'; T.stars = true;
+    T.tile = base.tile.map((c, i) => i === 3 ? c : mix(c, '#1a1f3a', 0.3));
+  } else if (v === 4) {     // storm: grey clouds and rain, or a blizzard on snowy islands
+    T.sky = snowy ? ['#7d8fa8', '#b3c1d4', '#dfe6ef'] : ['#2c3646', '#566476', '#8794a6']; tint(snowy ? '#9aaac0' : '#3a4452', 0.35);
+    delete T.sun; delete T.moon; T.stars = false;
+    if (snowy) T.mote = ['rgba(255,255,255,.95)', 120]; else T.rain = true;
+  }
+  if (v >= 2) T.obs = [...base.obs, ...EXTRA_OBS[islandOf(s)]];
+  return THEME_CACHE[s] = T;
+}
 const unlocked = s => s === 0 || prog[s - 1] != null;
 const RIDE_THEME = {name: 'Ride', sky: ['#36a3f7', '#9fe0ff', '#fff4c2'], sun: '#fff1a0', far: ['sea', '#38bdf8'], near: ['palms', '#2f9e6a'],
   abyss: ['#38bdf8', '#0369a1'], tile: ['#c98a52', '#e8b47e', '#8a5a2a', '#5a3416'], obs: [], mote: ['rgba(255,255,255,.7)', 0]};
@@ -695,7 +731,7 @@ const HOME_THEME = {name: 'Home', sky: ['#36a3f7', '#8fd8ff', '#fff4b8'], sun: '
   abyss: ['#4cc9f0', '#2563eb'], tile: ['#7cc24f', '#a6e070', '#d9915a', '#6a3e1e'], mark: 'grass', obs: [], mote: ['rgba(255,255,255,.75)', 0]};
 const scenic = () => !!G && (G.state === 'demo' || G.state === 'ride');
 const horizon = () => (scenic() ? 0.74 : 0.6);
-const zoom = () => (!G ? 1 : G.state === 'demo' ? 1.6 : G.state === 'ride' ? 1.4 : 1);   // the home scene is drawn closer, so the hero stands out
+const zoom = () => (!G ? 1 : G.state === 'demo' ? 1.3 : G.state === 'ride' ? 1.15 : 1);   // the home scene is drawn closer, so the hero stands out
 // behind the home screen: endless solid ground, no obstacles, the chosen hero running
 function startRide(to) {
   show(null);
@@ -781,7 +817,7 @@ function build(n) {
       // movers stop short of the run start, leaving room to land after a hole
       obs.push({k: kind, s: sp, x, w, h, hn: h, minX: Math.min(x, s * TW + 3 * TW), oy: 0, dy: 0, lift: 0, st: 0, tm: 0, ph: r() * 6, mv: false, hit: false, gone: false,
         col: ['#e63946', '#2a9df4', '#ffd23f', '#2ec4b6', '#f4f1ea'][Math.floor(r() * 5)]});
-      const top = (sp.hmax || h) + 46;
+      const top = (sp.hmax || h) * OS + 52;
       for (let c = 0; c < 3; c++) coins.push({x: x + w / 2 - 48 + c * 48, y: -top - (c === 1 ? 22 : 0)});
     } else if (r() < 0.75) {
       for (let k = s + 1; k < e - 1; k++) coins.push({x: k * TW + 30, y: -28});
@@ -822,7 +858,7 @@ function reset(n) {
     pw: {}, coins: 0, bonus: 0, buf: 0, shake: 0, parts: [], cam: x0 - 0.42 * 640
   };
   if (W) buildLayers();
-  $('lvl').textContent = `Island ${islandOf(n) + 1} · Stage ${n % PER + 1}`;
+  $('lvl').textContent = `Island ${islandOf(n) + 1} · Stage ${n % PER + 1} · ${TM.variant}`;
 }
 
 /* ---------- view ---------- */
@@ -872,6 +908,66 @@ function snd(f, d, type = 'square', v = 0.05, slide = 0) {
     o.connect(g).connect(audio.destination); o.start(t); o.stop(t + d);
   } catch (e) {}
 }
+/* ---------- background music: an original, upbeat loop made with Web Audio (no files) ---------- */
+let musicOn = readJSON('rr-music', true);
+const MUS = {timer: null, next: 0, step: 0, out: null, noise: null};
+const mf = m => 440 * Math.pow(2, (m - 69) / 12);
+const CHORDS = [[48, 52, 55], [45, 48, 52], [41, 45, 48], [43, 47, 50]];          // C, Am, F, G
+const MELODY = [72, 0, 74, 76, 0, 76, 74, 72, 69, 0, 72, 74, 76, 0, 0, 0,
+  72, 0, 69, 72, 0, 74, 0, 76, 77, 76, 74, 72, 74, 0, 0, 0,
+  76, 0, 79, 77, 76, 0, 74, 72, 69, 0, 72, 0, 74, 76, 74, 0,
+  72, 0, 74, 76, 79, 0, 77, 76, 74, 0, 72, 74, 72, 0, 0, 0];                    // 8 bars of eighth notes
+const ISLAND_KEY = [0, 2, -3, 5, 0, 2, -3, 5, 7, -2];                             // a different key on each island
+function mtone(t, f, d, type, v) {
+  const o = audio.createOscillator(), g = audio.createGain();
+  o.type = type; o.frequency.value = f;
+  g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(v, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+  o.connect(g); g.connect(MUS.out); o.start(t); o.stop(t + d + 0.03);
+}
+function mnoise(t, d, v, hp) {
+  if (!MUS.noise) { const b = audio.createBuffer(1, audio.sampleRate * 0.3, audio.sampleRate), x = b.getChannelData(0); for (let i = 0; i < x.length; i++) x[i] = Math.random() * 2 - 1; MUS.noise = b; }
+  const src = audio.createBufferSource(), f = audio.createBiquadFilter(), g = audio.createGain();
+  src.buffer = MUS.noise; f.type = 'highpass'; f.frequency.value = hp;
+  g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+  src.connect(f); f.connect(g); g.connect(MUS.out); src.start(t); src.stop(t + d + 0.02);
+}
+function mkick(t) {
+  const o = audio.createOscillator(), g = audio.createGain();
+  o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(45, t + 0.12);
+  g.gain.setValueAtTime(0.55, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
+  o.connect(g); g.connect(MUS.out); o.start(t); o.stop(t + 0.18);
+}
+function mstep(n, t, len) {
+  const isl = L && L.n >= 0 ? islandOf(L.n) : 0, k = ISLAND_KEY[isl] || 0, ch = CHORDS[Math.floor(n / 16) % 4];
+  // bass: root, then the octave above
+  mtone(t, mf(ch[0] - 12 + k + (n % 2 ? 12 : 0)), len * 0.9, 'triangle', 0.22);
+  // a soft arpeggio through the chord
+  mtone(t, mf(ch[n % 3] + 12 + k), len * 0.8, 'square', 0.025);
+  // the tune
+  const m = MELODY[n % MELODY.length];
+  if (m) { mtone(t, mf(m + k), len * 1.7, 'triangle', 0.13); mtone(t, mf(m + k + 12), len * 0.6, 'square', 0.018); }
+  // drums
+  if (n % 4 === 0) mkick(t);
+  if (n % 8 === 4) mnoise(t, 0.14, 0.18, 1200);
+  if (n % 2 === 1) mnoise(t, 0.04, 0.05, 7000);
+}
+function startMusic() {
+  if (!musicOn || !audio || MUS.timer) return;
+  if (audio.state === 'suspended') audio.resume();
+  if (!MUS.out) { MUS.out = audio.createGain(); MUS.out.connect(audio.destination); }
+  MUS.out.gain.cancelScheduledValues(audio.currentTime); MUS.out.gain.setValueAtTime(0.0001, audio.currentTime); MUS.out.gain.linearRampToValueAtTime(0.32, audio.currentTime + 0.6);
+  MUS.next = audio.currentTime + 0.08;
+  MUS.timer = setInterval(() => {
+    const isl = L && L.n >= 0 ? islandOf(L.n) : 0, len = 60 / (124 + isl * 2) / 2;
+    while (MUS.next < audio.currentTime + 0.15) { mstep(MUS.step++, MUS.next, len); MUS.next += len; }
+  }, 25);
+}
+function stopMusic() {
+  if (!MUS.timer) return;
+  clearInterval(MUS.timer); MUS.timer = null;
+  if (MUS.out) { MUS.out.gain.cancelScheduledValues(audio.currentTime); MUS.out.gain.setTargetAtTime(0.0001, audio.currentTime, 0.08); }
+}
+function setMusic(on) { musicOn = on; writeJSON('rr-music', on); $('musBtn').textContent = on ? '🎵' : '🔇'; $('musBtn').setAttribute('aria-label', on ? 'Music on' : 'Music off'); if (on) { initAudio(); startMusic(); } else stopMusic(); }
 function initAudio() {
   if (audio) return;
   try { audio = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { audio = null; }
@@ -974,8 +1070,8 @@ function updateBought(dt) {
       dc.x += (p.x + 80 - dc.x) * Math.min(1, dt * 8); dc.y = p.y;
       for (const o of L.obs) {
         if (o.gone || o.hit) continue;
-        const ob = o.oy + o.dy, ot = ob - o.hn;
-        if (dc.x + 12 > o.x && dc.x - 12 < o.x + o.w && dc.y > ot + 4 && dc.y - 60 < ob - 2) {
+        const ob = o.oy + o.dy, ot = ob - o.hn * OS, ox0 = o.x + o.w / 2 * (1 - OS), ox1 = o.x + o.w / 2 * (1 + OS);
+        if (dc.x + 15 > ox0 && dc.x - 15 < ox1 && dc.y > ot + 4 && dc.y - 60 * HS < ob - 2) {
           boom(o); dc.dead = 0.001; dc.vx = -140; dc.vy = -620; break;
         }
       }
@@ -1088,11 +1184,11 @@ function update(dt) {
   updateBought(dt);
   if (G.inv > 0) G.inv -= dt;
   if (!flying() && !(G.inv > 0)) {
-    const top = p.y - (G.pw.scooter || G.pw.car ? 76 : 60), reach = G.pw.saw ? 46 : 12;
+    const top = p.y - (G.pw.scooter || G.pw.car ? 76 : 60) * HS, reach = (G.pw.saw ? 46 : 12) * HS;
     for (const o of L.obs) {
       if (o.gone || o.hit || o.x > p.x + 140 || o.x + o.w < p.x - 40) continue;
-      const ob = o.oy + o.dy, ot = ob - o.hn;
-      if (p.x + reach > o.x && p.x - 12 < o.x + o.w && p.y > ot + 4 && top < ob - 2) {
+      const ob = o.oy + o.dy, ot = ob - o.hn * OS, ox0 = o.x + o.w / 2 * (1 - OS), ox1 = o.x + o.w / 2 * (1 + OS);
+      if (p.x + reach > ox0 && p.x - 12 * HS < ox1 && p.y > ot + 4 && top < ob - 2) {
         // touching anything is fatal, from the side or from above; only Turbo and Scooter smash through
         if (smashing()) {
           o.gone = true; G.bonus += 5; G.shake = 0.5;
@@ -1115,8 +1211,8 @@ function update(dt) {
       c.x += (p.x - c.x) * k + p.vx * dt * k; c.y += (p.y - 40 - c.y) * k;
     }
     const dx = Math.abs(c.x - p.x);
-    if (dx > 30) continue;
-    const hit = c.pull ? Math.abs(c.y - (p.y - 40)) < 50 : fl ? dx < 28 : (dx < 24 && c.y > p.y - 70 && c.y < p.y + 12);
+    if (dx > 38) continue;
+    const hit = c.pull ? Math.abs(c.y - (p.y - 40)) < 60 : fl ? dx < 36 : (dx < 30 && c.y > p.y - 70 * HS - 8 && c.y < p.y + 14);
     if (hit) {
       c.taken = true; G.coins++;
       burst(c.x, c.y, 6, '#ffd23f', 120, 200, 0.35, 2.5);
@@ -1125,7 +1221,7 @@ function update(dt) {
   }
 
   for (const q of L.pows) {
-    if (q.taken || Math.abs(q.x - p.x) > 26) continue;
+    if (q.taken || Math.abs(q.x - p.x) > 32) continue;
     if (p.y > -90 || fl) {
       q.taken = true; G.pw[q.type] = dur(q.type);
       if (q.type === 'fly') p.hold = false;
@@ -1143,7 +1239,6 @@ function update(dt) {
     }
     G.ci++;
   }
-  if (Math.random() < 0.4) snd(55 + Math.random() * 30, 0.08, 'sawtooth', 0.01);
 
   G.cam += (p.x - viewW * 0.42 - G.cam) * Math.min(1, dt * 6);
 
@@ -1309,9 +1404,19 @@ function drawBg() {
     ctx.fillStyle = `rgba(255,140,40,${0.25 + Math.sin(G.t * 3) * 0.08})`;
     for (let k = 0; k < 6; k++) ell(((k * 211 - G.cam * S * 0.4) % (W + 200) + W + 200) % (W + 200) - 100, H - 20 - (k % 3) * 30, 90, 14, ctx.fillStyle);
   }
-  const [mc, mv] = TM.mote;
+  const [mc, mv] = TM.mote, heavy = mv >= 100;
+  if (TM.rain) {
+    ctx.strokeStyle = 'rgba(200,220,255,.55)'; ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    for (let k = 0; k < 70; k++) {
+      const x = ((k * 173 - G.t * 140 - G.cam * S * 0.6) % (W + 60) + W + 60) % (W + 60) - 30;
+      const y = ((k * 211 + G.t * 900) % (H + 40)) - 20;
+      ctx.moveTo(x, y); ctx.lineTo(x - 5, y + 16);
+    }
+    ctx.stroke();
+  }
   ctx.fillStyle = mc;
-  for (let k = 0; k < 30; k++) {
+  for (let k = 0; k < (heavy ? 90 : 30); k++) {
     const x = W + 20 - ((k * 137 + G.cam * S * 0.5 + G.t * 12 * (k % 3 + 1)) % (W + 40));
     const y = (((k * 97 + G.t * mv * (1 + k % 3)) % H) + H) % H;
     ctx.fillRect(x, y, mv ? 3 : 2, mv ? 3 : 2);
@@ -1545,7 +1650,7 @@ for (const k of ['deer', 'boar', 'rhino', 'tiger', 'cow', 'bear', 'wolf']) DR[k]
 
 function drawObs(o) {
   if (o.dy > 1000) return;
-  ctx.save(); ctx.translate(o.x + o.w / 2, o.oy + o.dy);
+  ctx.save(); ctx.translate(o.x + o.w / 2, o.oy + o.dy); ctx.scale(OS, OS);
   if (o.oy < -4 || o.s.b === 'float') { ctx.fillStyle = 'rgba(0,0,0,.18)'; ctx.beginPath(); ctx.ellipse(0, -o.oy, o.w * 0.4, 4, 0, 0, 7); ctx.fill(); }
   else if (o.s.b !== 'float') { ctx.fillStyle = 'rgba(30,10,10,.25)'; ctx.beginPath(); ctx.ellipse(0, 0, o.w * 0.55, 4, 0, 0, 7); ctx.fill(); }
   if (o.hit) ctx.globalAlpha = 0.55;
@@ -1556,7 +1661,7 @@ function drawObs(o) {
 
 function drawCoin(c) {
   const s = Math.max(0.15, Math.abs(Math.cos(G.t * 4 + c.x * 0.02)));
-  ctx.save(); ctx.translate(c.x, c.y + (c.pull ? 0 : Math.sin(G.t * 3 + c.x) * 2)); ctx.scale(s, 1);
+  ctx.save(); ctx.translate(c.x, c.y + (c.pull ? 0 : Math.sin(G.t * 3 + c.x) * 2)); ctx.scale(s * CS, CS);
   ell(1.5, 0, 10, 10, '#c98a00'); ell(0, 0, 10, 10, '#ffd23f');
   ctx.strokeStyle = '#e0a800'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(0, 0, 6, 0, 7); ctx.stroke();
   ctx.fillStyle = '#fff4b8'; ctx.fillRect(-5, -6, 3, 5);
@@ -1565,7 +1670,7 @@ function drawCoin(c) {
 
 function drawPow(q) {
   const y = q.y + Math.sin(G.t * 3 + q.x) * 5, col = COL[q.type];
-  ctx.save(); ctx.translate(q.x, y);
+  ctx.save(); ctx.translate(q.x, y); ctx.scale(1.3, 1.3);
   ell(0, 0, 22 + Math.sin(G.t * 6) * 2, 22 + Math.sin(G.t * 6) * 2, col + '44');
   ell(0, 0, 15, 15, col); ell(-5, -5, 5, 5, 'rgba(255,255,255,.35)');
   ctx.fillStyle = '#fff'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 2.5; ctx.lineCap = 'round';
@@ -1617,10 +1722,27 @@ function drawFigure(K, t, run, sc, fl, sp) {
   ctx.quadraticCurveTo(-14, -46 + Math.sin(t * 14) * 4, -24 * sp - 4, -42 + Math.sin(t * 14 + 1) * 6);
   ctx.stroke();
   ell(3, -57, 11, 11, K.skin);
+  if (K.style !== 'hijab') ell(-4, -57, 2.6, 3.3, shade(K.skin, -0.12));
   drawHair(K);
-  ell(9, -57, 2, 2, '#1b1c2b');
+  drawFace(K);
   limb(1, -20, la, 22, K.legs, 6);
   limb(2, -40, run ? -Math.sin(ph) * 1.1 + Math.PI : sc ? 2.2 : 2.6, 18, K.skin, 5);
+}
+// darken (amt < 0) or lighten a #rrggbb colour
+function shade(hex, amt) {
+  const n = parseInt(hex.slice(1), 16), f = c => Math.max(0, Math.min(255, Math.round(c + c * amt)));
+  return '#' + [n >> 16, n >> 8 & 255, n & 255].map(c => f(c).toString(16).padStart(2, '0')).join('');
+}
+function drawFace(K) {
+  const brow = K.style === 'hijab' ? '#3a2416' : shade(K.hair, -0.2);
+  ell(7, -53.6, 2.3, 1.4, 'rgba(255,105,125,.35)');                 // cheek
+  ell(7.6, -58.6, 3.1, 3.6, '#fff');                                  // eye
+  ell(8.7, -58.3, 1.8, 2.1, '#1b1c2b');                               // pupil
+  ell(9.3, -59.2, 0.7, 0.7, '#fff');                                  // glint
+  line([4.8, -63, 7.6, -63.9, 10.6, -63.2], brow, 1.5);               // eyebrow
+  line([13.2, -57.4, 14.6, -55.2, 12.8, -54.8], shade(K.skin, -0.25), 1.2);   // nose
+  ctx.strokeStyle = '#8a2b3a'; ctx.lineWidth = 1.4; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.arc(10.2, -54.3, 2.7, 0.2 * Math.PI, 0.85 * Math.PI); ctx.stroke();   // smile
 }
 function drawHair(K) {
   const h = K.hair, cap = () => { ctx.fillStyle = h; ctx.beginPath(); ctx.arc(1, -60, 11, Math.PI * 0.95, Math.PI * 2.05); ctx.fill(); };
@@ -1643,7 +1765,7 @@ function drawHair(K) {
 }
 function drawDecoy(dc) {
   const t = G.t, ph = t * 15, run = !dc.dead && dc.y > -2;
-  ctx.save(); ctx.translate(dc.x, dc.y);
+  ctx.save(); ctx.translate(dc.x, dc.y); ctx.scale(HS, HS);
   if (dc.dead) { ctx.translate(0, -35); ctx.rotate(-dc.dead * 9); ctx.translate(0, 35); }
   ctx.globalAlpha = 0.92;
   limb(-1, -20, run ? -Math.sin(ph) * 0.9 : -0.5, 22, '#4a5866', 6);
@@ -1665,8 +1787,9 @@ function drawPlayer() {
   if (G.state === 'dead') { ctx.translate(0, -35); ctx.rotate(p.rot || 0); ctx.translate(0, 35); }
   if (p.y <= 0 && p.y > -260 && supported(p.x)) {
     const k = Math.max(0.3, 1 + p.y / 260);
-    ell(0, -p.y, 18 * k, 4 * k, 'rgba(40,12,12,.3)');
+    ell(0, -p.y, 18 * k * HS, 4 * k * HS, 'rgba(40,12,12,.3)');
   }
+  ctx.scale(HS, HS);
   if (G.pw.magnet) {
     ctx.strokeStyle = `rgba(255,77,109,${0.5 + Math.sin(t * 10) * 0.25})`; ctx.lineWidth = 2.5;
     ctx.beginPath(); ctx.arc(0, -40, 34 + Math.sin(t * 8) * 4, 0, 7); ctx.stroke();
@@ -1796,7 +1919,7 @@ function renderMap() {
     for (let j = 0; j < PER; j++) {
       const st = first + j, btn = document.createElement('button');
       btn.type = 'button'; btn.textContent = j + 1; btn.dataset.l = st;
-      btn.setAttribute('aria-label', `Island ${k + 1}, stage ${j + 1}` + (prog[st] != null ? ', done, best ' + prog[st] : ''));
+      btn.setAttribute('aria-label', `Island ${k + 1}, stage ${j + 1}, ${VARIANTS[j]}` + (prog[st] != null ? ', done, best ' + prog[st] : '')); btn.title = VARIANTS[j];
       if (!levelOn(st)) { btn.disabled = true; btn.title = 'Coming soon'; }
       else if (!unlocked(st)) btn.disabled = true;
       else if (prog[st] != null) btn.className = 'done';
@@ -1842,6 +1965,8 @@ function loop(ts) {
 }
 
 cv.addEventListener('pointerdown', e => { e.preventDefault(); tap(); });
+addEventListener('pointerdown', () => { initAudio(); startMusic(); }, {capture: true});
+$('musBtn').addEventListener('click', e => { e.stopPropagation(); setMusic(!musicOn); });
 document.addEventListener('touchmove', e => { if (!e.target.closest('.scrollable')) e.preventDefault(); }, {passive: false});
 document.addEventListener('dblclick', e => e.preventDefault());
 document.addEventListener('contextmenu', e => e.preventDefault());
@@ -1872,6 +1997,7 @@ for (const id of ['heroBack', 'weapBack', 'upgBack', 'shopBack']) $(id).addEvent
 $('adRev').addEventListener('click', async () => { $('adRev').disabled = true; const ok = await watchAd(); $('adRev').disabled = false; if (ok) { G.state = 'over'; revive('ad'); } else show('over'); });
 $('lifeRev').addEventListener('click', () => revive('life'));
 document.addEventListener('visibilitychange', () => {
+  if (document.hidden) stopMusic(); else if (audio) startMusic();
   if (document.hidden && G && G.state === 'play') { G.state = 'pause'; show('pause'); }
 });
 addEventListener('resize', resize);
@@ -1880,6 +2006,7 @@ function start() {
   try { prog = JSON.parse(localStorage.getItem('rr-progress') || '{}') || {}; } catch (e) { prog = {}; }
   reset(0); resize();
   initOnline(); saveWal(); initIAP();
+  $('musBtn').textContent = musicOn ? '🎵' : '🔇';
   // loading screen for two seconds, then the home screen
   drawSplashHero();
   setTimeout(() => { if ($('splash').classList.contains('on')) show(maintOn() ? 'maint' : 'menu'); }, 3000);

@@ -1,6 +1,6 @@
 # Rubble Rush: where we are
 
-Last updated: 17 Dec 2026.
+Last updated: 18 Dec 2026.
 
 ## The pieces
 
@@ -19,6 +19,7 @@ App id: `com.rubblerush.game`. The Capacitor CLI needs Node 24: `npx -y node@24 
 
 - 3-second splash with a big still picture of the chosen hero, then the home screen: a sunny scene where the hero keeps running while the ground breaks up behind him, a big Play button and four windows.
 - 50 stages on 10 islands (5 each), shown as an island map. Stages unlock in order. After the last stage of an island the hero rides a bike over a bridge to the next island and its first stage starts. Difficulty rises smoothly over the 50 stages (`diff()`); the dashboard can override any stage.
+- Each stage of an island has its own look (`VARIANTS`, `themeOf()`): Morning, Midday, Sunset, Night, Storm (rain, or a blizzard on snowy islands). From the third stage on, each island adds extra obstacle kinds (`EXTRA_OBS`).
 - Islands: Happy Farm, Sunny Beach, Pine Forest, Big City, Desert Canyon, Deep Jungle, Pyramids, Snowy Peaks, Volcano, Moon Base (`ISLANDS`). Five more worlds exist but are unused: Savanna, Swamp, Arctic, Night City, Haunted Woods.
 - Touching anything is fatal. Animals, vehicles and other moving things charge at the hero; rocks, cactus and other obstacles stay put.
 - One wallet: coins from every stage add up.
@@ -28,7 +29,9 @@ App id: `com.rubblerush.game`. The Capacitor CLI needs Node 24: `npx -y node@24 
 - Shop window: coin packs only: 500 = 0.75 JOD, 1,000 = 1.40, 2,000 = 2.50, 5,000 = 5, 10,000 = 9, 20,000 = 17. Product ids `coins_500` ... `coins_20000` (consumable).
 - After a fall: carry on from the same place once per run by watching a rewarded ad, or by spending an extra life.
 - Flight power-up lasts 5 s (also set in the database).
-- Fonts: Luckiest Guy (headings) and Fredoka (text), bundled, so they work offline.
+- Fonts: Chewy (headings, buttons) and Baloo 2 (text), bundled in `www/fonts` with their licences, so they work offline.
+- Background music: an original upbeat loop made with Web Audio (`mstep()`), in a different key on each island and a little faster on later islands; a music button on the home screen turns it on or off. The old rumble noise is gone.
+- Bigger on phones: hero x1.3 (`HS`), obstacles x1.3 (`OS`, collisions use the bigger size), coins x1.4 (`CS`), power-ups x1.3. The hero has a face (eyes, brows, nose, smile, ear, cheeks).
 - Online (optional, the game works offline): per-stage difficulty, power-up times, banner, maintenance mode, latest notice, and a log of every run for the dashboard stats.
 
 ## Not done yet (in order)
