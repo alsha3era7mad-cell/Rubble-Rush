@@ -481,6 +481,7 @@ const PACK_LOOK = [
 ];
 // AdMob rewarded ad unit: filled in once the AdMob account exists; until then a test ad is shown
 const ADMOB_REWARDED_ID = '';
+const ADS_ON = () => !(window.Capacitor?.isNativePlatform?.()) || !!ADMOB_REWARDED_ID;
 let WAL = readJSON('rr-wallet', null) || {coins: 0, inv: {}};
 if (!WAL.inv) WAL.inv = {};
 function saveWal() {
@@ -1294,7 +1295,7 @@ function win() {
   if (prog[n] == null || sc > prog[n]) prog[n] = sc;   // a finished stage always counts, even with a score of 0
   save(); bank();
   logRun('win', null, 1);
-  $('dblBtn').hidden = !(G.coins > 0) || G.doubled; $('dblBtn').disabled = false; $('dblN').textContent = '+' + G.coins;
+  $('dblBtn').hidden = !(G.coins > 0) || G.doubled || !ADS_ON(); $('dblBtn').disabled = false; $('dblN').textContent = '+' + G.coins;
   const last = n === STAGES - 1, islandDone = n % PER === PER - 1;
   $('wTitle').textContent = last ? 'You beat all 50!' : islandDone ? `Island ${islandOf(n) + 1} complete!` : `Stage ${n % PER + 1} complete!`;
   $('wText').textContent = last ? 'You crossed all ten islands. Legend!' : islandDone ? `Hop on your bike and ride to Island ${islandOf(n) + 2}: ${themeOf(n + 1).name}.` : `Next: stage ${n % PER + 2} of Island ${islandOf(n) + 1}. It’s harder.`;
@@ -1331,8 +1332,8 @@ function revive(how) {
 function lose(pr, hit) {
   G.state = 'over'; bank(); G.pw = {}; G.bombs = 0; G.shots = null;
   if (G.deathX == null) G.deathX = G.p.x;
-  $('adRev').hidden = !!G.adUsed;
-  $('dblBtn2').hidden = !(G.coins > 0) || G.doubled; $('dblBtn2').disabled = false; $('dbl2N').textContent = '+' + G.coins;
+  $('adRev').hidden = !!G.adUsed || !ADS_ON();
+  $('dblBtn2').hidden = !(G.coins > 0) || G.doubled || !ADS_ON(); $('dblBtn2').disabled = false; $('dbl2N').textContent = '+' + G.coins;
   $('lifeRev').hidden = !(WAL.inv.life > 0); $('lifeN').textContent = WAL.inv.life || 0;
   const caught = !hit && G.p.x - G.front < 60;
   logRun(hit ? 'crash' : caught ? 'caught' : 'hole', hit ? G.deadBy : null, pr);

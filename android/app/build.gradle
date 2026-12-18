@@ -13,8 +13,9 @@ android {
     defaultConfig {
         applicationId "com.rubblerush.game"
         minSdkVersion rootProject.ext.minSdkVersion
-        versionCode 1
-        versionName "1.0"
+        // the cloud build sets the version code from its run number; every store upload needs a higher one
+        versionCode((System.getenv("RR_VERSION_CODE") ?: "1") as int)
+        versionName "1.0.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -22,9 +23,23 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    // release signing comes from environment variables set by the cloud build from GitHub secrets
+    def ks = System.getenv("RR_KEYSTORE_FILE")
+    signingConfigs {
+        release {
+            if (ks) {
+                storeFile file(ks)
+                storePassword System.getenv("RR_KEYSTORE_PASSWORD")
+                keyAlias System.getenv("RR_KEY_ALIAS")
+                keyPassword System.getenv("RR_KEY_PASSWORD")
+            }
+        }
+    }
     buildTypes {
         release {
-            minifyEnabled true
+            if (ks) signingConfig signingConfigs.release
+            // no shrinking: the purchase plugin is looked up by name at run time
+            minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }

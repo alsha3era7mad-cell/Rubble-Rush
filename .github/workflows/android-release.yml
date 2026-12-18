@@ -1,0 +1,63 @@
+name: Android release (Google Play)
+
+# Run by hand (Actions tab, "Android release (Google Play)", "Run workflow").
+# Builds a signed Android App Bundle (.aab) to upload to Google Play Console.
+# Needs four repository secrets: ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD,
+# ANDROID_KEY_ALIAS and ANDROID_KEY_PASSWORD.
+on:
+  workflow_dispatch:
+
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Accept Android SDK licences
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+
+      - name: Check the signing secrets are set
+        env:
+          KS: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$KS" ]; then echo "::error::Add the ANDROID_KEYSTORE_BASE64 secret (and the other three) in Settings, Secrets and variables, Actions."; exit 1; fi
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Copy the game into the Android project
+        run: npx cap sync android
+
+      - name: Build the signed bundle
+        working-directory: android
+        env:
+          RR_KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          RR_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          RR_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          RR_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          RR_VERSION_CODE: ${{ github.run_number }}
+        run: |
+          echo "$RR_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/upload.jks"
+          export RR_KEYSTORE_FILE="$RUNNER_TEMP/upload.jks"
+          ./gradlew bundleRelease --no-daemon --stacktrace
+          rm -f "$RUNNER_TEMP/upload.jks"
+
+      - name: Name the bundle
+        run: cp android/app/build/outputs/bundle/release/app-release.aab "rubble-rush-${{ github.run_number }}.aab"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rubble-rush-play-bundle-${{ github.run_number }}
+          path: rubble-rush-${{ github.run_number }}.aab
+          retention-days: 30
