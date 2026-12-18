@@ -15,7 +15,7 @@ android {
         minSdkVersion rootProject.ext.minSdkVersion
         // the cloud build sets the version code from its run number; every store upload needs a higher one
         versionCode((System.getenv("RR_VERSION_CODE") ?: "1") as int)
-        versionName "1.0." + (System.getenv("RR_VERSION_CODE") ?: "0")
+        versionName("1.0." + (System.getenv("RR_VERSION_CODE") ?: "0"))
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
