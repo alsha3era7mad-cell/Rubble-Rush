@@ -47,14 +47,23 @@ App id: `com.rubblerush.game`. The Capacitor CLI needs Node 24: `npx -y node@24 
 - AdMob rewarded ads (`@capacitor-community/admob` 9.1.0) for Continue and ×2 coins, with Google's consent form, an "Ad privacy settings" link when needed and Apple's tracking prompt. The real AdMob ids are in (Android and iOS app ids and rewarded units); the Play and TestFlight builds stop with an error if test ids ever come back. Real ids go in four places: `ADMOB` in `www/index.html` (rewarded unit per store), `admob_app_id` in `android/app/src/main/res/values/strings.xml`, `GADApplicationIdentifier` in `ios/App/App/Info.plist`. The web test copy still shows the 5-second pretend ad.
 - Store screenshots (English and Arabic, Android and iPhone 6.9") and the Play feature graphic were made and given to the owner; listing text is in `store/listing.md`.
 
+## Where the stores stand (18 Dec 2026)
+
+- Google Play: app created in Play Console (package `com.rubblerush.game`, Game, Free). Internal testing is active with tester list `me`; release 1 (1.0.0, version code 1) was uploaded and installed on the owner's phone. The signing secrets are on GitHub.
+- Release 1 showed Capacitor's default icon (white with blue arrows) on the phone: the adaptive icon layers were never replaced. Fixed; bundle 2 with the right icon is built: https://github.com/alsha3era7mad-cell/Rubble-Rush/actions/runs/50296067639 (artifact rubble-rush-play-bundle-2). Upload it as a new internal testing release.
+- Ads on the phone say "No video right now": expected while the AdMob account is waiting for Google's check (new ad units also take up to an hour).
+- AdMob: real app ids and rewarded units for Android and iOS are in the code.
+- iOS: nothing done in App Store Connect or Codemagic yet; the owner wants to finish Android first.
+
 ## Not done yet (in order)
 
-1. Owner: add the four GitHub secrets, run the release workflow, upload the .aab to Play Console (internal testing).
-2. Owner: Codemagic sign-up, connect the repo, add the App Store Connect API key (integration `rubble-rush`), create the app in App Store Connect with bundle id `com.rubblerush.game`.
-3. AdMob: account waiting for Google's check; ids are in. After the store pages exist, link the apps in AdMob and add app-ads.txt (it must sit at the root of the developer website, so it needs a repo named alsha3era7mad-cell.github.io or a own domain).
-5. Create the six coin products in Google Play Console and App Store Connect with the ids above.
-6. Content rating, data safety and app privacy forms, then send for review.
-7. Dashboard: add shop prices and the new windows if they should be controlled from there.
+1. Upload bundle 2 to internal testing and check the icon on the phone.
+2. Coin products in Play Console (ids `coins_500` ... `coins_20000`, consumable) so the shop shows prices.
+3. Store listing (texts in `store/listing.md`, screenshots given to the owner), data safety, content rating, target audience, ads declaration (contains ads: yes).
+4. Closed test: at least 12 testers for 14 days in a row (needed for a new personal developer account), then apply for production.
+5. GitHub Pages on (main, /docs) for the privacy page; later app-ads.txt for AdMob.
+6. iOS: App Store Connect app, Codemagic with an App Store Connect API key (integration `rubble-rush`), TestFlight, the same products and forms.
+7. Dashboard: shop prices and the new windows if they should be controlled from there.
 
 ## Tests
 
