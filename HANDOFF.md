@@ -44,14 +44,14 @@ App id: `com.rubblerush.game`. The Capacitor CLI needs Node 24: `npx -y node@24 
 - iOS build: `codemagic.yaml`, workflow `ios-testflight`. Codemagic needs the repo connected and an App Store Connect API key integration named `rubble-rush`; it signs automatically and sends the build to TestFlight.
 - App icon (the hero's face) and splash: in `assets/`; every Android and iOS size generated with `npx @capacitor/assets generate`.
 - Privacy policy (English and Arabic): `docs/privacy.html`, with a small home page `docs/index.html`. Once GitHub Pages is on for this repo (Settings, Pages, branch main, folder /docs) it is at https://alsha3era7mad-cell.github.io/Rubble-Rush/privacy.html.
-- AdMob rewarded ads (`@capacitor-community/admob` 9.1.0) for Continue and ×2 coins, with Google's consent form, an "Ad privacy settings" link when needed and Apple's tracking prompt. Until the real ids are in, the app shows Google's test ads, and the Play and TestFlight builds stop with an error. Real ids go in four places: `ADMOB` in `www/index.html` (rewarded unit per store), `admob_app_id` in `android/app/src/main/res/values/strings.xml`, `GADApplicationIdentifier` in `ios/App/App/Info.plist`. The web test copy still shows the 5-second pretend ad.
+- AdMob rewarded ads (`@capacitor-community/admob` 9.1.0) for Continue and ×2 coins, with Google's consent form, an "Ad privacy settings" link when needed and Apple's tracking prompt. The real AdMob ids are in (Android and iOS app ids and rewarded units); the Play and TestFlight builds stop with an error if test ids ever come back. Real ids go in four places: `ADMOB` in `www/index.html` (rewarded unit per store), `admob_app_id` in `android/app/src/main/res/values/strings.xml`, `GADApplicationIdentifier` in `ios/App/App/Info.plist`. The web test copy still shows the 5-second pretend ad.
 - Store screenshots (English and Arabic, Android and iPhone 6.9") and the Play feature graphic were made and given to the owner; listing text is in `store/listing.md`.
 
 ## Not done yet (in order)
 
 1. Owner: add the four GitHub secrets, run the release workflow, upload the .aab to Play Console (internal testing).
 2. Owner: Codemagic sign-up, connect the repo, add the App Store Connect API key (integration `rubble-rush`), create the app in App Store Connect with bundle id `com.rubblerush.game`.
-3. AdMob (account made, waiting for Google's check): add the Android and iOS apps and a rewarded ad unit for each, then put the four ids in (see above). Add app-ads.txt once the store pages exist.
+3. AdMob: account waiting for Google's check; ids are in. After the store pages exist, link the apps in AdMob and add app-ads.txt (it must sit at the root of the developer website, so it needs a repo named alsha3era7mad-cell.github.io or a own domain).
 5. Create the six coin products in Google Play Console and App Store Connect with the ids above.
 6. Content rating, data safety and app privacy forms, then send for review.
 7. Dashboard: add shop prices and the new windows if they should be controlled from there.
