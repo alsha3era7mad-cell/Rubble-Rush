@@ -7,6 +7,9 @@ name: Android release (Google Play)
 on:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   bundle:
     runs-on: ubuntu-latest
@@ -68,3 +71,15 @@ jobs:
           name: rubble-rush-play-bundle-${{ github.run_number }}
           path: rubble-rush-${{ github.run_number }}.aab
           retention-days: 30
+
+      - name: Put the bundle behind a direct download link
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp "rubble-rush-${{ github.run_number }}.aab" rubble-rush-play.aab
+          gh release delete play-bundle --yes --cleanup-tag || true
+          gh release create play-bundle rubble-rush-play.aab \
+            --prerelease \
+            --target "$GITHUB_SHA" \
+            --title "Google Play bundle (version code ${{ github.run_number }})" \
+            --notes "Signed bundle for Google Play Console, version code ${{ github.run_number }}, from commit ${GITHUB_SHA::7}. Download rubble-rush-play.aab and upload it in Play Console. It does not install on a phone by itself."
