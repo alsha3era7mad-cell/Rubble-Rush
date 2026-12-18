@@ -657,7 +657,11 @@ function iapPrice(id) { try { return IAP.store?.get(id)?.pricing?.price || ''; }
 function buyPack(id) {
   if (!IAP.ready) { $('iapNote').textContent = 'Coins are bought in the app, through Google Play or the App Store.'; return; }
   const offer = IAP.store.get(id)?.getOffer();
-  if (offer) IAP.store.order(offer).catch?.(() => {});
+  if (!offer) { $('iapNote').textContent = 'This pack is not on sale yet. Please try again later.'; return; }
+  $('iapNote').textContent = '';
+  Promise.resolve(IAP.store.order(offer)).then(err => {
+    if (err && err.code !== window.CdvPurchase?.ErrorCode?.PAYMENT_CANCELLED) $('iapNote').textContent = 'The purchase did not go through. Please try again.';
+  }).catch(() => { $('iapNote').textContent = 'The purchase did not go through. Please try again.'; });
 }
 document.addEventListener('deviceready', initIAP);
 
