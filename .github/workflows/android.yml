@@ -1,0 +1,64 @@
+name: Android test build
+
+# Builds an installable Android test app (debug APK) on every push to main,
+# and puts it on the "android-test" release so it can be downloaded on a phone.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-test
+  cancel-in-progress: true
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Copy the game into the Android project
+        run: npx cap sync android
+
+      - name: Build the debug APK
+        working-directory: android
+        run: ./gradlew assembleDebug --no-daemon --stacktrace
+
+      - name: Name the APK
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk rubble-rush-test.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rubble-rush-test-apk
+          path: rubble-rush-test.apk
+          retention-days: 14
+
+      - name: Put the APK on the android-test release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete android-test --yes --cleanup-tag || true
+          gh release create android-test rubble-rush-test.apk \
+            --prerelease \
+            --target "$GITHUB_SHA" \
+            --title "Android test build" \
+            --notes "Test build of Rubble Rush from commit ${GITHUB_SHA::7}. Download rubble-rush-test.apk on an Android phone and open it to install (allow installing from this source when asked). Not for the Play Store: that needs a signed release build."
