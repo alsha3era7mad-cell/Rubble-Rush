@@ -17,7 +17,7 @@ App id: `com.rubblerush.game`. The Capacitor CLI needs Node 24: `npx -y node@24 
 
 ## What the game has
 
-- 3-second splash with a big still picture of the chosen hero, then the home screen: a sunny scene where the hero keeps running while the ground breaks up behind him, a big Play button and four windows.
+- 3-second splash with a big still picture of the chosen hero, then the home screen: a sunny scene where the hero keeps running while the ground breaks up behind him, a wide orange PLAY button and four windows.
 - 50 stages on 10 islands (5 each), shown as an island map. Stages unlock in order. After the last stage of an island the hero rides a bike over a bridge to the next island and its first stage starts. Difficulty rises smoothly over the 50 stages (`diff()`); the dashboard can override any stage.
 - Each stage of an island has its own look (`VARIANTS`, `themeOf()`): Morning, Midday, Sunset, Night, Storm (rain, or a blizzard on snowy islands). From the third stage on, each island adds extra obstacle kinds (`EXTRA_OBS`).
 - Islands: Happy Farm, Sunny Beach, Pine Forest, Big City, Desert Canyon, Deep Jungle, Pyramids, Snowy Peaks, Volcano, Moon Base (`ISLANDS`). Five more worlds exist but are unused: Savanna, Swamp, Arctic, Night City, Haunted Woods.
@@ -27,6 +27,9 @@ App id: `com.rubblerush.game`. The Capacitor CLI needs Node 24: `npx -y node@24 
 - Weapons window: stunt double 500, car 50, 10 bombs 70, chainsaw 60, extra life 1000. Bought powers appear as buttons during a run.
 - Upgrades window: car, chainsaw, flight, turbo, scooter, magnet; +0.5 s a level, 10 levels (+5 s); 50 coins, then 20 more each level.
 - Shop window: coin packs only: 500 = 0.75 JOD, 1,000 = 1.40, 2,000 = 2.50, 5,000 = 5, 10,000 = 9, 20,000 = 17. Product ids `coins_500` ... `coins_20000` (consumable).
+- After finishing a stage: a button doubles the coins collected in it for a rewarded ad (once per stage).
+- Stages are long (about 70 s at first, about 90 s at the end) and get harder each stage; the same values are in the database `levels` table, which overrides the game.
+- Plenty of coins: rows on the ground, high rows to jump for, an arc of five over every obstacle and an arc over every hole.
 - After a fall: carry on from the same place once per run by watching a rewarded ad, or by spending an extra life.
 - Flight power-up lasts 5 s (also set in the database).
 - Fonts: Chewy (headings, buttons) and Baloo 2 (text), bundled in `www/fonts` with their licences, so they work offline.

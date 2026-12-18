@@ -72,7 +72,8 @@ button:disabled{opacity:.45;cursor:default}
 .packs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .packs button{min-height:72px;display:grid;gap:2px;font-size:14px;padding:6px;margin:0}
 .packs button b{font-size:18px;display:flex;align-items:center;justify-content:center;gap:6px}
-.rev{background:#2ec4b6;margin-bottom:8px}.rev2{background:#ff4d6d;color:#fff;margin-bottom:8px}
+.rev{background:#2ec4b6;margin-bottom:8px;font-size:17px}
+#menu .home{padding-top:50px}.rev2{background:#ff4d6d;color:#fff;margin-bottom:8px}
 .rev[hidden],.rev2[hidden]{display:none}
 #abil{position:absolute;left:0;right:0;bottom:max(14px,env(safe-area-inset-bottom));display:flex;justify-content:center;gap:10px;pointer-events:none;padding:0 12px;flex-wrap:wrap}
 #abil[hidden]{display:none}
@@ -97,8 +98,10 @@ button:disabled{opacity:.45;cursor:default}
 .home{width:min(460px,100%);height:100%;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
 .home .mid{flex:1;display:grid;place-items:center;min-height:0;padding-bottom:16vh}
 .home .tag{margin:-4px 0 0;color:#fff;font-weight:900;font-size:15px;text-shadow:0 2px 0 rgba(30,80,140,.5),0 2px 10px rgba(0,0,0,.25)}
-.bigplay{width:150px;height:150px;border-radius:50%;font:400 44px Chewy,"Baloo 2",sans-serif;color:#fff;background:radial-gradient(circle at 35% 30%,#ffe36e,#ff9f1c 60%,#ff5d5d);border:6px solid #fff;text-shadow:0 3px 0 rgba(160,60,0,.45);box-shadow:0 8px 0 #d9480f,0 18px 36px rgba(120,40,0,.35);animation:pulse 1.6s ease-in-out infinite}
-.bigplay:active{transform:translateY(5px);box-shadow:0 4px 0 #b8860b}
+.bigplay{width:min(270px,78vw);height:86px;border-radius:26px;font:400 46px/1 Chewy,"Baloo 2",sans-serif;letter-spacing:2px;color:#fff;background:linear-gradient(180deg,#ffd24a 0%,#ff9f1c 55%,#ff6a1a 100%);border:5px solid #fff;text-shadow:0 3px 0 rgba(160,60,0,.5);box-shadow:0 9px 0 #d9480f,0 18px 34px rgba(120,40,0,.35),inset 0 6px 0 rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;gap:12px;position:relative;overflow:hidden;animation:pulse 1.6s ease-in-out infinite}
+.bigplay::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);transform:translateX(-120%);animation:shine 3s ease-in-out infinite}
+.bigplay i{font-style:normal;font-size:34px}
+.bigplay:active{transform:translateY(6px);box-shadow:0 3px 0 #d9480f}
 @keyframes pulse{50%{transform:scale(1.06)}}
 @media (prefers-reduced-motion:reduce){.bigplay,.crumb i,.crumb b,.spl .logo{animation:none}.loadbar i{animation-duration:.01s}}
 .tabs3{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%}
@@ -233,7 +236,7 @@ button:disabled{opacity:.45;cursor:default}
       <p class="tag">Run. Jump. Don’t touch anything. The ground is falling behind you!</p>
       <div class="banner" id="banner" dir="auto" hidden></div>
       <div class="wallet"><span class="coin"></span><b id="wal1">0</b></div>
-      <div class="mid"><button class="bigplay" id="go">Play</button></div>
+      <div class="mid"><button class="bigplay" id="go"><i>▶</i>PLAY</button></div>
       <div class="tabs3">
         <button type="button" id="heroBtn" style="--t:linear-gradient(160deg,#c084fc,#ec4899)"><span>🧑</span>Hero</button>
         <button type="button" id="weapBtn" style="--t:linear-gradient(160deg,#fb923c,#ef4444)"><span>⚔️</span>Weapons</button>
@@ -278,6 +281,7 @@ button:disabled{opacity:.45;cursor:default}
         <div><b id="wCoins">0</b>Gold</div>
         <div><b id="wBest">0</b>Best</div>
       </div>
+      <button class="rev" id="dblBtn" hidden>▶ Double your coins: watch an ad</button>
       <button id="next">Next level</button>
       <button class="ghost" id="toLv2">Levels</button>
     </div>
@@ -771,16 +775,16 @@ function rng(seed) {
 function diff(n) {
   const x = n * 14 / (STAGES - 1), k = x / 14;
   const D = {
-    N: Math.round(240 + x * 16),             // longer
-    speed: 290 + x * 13,                      // faster
-    ramp: 60 + x * 4,
-    chase: 0.8 + x * 0.009,                   // collapse keeps up better
-    obs: 0.36 + k * 0.56,                     // more obstacles
-    gmax: x < 2 ? 2 : x < 5 ? 3 : 4,          // bigger holes
-    gbias: k * 0.6,
-    run: [4, 9 - Math.round(k * 2)],          // less safe ground
-    pows: x < 3 ? 6 : x < 7 ? 5 : x < 11 ? 4 : 3,     // fewer power-ups
-    ov: 1 + x * 0.05                          // animals and vehicles charge faster
+    N: Math.round(340 + x * 24),             // longer: about 70 s at first, about 90 s at the end
+    speed: 300 + x * 14,                      // faster
+    ramp: 70 + x * 5,
+    chase: 0.82 + x * 0.01,                   // collapse keeps up better
+    obs: 0.42 + k * 0.6,                      // more obstacles
+    gmax: x < 1.5 ? 2 : x < 4 ? 3 : 4,        // bigger holes sooner
+    gbias: 0.1 + k * 0.65,
+    run: [4, 8 - Math.round(k * 3)],          // less safe ground
+    pows: x < 3 ? 5 : x < 7 ? 4 : x < 11 ? 3 : 2,     // fewer power-ups
+    ov: 1.05 + x * 0.06                       // animals and vehicles charge faster
   };
   const R = REMOTE.levels[n], num = (v, lo, hi) => typeof v === 'number' && v >= lo && v <= hi;
   if (R) {
@@ -818,15 +822,20 @@ function build(n) {
       obs.push({k: kind, s: sp, x, w, h, hn: h, minX: Math.min(x, s * TW + 3 * TW), oy: 0, dy: 0, lift: 0, st: 0, tm: 0, ph: r() * 6, mv: false, hit: false, gone: false,
         col: ['#e63946', '#2a9df4', '#ffd23f', '#2ec4b6', '#f4f1ea'][Math.floor(r() * 5)]});
       const top = (sp.hmax || h) * OS + 52;
-      for (let c = 0; c < 3; c++) coins.push({x: x + w / 2 - 48 + c * 48, y: -top - (c === 1 ? 22 : 0)});
-    } else if (r() < 0.75) {
-      for (let k = s + 1; k < e - 1; k++) coins.push({x: k * TW + 30, y: -28});
+      // an arc of five over the obstacle, and a row on the ground before and after it
+      for (let c = 0; c < 5; c++) coins.push({x: x + w / 2 - 80 + c * 40, y: -top - [0, 16, 24, 16, 0][c]});
+      for (let q = s + 1; q < k - 1; q++) coins.push({x: q * TW + 30, y: -28});
+      for (let q = k + Math.ceil(w / TW) + 2; q < e - 1; q++) coins.push({x: q * TW + 30, y: -28});
+    } else {
+      // a row on the ground, and sometimes a second row up high to jump for
+      for (let q = s + 1; q < e - 1; q++) coins.push({x: q * TW + 30, y: -28});
+      if (r() < 0.5) for (let q = s + 2; q < e - 2; q++) coins.push({x: q * TW + 30, y: -120});
     }
     i = e;
     if (i >= FIN - 8) break;
     let g = 1 + Math.floor(Math.pow(r(), 1 - D.gbias) * (d < 0.3 ? Math.min(D.gmax, 2) : D.gmax));
     for (let k = i; k < i + g; k++) solid[k] = false;
-    const x0 = i * TW, x1 = (i + g) * TW, nn = g + 2, top = g > 3 ? 170 : 105;
+    const x0 = i * TW, x1 = (i + g) * TW, nn = g + 4, top = g > 3 ? 170 : 105;
     for (let k = 0; k < nn; k++) {
       const t = (k + 0.5) / nn;
       coins.push({x: x0 - 20 + (x1 - x0 + 40) * t, y: -40 - top * 4 * t * (1 - t)});
@@ -1252,6 +1261,9 @@ function win() {
   if (prog[n] == null || sc > prog[n]) prog[n] = sc;   // a finished stage always counts, even with a score of 0
   save(); bank();
   logRun('win', null, 1);
+  G.doubled = false;
+  $('dblBtn').hidden = !(G.coins > 0); $('dblBtn').disabled = false;
+  $('dblBtn').textContent = `▶ Watch an ad: coins ×2 (+${G.coins})`;
   const last = n === STAGES - 1, islandDone = n % PER === PER - 1;
   $('wTitle').textContent = last ? 'You beat all 50!' : islandDone ? `Island ${islandOf(n) + 1} complete!` : `Stage ${n % PER + 1} complete!`;
   $('wText').textContent = last ? 'You crossed all ten islands. Legend!' : islandDone ? `Hop on your bike and ride to Island ${islandOf(n) + 2}: ${themeOf(n + 1).name}.` : `Next: stage ${n % PER + 2} of Island ${islandOf(n) + 1}. It’s harder.`;
@@ -1994,6 +2006,17 @@ $('upgBtn').addEventListener('click', () => openWin('upg', 'menu'));
 $('shopBtn').addEventListener('click', () => openWin('shop', 'menu'));
 $('weapBtn3').addEventListener('click', () => openWin('weap', 'over'));
 for (const id of ['heroBack', 'weapBack', 'upgBack', 'shopBack']) $(id).addEventListener('click', closeWin);
+$('dblBtn').addEventListener('click', async () => {
+  if (!G || G.state !== 'win' || G.doubled || !(G.coins > 0)) return;
+  $('dblBtn').disabled = true;
+  const ok = await watchAd();
+  if (ok && !G.doubled) {
+    G.doubled = true; WAL.coins += G.coins; saveWal();
+    $('wCoins').textContent = G.coins * 2; $('dblBtn').hidden = true;
+    snd(784, 0.12, 'triangle', 0.06); setTimeout(() => snd(1047, 0.2, 'triangle', 0.06), 110);
+  } else $('dblBtn').disabled = false;
+  show('win');
+});
 $('adRev').addEventListener('click', async () => { $('adRev').disabled = true; const ok = await watchAd(); $('adRev').disabled = false; if (ok) { G.state = 'over'; revive('ad'); } else show('over'); });
 $('lifeRev').addEventListener('click', () => revive('life'));
 document.addEventListener('visibilitychange', () => {
