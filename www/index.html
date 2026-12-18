@@ -189,6 +189,31 @@ button:disabled{opacity:.45;cursor:default}
 .path span{position:absolute;left:-14px;top:8px;font-size:22px}
 @media (prefers-reduced-motion:reduce){.stg button.cur{animation:none}}
 .musbtn{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;width:48px;height:48px;min-height:0;padding:0;border-radius:50%;font-size:24px;background:#fff;border:3px solid #ffd23f;box-shadow:0 4px 10px rgba(0,0,0,.2);z-index:3}
+.end{background:linear-gradient(180deg,#fffaf0,#ffeccc);color:#3b2240;border:4px solid #fff;border-radius:28px;padding:0 0 16px;overflow:hidden;width:min(400px,100%)}
+.end .whead{flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:16px 14px;text-align:center;position:static}
+.end h2{color:#fff;margin:0;font-size:34px;text-shadow:0 3px 0 rgba(0,0,0,.2)}
+.end .sub{color:#fff;font-weight:700;margin:0;font-size:15px;line-height:1.3;text-shadow:0 1px 3px rgba(0,0,0,.35)}
+.end-win{--hd:linear-gradient(135deg,#22c55e,#eab308)}
+.end-over{--hd:linear-gradient(135deg,#ec4899,#f97316)}
+.end .body{padding:14px 14px 0;display:grid;gap:12px}
+.end .stats{margin:0}
+.end .stats div{color:#fff;font-weight:800;border:3px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.12);text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.end .stats div:nth-child(1){background:linear-gradient(160deg,#60a5fa,#2563eb)}
+.end .stats div:nth-child(2){background:linear-gradient(160deg,#fbbf24,#d97706)}
+.end .stats div:nth-child(3){background:linear-gradient(160deg,#c084fc,#7c3aed)}
+.end .stats b{color:#fff}
+.tiles4{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,84px);justify-content:center;gap:8px}
+.tile{width:100%;height:88px;min-height:0;padding:6px 2px;border-radius:20px;border:3px solid #fff;background:var(--tb);color:#fff;display:grid;justify-items:center;align-content:center;gap:3px;box-shadow:0 5px 0 rgba(0,0,0,.15),0 8px 16px rgba(0,0,0,.12);text-shadow:0 1px 2px rgba(0,0,0,.25);margin:0}
+.tile[hidden]{display:none}
+.tile .ic{font-size:28px;line-height:1}
+.tile .x2{font:400 34px/1 Chewy,"Baloo 2",sans-serif;text-shadow:0 3px 0 rgba(0,0,0,.25)}
+.tile small{font-size:12px;font-weight:800}
+.tile:disabled{filter:grayscale(.6);opacity:.6}
+.t-dbl{--tb:linear-gradient(160deg,#fbbf24,#f97316)}.t-cont{--tb:linear-gradient(160deg,#2dd4bf,#0891b2)}
+.t-life{--tb:linear-gradient(160deg,#fb7185,#e11d48)}.t-weap{--tb:linear-gradient(160deg,#a78bfa,#7c3aed)}
+.mainbtn{height:64px;border-radius:20px;font:400 28px/1 Chewy,"Baloo 2",sans-serif;letter-spacing:1px;color:#fff;background:linear-gradient(180deg,#ffd24a,#ff9f1c 55%,#ff6a1a);border:4px solid #fff;text-shadow:0 2px 0 rgba(160,60,0,.5);box-shadow:0 6px 0 #d9480f,0 12px 24px rgba(120,40,0,.25)}
+.mainbtn:active{transform:translateY(4px);box-shadow:0 2px 0 #d9480f}
+.end .ghost{background:#fff;color:#3b2240;border:2px solid #f0d9c0;margin:0}
 .banner{background:#4a2b18;border:1px solid #ffd23f;border-radius:12px;padding:8px 12px;margin:0 0 12px;font-weight:700;font-size:15px;white-space:pre-wrap}
 .notice{position:absolute;left:12px;right:12px;bottom:max(16px,env(safe-area-inset-bottom));margin:auto;max-width:440px;display:flex;gap:10px;align-items:flex-start;background:#fff6e8;color:#2a1622;border-radius:14px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.45);text-align:start;z-index:5}
 .notice[hidden]{display:none}
@@ -256,34 +281,42 @@ button:disabled{opacity:.45;cursor:default}
   </div>
 
   <div class="ov" id="over">
-    <div class="card">
-      <h2>You fell!</h2>
-      <p id="why">The ground gave way.</p>
-      <div class="stats">
-        <div><b id="oScore">0</b>Score</div>
-        <div><b id="oCoins">0</b>Gold</div>
-        <div><b id="oDist">0%</b>Of the way</div>
+    <div class="card end end-over">
+      <div class="whead"><h2>You fell!</h2><p class="sub" id="why">The ground gave way.</p></div>
+      <div class="body">
+        <div class="stats">
+          <div><b id="oScore">0</b>Score</div>
+          <div><b id="oCoins">0</b>Gold</div>
+          <div><b id="oDist">0%</b>Of the way</div>
+        </div>
+        <div class="tiles4">
+          <button type="button" class="tile t-cont" id="adRev" hidden><span class="ic">↺</span><svg viewBox="0 0 26 18" width="26" height="18" aria-hidden="true"><rect x="1" y="1" width="24" height="16" rx="5" fill="#fff"/><path d="M11 5.5l6 3.5-6 3.5z" fill="#e11d48"/></svg><small>Continue</small></button>
+          <button type="button" class="tile t-life" id="lifeRev" hidden><span class="ic">❤️</span><small>Life ×<span id="lifeN">0</span></small></button>
+          <button type="button" class="tile t-dbl" id="dblBtn2" hidden><b class="x2">×2</b><svg viewBox="0 0 26 18" width="26" height="18" aria-hidden="true"><rect x="1" y="1" width="24" height="16" rx="5" fill="#fff"/><path d="M11 5.5l6 3.5-6 3.5z" fill="#e11d48"/></svg><small id="dbl2N">Coins</small></button>
+          <button type="button" class="tile t-weap" id="weapBtn3"><span class="ic">⚔️</span><small>Weapons</small></button>
+        </div>
+        <button class="mainbtn" id="again">↻ Try again</button>
+        <button class="ghost" id="toLv1">Levels</button>
       </div>
-      <button class="rev" id="adRev" hidden>▶ Continue: watch an ad</button>
-      <button class="rev2" id="lifeRev" hidden>❤ Use a life (<span id="lifeN">0</span> left)</button>
-      <button id="again">Try again</button>
-      <button class="ghost" id="weapBtn3">Weapons</button>
-      <button class="ghost" id="toLv1">Levels</button>
     </div>
   </div>
 
   <div class="ov" id="win">
-    <div class="card">
-      <h2 id="wTitle">Level complete!</h2>
-      <p id="wText">You escaped before the ground swallowed you.</p>
-      <div class="stats">
-        <div><b id="wScore">0</b>Score</div>
-        <div><b id="wCoins">0</b>Gold</div>
-        <div><b id="wBest">0</b>Best</div>
+    <div class="card end end-win">
+      <div class="whead"><h2 id="wTitle">Level complete!</h2><p class="sub" id="wText">You escaped before the ground swallowed you.</p></div>
+      <div class="body">
+        <div class="stats">
+          <div><b id="wScore">0</b>Score</div>
+          <div><b id="wCoins">0</b>Gold</div>
+          <div><b id="wBest">0</b>Best</div>
+        </div>
+        <div class="tiles4">
+          <button type="button" class="tile t-dbl" id="dblBtn" hidden><b class="x2">×2</b><svg viewBox="0 0 26 18" width="26" height="18" aria-hidden="true"><rect x="1" y="1" width="24" height="16" rx="5" fill="#fff"/><path d="M11 5.5l6 3.5-6 3.5z" fill="#e11d48"/></svg><small id="dblN">Coins</small></button>
+          <button type="button" class="tile t-weap" id="weapBtn4"><span class="ic">⚔️</span><small>Weapons</small></button>
+        </div>
+        <button class="mainbtn" id="next">Next stage</button>
+        <button class="ghost" id="toLv2">Levels</button>
       </div>
-      <button class="rev" id="dblBtn" hidden>▶ Double your coins: watch an ad</button>
-      <button id="next">Next level</button>
-      <button class="ghost" id="toLv2">Levels</button>
     </div>
   </div>
 
@@ -1261,14 +1294,12 @@ function win() {
   if (prog[n] == null || sc > prog[n]) prog[n] = sc;   // a finished stage always counts, even with a score of 0
   save(); bank();
   logRun('win', null, 1);
-  G.doubled = false;
-  $('dblBtn').hidden = !(G.coins > 0); $('dblBtn').disabled = false;
-  $('dblBtn').textContent = `▶ Watch an ad: coins ×2 (+${G.coins})`;
+  $('dblBtn').hidden = !(G.coins > 0) || G.doubled; $('dblBtn').disabled = false; $('dblN').textContent = '+' + G.coins;
   const last = n === STAGES - 1, islandDone = n % PER === PER - 1;
   $('wTitle').textContent = last ? 'You beat all 50!' : islandDone ? `Island ${islandOf(n) + 1} complete!` : `Stage ${n % PER + 1} complete!`;
   $('wText').textContent = last ? 'You crossed all ten islands. Legend!' : islandDone ? `Hop on your bike and ride to Island ${islandOf(n) + 2}: ${themeOf(n + 1).name}.` : `Next: stage ${n % PER + 2} of Island ${islandOf(n) + 1}. It’s harder.`;
   $('wScore').textContent = sc; $('wCoins').textContent = G.coins; $('wBest').textContent = prog[n];
-  $('next').textContent = islandDone ? `🚲 Ride to Island ${islandOf(n) + 2}` : 'Next stage';
+  $('next').textContent = islandDone ? `🚲 Ride to Island ${islandOf(n) + 2}` : 'Next stage ▶';
   $('next').style.display = last || !levelOn(n + 1) ? 'none' : '';
   setTimeout(() => show('win'), 700);
   snd(523, 0.15, 'triangle', 0.06); setTimeout(() => snd(659, 0.15, 'triangle', 0.06), 150); setTimeout(() => snd(784, 0.3, 'triangle', 0.06), 300);
@@ -1301,6 +1332,7 @@ function lose(pr, hit) {
   G.state = 'over'; bank(); G.pw = {}; G.bombs = 0; G.shots = null;
   if (G.deathX == null) G.deathX = G.p.x;
   $('adRev').hidden = !!G.adUsed;
+  $('dblBtn2').hidden = !(G.coins > 0) || G.doubled; $('dblBtn2').disabled = false; $('dbl2N').textContent = '+' + G.coins;
   $('lifeRev').hidden = !(WAL.inv.life > 0); $('lifeN').textContent = WAL.inv.life || 0;
   const caught = !hit && G.p.x - G.front < 60;
   logRun(hit ? 'crash' : caught ? 'caught' : 'hole', hit ? G.deadBy : null, pr);
@@ -2006,17 +2038,21 @@ $('upgBtn').addEventListener('click', () => openWin('upg', 'menu'));
 $('shopBtn').addEventListener('click', () => openWin('shop', 'menu'));
 $('weapBtn3').addEventListener('click', () => openWin('weap', 'over'));
 for (const id of ['heroBack', 'weapBack', 'upgBack', 'shopBack']) $(id).addEventListener('click', closeWin);
-$('dblBtn').addEventListener('click', async () => {
-  if (!G || G.state !== 'win' || G.doubled || !(G.coins > 0)) return;
-  $('dblBtn').disabled = true;
+// after a stage, or after a fall: a rewarded ad doubles the coins picked up in this run, once
+async function doubleCoins(btn, screen, coinsEl, numEl) {
+  if (!G || G.doubled || !(G.coins > 0)) return;
+  btn.disabled = true;
   const ok = await watchAd();
   if (ok && !G.doubled) {
     G.doubled = true; WAL.coins += G.coins; saveWal();
-    $('wCoins').textContent = G.coins * 2; $('dblBtn').hidden = true;
+    $(coinsEl).textContent = G.coins * 2; btn.hidden = true;
     snd(784, 0.12, 'triangle', 0.06); setTimeout(() => snd(1047, 0.2, 'triangle', 0.06), 110);
-  } else $('dblBtn').disabled = false;
-  show('win');
-});
+  } else btn.disabled = false;
+  show(screen);
+}
+$('dblBtn').addEventListener('click', () => doubleCoins($('dblBtn'), 'win', 'wCoins'));
+$('dblBtn2').addEventListener('click', () => doubleCoins($('dblBtn2'), 'over', 'oCoins'));
+$('weapBtn4').addEventListener('click', () => openWin('weap', 'win'));
 $('adRev').addEventListener('click', async () => { $('adRev').disabled = true; const ok = await watchAd(); $('adRev').disabled = false; if (ok) { G.state = 'over'; revive('ad'); } else show('over'); });
 $('lifeRev').addEventListener('click', () => revive('life'));
 document.addEventListener('visibilitychange', () => {
