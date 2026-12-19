@@ -47,23 +47,31 @@ App id: `com.rubblerush.game`. The Capacitor CLI needs Node 24: `npx -y node@24 
 - AdMob rewarded ads (`@capacitor-community/admob` 9.1.0) for Continue and ×2 coins, with Google's consent form, an "Ad privacy settings" link when needed and Apple's tracking prompt. The real AdMob ids are in (Android and iOS app ids and rewarded units); the Play and TestFlight builds stop with an error if test ids ever come back. Real ids go in four places: `ADMOB` in `www/index.html` (rewarded unit per store), `admob_app_id` in `android/app/src/main/res/values/strings.xml`, `GADApplicationIdentifier` in `ios/App/App/Info.plist`. The web test copy still shows the 5-second pretend ad.
 - Store screenshots (English and Arabic, Android and iPhone 6.9") and the Play feature graphic were made and given to the owner; listing text is in `store/listing.md`.
 
-## Where the stores stand (18 Dec 2026)
+## Where the stores stand (19 Dec 2026)
 
-- Google Play: app created in Play Console (package `com.rubblerush.game`, Game, Free). Internal testing is active with tester list `me`; release 1 (1.0.0, version code 1) was uploaded and installed on the owner's phone. The signing secrets are on GitHub.
-- Release 1 showed Capacitor's default icon (white with blue arrows) on the phone: the adaptive icon layers were never replaced. Fixed; bundle 2 with the right icon is built: https://github.com/alsha3era7mad-cell/Rubble-Rush/actions/runs/50296067639 (artifact rubble-rush-play-bundle-2). Upload it as a new internal testing release.
-- Ads on the phone say "No video right now": expected while the AdMob account is waiting for Google's check (new ad units also take up to an hour).
-- AdMob: real app ids and rewarded units for Android and iOS are in the code.
-- Icon fixed and checked on the phone (bundle 2). Merchant account set up; the six coin products are made in Play Console (USD for all countries, JOD for Jordan: 0.75, 1.40, 2.50, 5, 9, 17).
-- iOS: nothing done in App Store Connect or Codemagic yet; the owner wants to finish Android first.
+Google Play (package `com.rubblerush.game`):
+- Internal testing active (list `me`), latest uploaded there: 2 (1.0.0). Bundles 4 and 5 were built but not uploaded yet.
+- Latest bundle: 5 (1.0.5), privacy link on the home screen: https://github.com/alsha3era7mad-cell/Rubble-Rush/releases/download/play-bundle/rubble-rush-play.aab (the release workflow always puts the newest bundle there).
+- Done in Play Console: merchant account and payments profile (bank account not added yet), six coin products active (USD for all countries; Jordan in JOD 0.75, 1.40, 2.50, 5, 9, 17), a test purchase worked, privacy policy URL, sign-in details (no restrictions), ads (contains ads), advertising ID (yes), content rating (G in Australia, 14+ in Brazil because of in-game purchases), target audience 13+, data safety (approx. location, diagnostics, app interactions, device IDs: collected and shared; advertising, analytics, fraud prevention), government/financial/health: none, default store listing in English (icon, feature graphic, 8 screenshots) and Arabic text, category Arcade with tags.
+- Possibly still open: store settings contact email and website (https://alsha3era7mad-cell.github.io/Rubble-Rush/), to reach 11 of 11 on the dashboard.
+- Production is locked: the account must run a closed test with at least 12 testers for 14 days in a row. Plan: a Google Group (e.g. rubble-rush-testers@googlegroups.com, anyone can join) added as testers on the Closed testing track, upload bundle 5 there, choose all countries, send changes for review from Publishing overview, then send the group link and the test link to 15-20 Android users. After 14 days, apply for production on the dashboard.
+- GitHub Pages is on (main, /docs): https://alsha3era7mad-cell.github.io/Rubble-Rush/privacy.html
+- Trader status must be declared in Play Console before February 2027 (whole account).
+
+AdMob: account was waiting for Google's check; real app ids and rewarded units for Android and iOS are in the code. "No video right now" is expected until the account is approved.
+
+iOS: not started on Apple's side. Ready in the repo: codemagic.yaml creates the signing certificate and profile itself. Steps: register App ID com.rubblerush.game on developer.apple.com, create the app in App Store Connect (SKU rubblerush001), make an App Store Connect API key (Admin), in Codemagic add it as integration `rubble-rush`, connect the repo, add CERTIFICATE_PRIVATE_KEY (given to the owner privately) to a Secure variable group `ios_signing`, run "iOS TestFlight". Then the same coin products and forms in App Store Connect.
+
+Kept privately by the owner, never in the repo: the Android upload key (.jks) and its four GitHub secrets, the iOS certificate private key.
 
 ## Not done yet (in order)
 
-1. Upload bundle 4 (1.0.4) from https://github.com/alsha3era7mad-cell/Rubble-Rush/releases/download/play-bundle/rubble-rush-play.aab to internal testing; add the owner under License testing and try a purchase.
-3. Store listing (texts in `store/listing.md`, screenshots given to the owner), data safety, content rating, target audience, ads declaration (contains ads: yes).
-4. Closed test: at least 12 testers for 14 days in a row (needed for a new personal developer account), then apply for production.
-5. GitHub Pages on (main, /docs) for the privacy page; later app-ads.txt for AdMob.
-6. iOS: App Store Connect app, Codemagic with an App Store Connect API key (integration `rubble-rush`), TestFlight, the same products and forms.
-7. Dashboard: shop prices and the new windows if they should be controlled from there.
+1. Closed test on Google Play (see above), then production.
+2. Upload bundle 5 to internal testing too, if wanted.
+3. Bank account on the payments profile (payments.google.com) to receive money.
+4. iOS (see above).
+5. app-ads.txt for AdMob once the store page is live.
+6. Dashboard: shop prices and the new windows if they should be controlled from there.
 
 ## Tests
 
