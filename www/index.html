@@ -110,7 +110,8 @@ button:disabled{opacity:.45;cursor:default}
 .home .wallet{background:linear-gradient(180deg,#fff6c9,#ffd23f);color:#5a3500;border:3px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.18)}
 #toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,40px);opacity:0;transition:.25s;z-index:99;background:#2a1a40;color:#fff;font:700 15px Baloo,system-ui,sans-serif;padding:10px 18px;border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.3);pointer-events:none;max-width:86vw;text-align:center}
 #toast.on{opacity:1;transform:translate(-50%,0)}
-.privbtn{margin-top:6px;background:none;border:0;color:#fff;font:700 12px Baloo,system-ui,sans-serif;text-decoration:underline;opacity:.9;cursor:pointer}
+.privbtn[hidden]{display:none}
+.privbtn{display:inline-block;margin-right:8px;margin-top:6px;background:none;border:0;color:#fff;font:700 12px Baloo,system-ui,sans-serif;text-decoration:underline;opacity:.9;cursor:pointer}
 .home .hint{color:#fff;opacity:.95;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.45)}
 .win-upg{--hd:linear-gradient(135deg,#3b82f6,#06b6d4)}
 .win-lv{--hd:linear-gradient(135deg,#f472b6,#fb923c)}
@@ -273,6 +274,7 @@ button:disabled{opacity:.45;cursor:default}
       </div>
       <span class="hint">Tap to jump, double tap for a big jump. On a computer: Space or Up arrow.</span>
       <button type="button" class="privbtn" id="privBtn" hidden>Ad privacy settings</button>
+      <a class="privbtn" id="privLink" href="https://alsha3era7mad-cell.github.io/Rubble-Rush/privacy.html" target="_blank" rel="noopener">Privacy policy</a>
     </div>
   </div>
 
