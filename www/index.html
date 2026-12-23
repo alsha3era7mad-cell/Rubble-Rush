@@ -636,7 +636,12 @@ function drawPreview(c, K) {
 
 /* ---------- buying coins: Google Play Billing and Apple In-App Purchase, through cordova-plugin-purchase ---------- */
 const IAP = {ready: false, store: null};
+// iPhone version 1.0 ships without the coin shop (Apple's Paid Apps Agreement is not signed yet).
+// To bring it back on iPhone, set IOS_SHOP to true and build again.
+const IOS_SHOP = false;
+const SHOP_ON = () => platform() !== 'ios' || IOS_SHOP;
 function initIAP() {
+  if (!SHOP_ON()) return;
   const C = window.CdvPurchase;
   if (!C || !C.store || IAP.store) return;
   const {store, ProductType, Platform} = C, plat = platform() === 'ios' ? Platform.APPLE_APPSTORE : Platform.GOOGLE_PLAY;
@@ -2099,6 +2104,7 @@ $('heroBtn').addEventListener('click', () => openWin('hero', 'menu'));
 $('weapBtn').addEventListener('click', () => openWin('weap', 'menu'));
 $('upgBtn').addEventListener('click', () => openWin('upg', 'menu'));
 $('shopBtn').addEventListener('click', () => openWin('shop', 'menu'));
+if (!SHOP_ON()) { $('shopBtn').style.display = 'none'; document.querySelector('.tabs3').style.gridTemplateColumns = 'repeat(3,minmax(0,1fr))'; }
 $('weapBtn3').addEventListener('click', () => openWin('weap', 'over'));
 for (const id of ['heroBack', 'weapBack', 'upgBack', 'shopBack']) $(id).addEventListener('click', closeWin);
 // after a stage, or after a fall: a rewarded ad doubles the coins picked up in this run, once
