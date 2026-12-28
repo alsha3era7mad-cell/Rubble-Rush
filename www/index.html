@@ -70,6 +70,14 @@ button:disabled{opacity:.45;cursor:default}
 .item button{width:auto;min-height:44px;padding:0 14px;font-size:16px;white-space:nowrap;display:flex;align-items:center;gap:6px}
 .own{font-size:12px;color:#ffd23f;font-weight:900}
 .packs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.offers{display:grid;gap:10px;margin-bottom:12px}
+.offer{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;align-items:center;gap:2px 10px;text-align:left;border:0;border-radius:18px;padding:12px 14px;color:#fff;font:inherit;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.18)}
+.offer b{font-family:Chewy,cursive;font-size:22px;font-weight:400;letter-spacing:.5px}
+.offer .lines{grid-column:1;font-size:13px;opacity:.95;line-height:1.3}
+.offer .price{grid-row:1/3;grid-column:2;background:#fff;color:#1f2937;font-weight:800;border-radius:12px;padding:8px 12px;font-size:16px}
+.offer.starter{background:linear-gradient(135deg,#ff7a2f,#e11d48)}
+.offer.noads{background:linear-gradient(135deg,#6366f1,#0ea5e9)}
+.restore{display:block;margin:10px auto 0;background:none;border:0;color:inherit;opacity:.7;text-decoration:underline;font:inherit;font-size:13px;cursor:pointer}
 .packs button{min-height:72px;display:grid;gap:2px;font-size:14px;padding:6px;margin:0}
 .packs button b{font-size:18px;display:flex;align-items:center;justify-content:center;gap:6px}
 .rev{background:#2ec4b6;margin-bottom:8px;font-size:17px}
@@ -375,8 +383,10 @@ button:disabled{opacity:.45;cursor:default}
     <div class="card wide scrollable win win-shop">
       <div class="whead"><h2>Shop</h2><div class="wallet"><span class="coin"></span><b class="walN">0</b></div></div>
       <div class="wbody">
+        <div class="offers" id="offers"></div>
         <div class="packs" id="packs"></div>
         <span class="hint" id="iapNote"></span>
+        <button type="button" class="restore" id="restoreBtn">Restore purchases</button>
       </div>
       <button class="ghost" id="shopBack">Back</button>
     </div>
@@ -488,6 +498,10 @@ const PACK_LOOK = [
 // AdMob rewarded ad units (one per store). Empty would mean Google's test ads (the store builds refuse that).
 const ADMOB = {android: 'ca-app-pub-9662547628552424/9689429273', ios: 'ca-app-pub-9662547628552424/1368086128'};
 const ADMOB_TEST = {android: 'ca-app-pub-3940256099942544/5224354917', ios: 'ca-app-pub-3940256099942544/1712485313'};
+// AdMob interstitial units (a short ad between stages). Empty means no interstitials at all: never Google's test ads.
+const ADMOB_INT = {android: '', ios: ''};
+// one-off products: no more ads between stages (bought once, restored on a new phone), and a starter pack sold once
+const NO_ADS = 'remove_ads', STARTER = 'starter_pack', STARTER_GIFT = {coins: 3000, life: 2};
 const NATIVE = () => !!window.Capacitor?.isNativePlatform?.();
 let ADM = null;            // {id, test, ready} once AdMob is set up in the app
 const ADS_ON = () => !NATIVE() || !!ADM;
@@ -564,8 +578,19 @@ function renderUpg() {
 }
 
 // shop: coin packs only
+function offerCard(id, cls, title, lines, fallback) {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'offer ' + cls;
+  const h = document.createElement('b'); h.textContent = title;
+  const ul = document.createElement('span'); ul.className = 'lines'; ul.textContent = lines;
+  const pr = document.createElement('span'); pr.className = 'price'; pr.textContent = iapPrice(id) || fallback;
+  b.append(h, ul, pr); b.onclick = () => buyPack(id); return b;
+}
 function renderShop() {
   saveWal();
+  const offers = [];
+  if (!WAL.starter) offers.push(offerCard(STARTER, 'starter', 'Starter pack', `${STARTER_GIFT.coins.toLocaleString('en')} coins + ${STARTER_GIFT.life} extra lives · once only`, '$1.99'));
+  if (!WAL.noAds) offers.push(offerCard(NO_ADS, 'noads', 'No ads', 'No more ads between stages. Video rewards stay.', '$2.99'));
+  $('offers').replaceChildren(...offers); $('offers').hidden = !offers.length;
   const base = PACKS[0][1] / PACKS[0][3];   // coins per dinar in the smallest pack
   $('packs').replaceChildren(...PACKS.map(([id, n, price, jod], k) => {
     const L = PACK_LOOK[k], btn = document.createElement('button');
@@ -638,7 +663,7 @@ function drawPreview(c, K) {
 const IAP = {ready: false, store: null};
 // iPhone version 1.0 ships without the coin shop (Apple's Paid Apps Agreement is not signed yet).
 // To bring it back on iPhone, set IOS_SHOP to true and build again.
-const IOS_SHOP = false;
+const IOS_SHOP = true;
 const SHOP_ON = () => platform() !== 'ios' || IOS_SHOP;
 function initIAP() {
   if (!SHOP_ON()) return;
@@ -646,7 +671,8 @@ function initIAP() {
   if (!C || !C.store || IAP.store) return;
   const {store, ProductType, Platform} = C, plat = platform() === 'ios' ? Platform.APPLE_APPSTORE : Platform.GOOGLE_PLAY;
   IAP.store = store;
-  store.register(PACKS.map(([id]) => ({id, type: ProductType.CONSUMABLE, platform: plat})));
+  store.register([...PACKS.map(([id]) => ({id, type: ProductType.CONSUMABLE, platform: plat})),
+    {id: STARTER, type: ProductType.CONSUMABLE, platform: plat}, {id: NO_ADS, type: ProductType.NON_CONSUMABLE, platform: plat}]);
   store.when()
     .approved(t => t.verify())
     .verified(r => r.finish())
@@ -654,10 +680,17 @@ function initIAP() {
       const done = readJSON('rr-tx', []);
       if (done.includes(t.transactionId)) return;          // never credit one purchase twice
       done.push(t.transactionId); writeJSON('rr-tx', done.slice(-300));
-      for (const p of t.products) { const pk = PACKS.find(x => x[0] === p.id); if (pk) WAL.coins += pk[1]; }
+      for (const p of t.products) {
+        const pk = PACKS.find(x => x[0] === p.id); if (pk) WAL.coins += pk[1];
+        if (p.id === STARTER && !WAL.starter) { WAL.starter = true; WAL.coins += STARTER_GIFT.coins; WAL.inv.life = (WAL.inv.life | 0) + STARTER_GIFT.life; }
+        if (p.id === NO_ADS) WAL.noAds = true;
+      }
       saveWal(); if ($('shop').classList.contains('on')) renderShop();
     })
-    .productUpdated(() => { if ($('shop').classList.contains('on')) renderShop(); });
+    .productUpdated(p => {
+      if (p && p.id === NO_ADS && p.owned && !WAL.noAds) { WAL.noAds = true; saveWal(); }   // bought before, on this account
+      if ($('shop').classList.contains('on')) renderShop();
+    });
   store.initialize([plat]).then(() => { IAP.ready = true; if ($('shop').classList.contains('on')) renderShop(); }).catch(() => {});
 }
 function iapPrice(id) { try { return IAP.store?.get(id)?.pricing?.price || ''; } catch (e) { return ''; } }
@@ -669,6 +702,16 @@ function buyPack(id) {
   Promise.resolve(IAP.store.order(offer)).then(err => {
     if (err && err.code !== window.CdvPurchase?.ErrorCode?.PAYMENT_CANCELLED) $('iapNote').textContent = 'The purchase did not go through. Please try again.';
   }).catch(() => { $('iapNote').textContent = 'The purchase did not go through. Please try again.'; });
+}
+function restoreBuys() {
+  if (!IAP.ready) { $('iapNote').textContent = 'Purchases are restored in the app, through Google Play or the App Store.'; return; }
+  $('iapNote').textContent = 'Checking your purchases…';
+  Promise.resolve(IAP.store.restorePurchases()).then(() => {
+    const own = IAP.store.get(NO_ADS)?.owned;
+    if (own) { WAL.noAds = true; saveWal(); }
+    $('iapNote').textContent = own || WAL.noAds ? 'Done: no ads between stages.' : 'Done. Nothing to restore on this account.';
+    renderShop();
+  }).catch(() => { $('iapNote').textContent = 'Could not restore right now. Please try again.'; });
 }
 document.addEventListener('deviceready', initIAP);
 
@@ -701,8 +744,34 @@ async function initAds() {
     }
     await A.initialize({initializeForTesting: !real});
     ADM = {id, test: !real, ready: false};
-    loadAd();
+    loadAd(); loadInt();
   } catch (e) { ADM = null; }
+}
+// a short ad between stages: every third time a run ends and the next one starts, never in the first stages,
+// at most once in 90 seconds, and never for players who bought "No ads"
+const INT = {ready: false, loading: false, runs: 0, last: 0};
+async function loadInt() {
+  const id = ADMOB_INT[platform()];
+  if (!ADM || ADM.test || !id || WAL.noAds || INT.ready || INT.loading) return;
+  INT.loading = true;
+  try { await admob().prepareInterstitial({adId: id}); INT.ready = true; } catch (e) { INT.ready = false; }
+  INT.loading = false;
+}
+async function betweenStages() {
+  INT.runs++;
+  if (WAL.noAds || !INT.ready || INT.runs % 3 || !L || L.n < 2 || Date.now() - INT.last < 90000) { loadInt(); return; }
+  INT.ready = false; INT.last = Date.now();
+  const A = admob();
+  try { audio && audio.suspend(); } catch (e) {}
+  await new Promise(async res => {
+    let done = false, hs = [];
+    const fin = () => { if (done) return; done = true; hs.forEach(h => h.remove && h.remove()); res(); };
+    hs = await Promise.all([A.addListener('interstitialAdDismissed', fin), A.addListener('interstitialAdFailedToShow', fin)]).catch(() => []);
+    A.showInterstitial().catch(fin);
+    setTimeout(fin, 60000);
+  });
+  try { audio && audio.resume(); } catch (e) {}
+  loadInt();
 }
 async function watchAd() {
   if (ADM) {
@@ -2094,8 +2163,8 @@ addEventListener('keydown', e => {
 $('go').addEventListener('click', levels);
 $('lvBack').addEventListener('click', () => show('menu'));
 $('map').addEventListener('click', e => { const b = e.target.closest('button'); if (b && !b.disabled) play(+b.dataset.l); });
-$('again').addEventListener('click', () => play(L.n));
-$('next').addEventListener('click', () => { const n = L.n + 1; if (n >= STAGES) return; if (n % PER === 0) startRide(n); else play(n); });
+$('again').addEventListener('click', async () => { await betweenStages(); play(L.n); });
+$('next').addEventListener('click', async () => { const n = L.n + 1; if (n >= STAGES) return; await betweenStages(); if (n % PER === 0) startRide(n); else play(n); });
 $('toLv1').addEventListener('click', levels);
 $('toLv2').addEventListener('click', levels);
 $('resume').addEventListener('click', () => { G.state = 'play'; show(null); });
@@ -2104,6 +2173,7 @@ $('heroBtn').addEventListener('click', () => openWin('hero', 'menu'));
 $('weapBtn').addEventListener('click', () => openWin('weap', 'menu'));
 $('upgBtn').addEventListener('click', () => openWin('upg', 'menu'));
 $('shopBtn').addEventListener('click', () => openWin('shop', 'menu'));
+$('restoreBtn').addEventListener('click', restoreBuys);
 if (!SHOP_ON()) { $('shopBtn').style.display = 'none'; document.querySelector('.tabs3').style.gridTemplateColumns = 'repeat(3,minmax(0,1fr))'; }
 $('weapBtn3').addEventListener('click', () => openWin('weap', 'over'));
 for (const id of ['heroBack', 'weapBack', 'upgBack', 'shopBack']) $(id).addEventListener('click', closeWin);

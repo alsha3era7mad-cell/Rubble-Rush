@@ -47,6 +47,17 @@ App id: `com.rubblerush.game`. The Capacitor CLI needs Node 24: `npx -y node@24 
 - AdMob rewarded ads (`@capacitor-community/admob` 9.1.0) for Continue and ×2 coins, with Google's consent form, an "Ad privacy settings" link when needed and Apple's tracking prompt. The real AdMob ids are in (Android and iOS app ids and rewarded units); the Play and TestFlight builds stop with an error if test ids ever come back. Real ids go in four places: `ADMOB` in `www/index.html` (rewarded unit per store), `admob_app_id` in `android/app/src/main/res/values/strings.xml`, `GADApplicationIdentifier` in `ios/App/App/Info.plist`. The web test copy still shows the 5-second pretend ad.
 - Store screenshots (English and Arabic, Android and iPhone 6.9") and the Play feature graphic were made and given to the owner; listing text is in `store/listing.md`.
 
+## Version 1.1: making money (branch `money-1.1`, 28 Dec 2026)
+
+- Coin shop back on iPhone (`IOS_SHOP = true`).
+- New products, same ids in App Store Connect and Play Console:
+  - `starter_pack`: consumable, $1.99, 3,000 coins + 2 extra lives, offered once (`WAL.starter`).
+  - `remove_ads`: non-consumable, $2.99, no more ads between stages; video rewards stay. A "Restore purchases" button sits under the coin packs.
+- Ads between stages (interstitial): every third Next / Try again, from stage 3 on, at most once in 90 seconds, never after `remove_ads`. Off until the AdMob interstitial unit ids are put in `ADMOB_INT` (Google's test ids are never used).
+- Version 1.1 (iOS `MARKETING_VERSION`, Android versionName 1.1.x).
+- Before an iPhone build with the shop: the Paid Apps Agreement (bank and tax) must be active in App Store Connect, and the 8 in-app purchases made there.
+- The film look test is on another branch, `city-fx`, not in 1.1 yet.
+
 ## Where the stores stand (19 Dec 2026)
 
 Google Play (package `com.rubblerush.game`):
