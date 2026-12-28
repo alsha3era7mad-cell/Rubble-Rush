@@ -2154,7 +2154,7 @@ function fxBg() {
 }
 // a tile of wet asphalt on stained concrete, in place of the plain one
 function fxTile() {
-  ctx.fillStyle = FX.pat.conc; ctx.globalAlpha = 0.6; ctx.fillRect(-30, -22, 60, 50); ctx.globalAlpha = 1;
+  poly([-30, -22, 30, -22, 30, 28, 16, 24, 2, 32, -10, 22, -22, 26, -30, 20], FX.pat.conc); ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.fillRect(16, -22, 14, 46);
   ctx.fillStyle = FX.pat.asph; ctx.fillRect(-30, -32, 60, 12);
   ctx.fillStyle = 'rgba(170,200,255,.22)'; ctx.fillRect(-30, -32, 60, 1.5);   // wet edge
 }
@@ -2214,7 +2214,7 @@ function fxLights(i0, i1) {   // the light in the air, drawn over everything
 }
 // the wet road as a mirror: a squashed, rippling, upside-down copy of what is above it
 function fxReflect(SZ, sx, sy, i0, i1) {
-  const road = Math.round((gSY * S + sy) * dpr), rh = Math.round(58 * SZ * dpr), src = Math.min(road, rh * 3);
+  const road = Math.round((gSY * S + sy) * dpr), rh = Math.round(12 * SZ * dpr), src = Math.min(road, rh * 8);
   if (src < 8) return;
   if (!FX.rb || FX.rb.width !== cv.width || FX.rb.height < src) FX.rb = fxCanvas(cv.width, src);
   const rb = FX.rb.getContext('2d');
@@ -2224,15 +2224,15 @@ function fxReflect(SZ, sx, sy, i0, i1) {
   for (let i = i0; i <= i1; i++) if (L.solid[i] && G.crum[i] < 0.3) ctx.rect(Math.floor(((i * TW - G.cam) * SZ + sx) * dpr), road, Math.ceil(TW * SZ * dpr) + 1, rh);
   ctx.clip();
   ctx.translate(0, road); ctx.scale(1, -rh / src);
-  ctx.globalAlpha = 0.8;
-  const st = Math.max(4, Math.round(src / 30));
+  ctx.globalAlpha = 0.75;
+  const st = Math.max(3, Math.round(src / 16));
   for (let y = 0; y < src; y += st) {
     const d = (src - y) / src, dx = Math.sin(y * 0.09 + G.t * 5) * 3 * dpr * d;
     ctx.drawImage(FX.rb, 0, y, cv.width, st, dx, -src + y, cv.width, st);
   }
   ctx.restore(); ctx.save();
   const g = ctx.createLinearGradient(0, road, 0, road + rh);
-  g.addColorStop(0, 'rgba(14,16,24,.05)'); g.addColorStop(0.5, 'rgba(14,16,24,.3)'); g.addColorStop(1, 'rgba(14,16,24,.85)');
+  g.addColorStop(0, 'rgba(14,16,24,0)'); g.addColorStop(1, 'rgba(14,16,24,.35)');
   ctx.beginPath();
   for (let i = i0; i <= i1; i++) if (L.solid[i] && G.crum[i] < 0.3) ctx.rect(Math.floor(((i * TW - G.cam) * SZ + sx) * dpr), road, Math.ceil(TW * SZ * dpr) + 1, rh);
   ctx.fillStyle = g; ctx.fill();
