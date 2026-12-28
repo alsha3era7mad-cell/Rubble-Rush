@@ -663,7 +663,7 @@ function drawPreview(c, K) {
 const IAP = {ready: false, store: null};
 // iPhone version 1.0 ships without the coin shop (Apple's Paid Apps Agreement is not signed yet).
 // To bring it back on iPhone, set IOS_SHOP to true and build again.
-const IOS_SHOP = true;
+const IOS_SHOP = false;
 const SHOP_ON = () => platform() !== 'ios' || IOS_SHOP;
 function initIAP() {
   if (!SHOP_ON()) return;
