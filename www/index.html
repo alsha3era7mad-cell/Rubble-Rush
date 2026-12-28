@@ -664,7 +664,9 @@ const IAP = {ready: false, store: null};
 // iPhone version 1.0 ships without the coin shop (Apple's Paid Apps Agreement is not signed yet).
 // To bring it back on iPhone, set IOS_SHOP to true and build again.
 const IOS_SHOP = false;
-const SHOP_ON = () => platform() !== 'ios' || IOS_SHOP;
+// The owner chose ads only (28 Dec 2026): no shop on any phone. Set ANDROID_SHOP or IOS_SHOP to true to bring it back.
+const ANDROID_SHOP = false;
+const SHOP_ON = () => (platform() === 'ios' ? IOS_SHOP : ANDROID_SHOP);
 function initIAP() {
   if (!SHOP_ON()) return;
   const C = window.CdvPurchase;

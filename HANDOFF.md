@@ -49,7 +49,7 @@ App id: `com.rubblerush.game`. The Capacitor CLI needs Node 24: `npx -y node@24 
 
 ## Version 1.1: making money (branch `money-1.1`, 28 Dec 2026)
 
-- iPhone stays without the shop for now (owner's choice, 28 Dec): `IOS_SHOP = false`, so iPhone money comes from ads only. Set it to true to bring the shop, starter pack and no-ads purchase to iPhone.
+- Ads only, on both phones (owner's choice, 28 Dec): `IOS_SHOP = false` and `ANDROID_SHOP = false` hide the shop, starter pack and no-ads purchase. The code stays; set either to true to bring it back. Money comes from AdMob: rewarded videos (x2 coins, Continue) and ads between stages.
 - New products, same ids in App Store Connect and Play Console:
   - `starter_pack`: consumable, $1.99, 3,000 coins + 2 extra lives, offered once (`WAL.starter`).
   - `remove_ads`: non-consumable, $2.99, no more ads between stages; video rewards stay. A "Restore purchases" button sits under the coin packs.
