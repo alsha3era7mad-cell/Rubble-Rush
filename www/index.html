@@ -2154,11 +2154,42 @@ function fxBg() {
 }
 // a tile of wet asphalt on stained concrete, in place of the plain one
 function fxTile() {
-  ctx.fillStyle = FX.pat.conc; ctx.globalAlpha = 0.35; ctx.fillRect(-30, -22, 60, 50); ctx.globalAlpha = 1;
+  ctx.fillStyle = FX.pat.conc; ctx.globalAlpha = 0.6; ctx.fillRect(-30, -22, 60, 50); ctx.globalAlpha = 1;
   ctx.fillStyle = FX.pat.asph; ctx.fillRect(-30, -32, 60, 12);
   ctx.fillStyle = 'rgba(170,200,255,.22)'; ctx.fillRect(-30, -32, 60, 1.5);   // wet edge
 }
 const fxLamp = i => L.solid[i] && i % 9 === 4;
+// the edges of every hole: a bright rim, a striped barrier and a blinking warning light, so a jump is easy to time
+function fxHoles(i0, i1) {
+  const on = Math.sin(G.t * 8) > -0.2;
+  for (let i = i0; i <= i1; i++) {
+    if (!L.solid[i] || G.crum[i] >= 0.3) continue;
+    for (const side of [1, -1]) {
+      const j = i + side;
+      if (j < 0 || j >= L.N || L.solid[j]) continue;
+      const ex = side > 0 ? (i + 1) * TW : i * TW, bx = side > 0 ? ex - 13 : ex + 1;
+      if (side > 0) {   // the hole itself: a black cut with a red warning glow rising out of it
+        let e = j; while (e < L.N && !L.solid[e]) e++;
+        const w = (e - j) * TW, g = ctx.createLinearGradient(0, 0, 0, 90);
+        g.addColorStop(0, 'rgba(0,0,0,.95)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = g; ctx.fillRect(ex, 0, w, 90);
+        ctx.globalCompositeOperation = 'lighter';
+        const r = ctx.createLinearGradient(0, -70, 0, 6);
+        r.addColorStop(0, 'rgba(255,50,30,0)'); r.addColorStop(1, `rgba(255,60,30,${on ? 0.4 : 0.25})`);
+        ctx.fillStyle = r; ctx.fillRect(ex, -70, w, 76);
+        ctx.globalCompositeOperation = 'source-over';
+      }
+      ctx.fillStyle = '#ffd23f'; ctx.fillRect(side > 0 ? ex - 3 : ex, 0, 3, 44);   // the glowing broken edge
+      for (let k = 0; k < 5; k++) { ctx.fillStyle = k % 2 ? '#14161c' : '#ffcc00'; ctx.fillRect(bx, -44 + k * 9, 12, 9); }   // striped barrier
+      ctx.fillStyle = '#14161c'; ctx.fillRect(bx + 5, -52, 2, 8);
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.fillStyle = on ? '#ff4030' : '#601010'; ctx.fillRect(bx + 2, -57, 8, 6);
+      if (on) { ctx.globalAlpha = 1; ctx.drawImage(FX.tex.glow, bx - 24, -80, 60, 50); }
+      ctx.globalAlpha = 0.7; ctx.drawImage(FX.tex.glow, ex - 22, -14, 44, 60);
+      ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+    }
+  }
+}
 function fxLamps(i0, i1) {   // posts, drawn behind the runners
   for (let i = i0; i <= i1; i++) if (fxLamp(i)) {
     const x = i * TW + 10;
@@ -2257,6 +2288,7 @@ function draw() {
   const x0 = G.cam - 120, x1 = G.cam + vw + 120;
   if (TM.fx) fxLamps(i0, i1);
   for (let i = i0; i <= i1; i++) if (L.solid[i]) drawTile(i);
+  if (TM.fx) fxHoles(i0, i1);
   if (L.finX > x0 - 140 && L.finX < x1) drawFinish();
   for (const o of L.obs) if (!o.gone && o.x + o.w > x0 && o.x < x1) drawObs(o);
   for (const c of L.coins) if (!c.taken && c.x > x0 && c.x < x1 && c.x > G.front) drawCoin(c);
