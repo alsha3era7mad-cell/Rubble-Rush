@@ -57,6 +57,9 @@ App id: `com.rubblerush.game`. The Capacitor CLI needs Node 24: `npx -y node@24 
 - Version 1.1 (iOS `MARKETING_VERSION`, Android versionName 1.1.x).
 - Only if the shop comes to iPhone: the Paid Apps Agreement (bank and tax) must be active in App Store Connect, and the 8 in-app purchases made there.
 - The film look test is on another branch, `city-fx`, not in 1.1 yet.
+- 29 Dec 2026: Codemagic build #2 (commit 6d3ff66) sent to App Store Connect; version 1.1 (build 2) submitted for review, with Marketing URL https://alsha3era7mad-cell.github.io (for AdMob's app-ads.txt check). AdMob still showed "could not verify" while waiting for its next crawl; the file itself is served correctly.
+- Owner's money plan: ads first; a Payoneer account (or the Ahlan Belraha business account) for payouts later. Apple's Paid Apps Agreement only when the shop or Hekaya subscriptions come.
+- Next: home screen redesign (three mockups shown: sun rays, island card with daily gift, neon) and the film look, for 1.2.
 
 ## Where the stores stand (19 Dec 2026)
 
