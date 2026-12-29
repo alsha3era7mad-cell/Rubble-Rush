@@ -53,7 +53,7 @@ App id: `com.rubblerush.game`. The Capacitor CLI needs Node 24: `npx -y node@24 
 - New products, same ids in App Store Connect and Play Console:
   - `starter_pack`: consumable, $1.99, 3,000 coins + 2 extra lives, offered once (`WAL.starter`).
   - `remove_ads`: non-consumable, $2.99, no more ads between stages; video rewards stay. A "Restore purchases" button sits under the coin packs.
-- Ads between stages (interstitial): every third Next / Try again, from stage 3 on, at most once in 90 seconds, never after `remove_ads`. Off until the AdMob interstitial unit ids are put in `ADMOB_INT` (Google's test ids are never used).
+- Ads between stages (interstitial): every third Next / Try again, from stage 3 on, at most once in 90 seconds, never after `remove_ads`. iPhone unit: ca-app-pub-9662547628552424/6711991696 (`ADMOB_INT.ios`); Android has none yet, so no interstitials there.
 - Version 1.1 (iOS `MARKETING_VERSION`, Android versionName 1.1.x).
 - Only if the shop comes to iPhone: the Paid Apps Agreement (bank and tax) must be active in App Store Connect, and the 8 in-app purchases made there.
 - The film look test is on another branch, `city-fx`, not in 1.1 yet.
